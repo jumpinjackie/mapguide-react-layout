@@ -2,7 +2,7 @@ const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["./chunks/geotiff-debug
 import { n as __exportAll, r as __toESM } from "./chunks/rolldown-runtime-debug.js";
 import { a as require_react, i as require_react_dom, n as require_client, r as require_jsx_runtime } from "./chunks/react-vendor-debug.js";
 import { $n as containsXY, $t as _objectWithoutProperties, Cr as isEmpty, G as createXYZ, J as TileGrid, Jn as buffer, Mr as _asyncToGenerator, N as easeOut, Nr as _objectSpread2, R as DEVICE_PIXEL_RATIO, _n as getDistance, bn as Projection, en as register, gn as getArea, gr as getHeight, hn as transformExtent, in as fromLonLat, jr as __vitePreload, kt as unByKey, mn as transform, pr as getCenter, rn as equivalent, sn as get, sr as extend$1, tr as createEmpty, xn as METERS_PER_UNIT, xr as getWidth, yr as getTopLeft } from "./chunks/geotiff-debug.js";
-import { S as require_Popover, _ as proj4, a as GeoJSONVT, b as Fe, c as cjs_default, d as batch, f as useDispatch, g as combineReducers, h as createSelector, i as Z, l as purify_default, m as configureStore$1, n as stickybits, o as require_papaparse_min, p as useSelector, r as index, s as Rnd, t as require_lodash_debounce, u as Provider, v as require_lodash_xorby, x as zt, y as require_lodash_xor } from "./vendor-debug.js";
+import { C as require_Popover, S as zt, _ as combineReducers, a as GeoJSONVT, b as require_lodash_xor, c as cjs_default, d as Provider, f as batch, g as createSelector, h as configureStore$1, i as Z, l as purify_default, m as useSelector, n as stickybits, o as require_papaparse_min, p as useDispatch, r as index, s as Rnd, t as require_lodash_debounce, v as proj4, x as Fe, y as require_lodash_xorby } from "./vendor-debug.js";
 import { C as RegularShape, S as CircleStyle, a as WMSCapabilities, at as fromExtent, b as Stroke, c as GeoJSON, ct as LineString, d as MultiPolygon, f as MultiPoint, g as Style, h as Text, i as TopoJSON, it as fromCircle, l as GeometryCollection, m as Feature, mt as Point, n as IGC, o as MVT, p as MultiLineString, q as asArray, r as GPX, rt as Polygon, s as KML, st as LinearRing, t as WKT, w as Icon$1, x as Fill } from "./chunks/ol-formats-debug.js";
 import { A as TileWMS, B as ImageMapGuide, C as getRenderPixel, D as Cluster, E as VectorTile, F as OSM, G as UrlTile, H as defaultImageLoadFunction, I as ImageLayer, K as LayerGroup, L as TileLayer, M as UTFGrid, N as BingMaps, O as VectorSource, P as TileDebug, R as View, S as ImageWMS, T as VectorTileLayer, U as XYZ, V as ImageSource, W as TileImage, _ as Rotate, a as Circle, b as Translate, c as Map$1, d as MouseWheelZoom, f as KeyboardZoom, g as DragPan, h as DragRotate, i as Draw, j as WebGLTileLayer, k as VectorLayer, l as PinchZoom, m as DragBox, n as Snap, o as Select, p as KeyboardPan, q as Collection, r as Extent, s as OverviewMap, t as Modify, u as PinchRotate, v as Attribution, w as toContext, x as Heatmap, y as Overlay, z as Static } from "./chunks/ol-debug.js";
 // src/constants.ts
@@ -20942,7 +20942,7 @@ function _generateClientSidePdf() {
 		const { jsPDF } = yield __vitePreload(_asyncToGenerator(function* () {
 			const { jsPDF } = yield import("./chunks/jspdf-debug.js").then((n) => n.t);
 			return { jsPDF };
-		}), __vite__mapDeps([4,1,0,2,3,5]), import.meta.url);
+		}), __vite__mapDeps([4,1,5,0,2,3]), import.meta.url);
 		const tokens = paperSize.split(",");
 		let paperW = parseFloat(tokens[0]);
 		let paperH = parseFloat(tokens[1]);

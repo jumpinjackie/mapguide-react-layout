@@ -237,10 +237,8 @@ export class SelectedFeaturesTooltip {
                 const layerName = layer.get(LayerProperty.LAYER_NAME);
                 //Check if we have an augmentation for this
                 const augs = callback.getWmsRequestAugmentations();
-                if (augs[layerName]) {
-                    url = augs[layerName](url);
-                }
-                const resp = await client.getText(url);
+                const request = augs[layerName] ? augs[layerName](url) : url;
+                const resp = typeof request === "string" ? await client.getText(request) : await (await request).text();
                 const json = JSON.parse(resp);
                 if (json.features?.length > 0) {
                     let srcProj: ProjectionLike | null = source.getProjection();

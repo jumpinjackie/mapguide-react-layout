@@ -5,6 +5,7 @@ import ImageWmsSource from 'ol/source/ImageWMS';
 import ImageLayer from 'ol/layer/Image';
 import TileWmsSource from 'ol/source/TileWMS';
 import TileLayer from 'ol/layer/Tile';
+import type { LoadFunction as TileLoadFunction } from 'ol/Tile';
 import { useMapMessage } from '../messages';
 import { useLayerState } from './common';
 import type BaseLayer from 'ol/layer/Base';
@@ -38,6 +39,21 @@ export type WMSLayerProps = CommonLayerProps & {
      */
     customParams?: Record<string, string>;
     /**
+     * An optional function to load a tile given a URL. Use this to augment how
+     * WMS tiles are requested (eg. to add authentication headers).
+     *
+     * @since 0.15
+     */
+    tileLoadFunction?: TileLoadFunction;
+    /**
+     * An optional function used to issue WMS GetFeatureInfo requests instead of the
+     * default {@link fetch} implementation. Use this to intercept/augment these requests
+     * (eg. to add authentication headers).
+     *
+     * @since 0.15
+     */
+    fetchFeatureInfo?: (url: string) => Promise<Response>;
+    /**
      * If specified, map click events will send off WMS GetFeatureInfo requests in the format
      * indicated by infoFormat prop value. When the response is received, this specified function
      * will be called with the raw response content.
@@ -50,7 +66,7 @@ export type WMSLayerProps = CommonLayerProps & {
  *
  * @since 0.15
  */
-export const WMSLayer: React.FC<WMSLayerProps> = ({ name, isHidden, extent, url, layerName, customParams, tiled, infoFormat, onGetFeatureInfo }) => {
+export const WMSLayer: React.FC<WMSLayerProps> = ({ name, isHidden, extent, url, layerName, customParams, tiled, infoFormat, onGetFeatureInfo, tileLoadFunction, fetchFeatureInfo }) => {
     const { map, renderDomBreadcrumbs } = useOLMap();
     const messages = useMapMessage();
     const layer = useLayerState<BaseLayer>(name, isHidden, extent);
@@ -58,6 +74,7 @@ export const WMSLayer: React.FC<WMSLayerProps> = ({ name, isHidden, extent, url,
 
     function addTiled(wmsUrl: string, ln: string, cParms?: Record<string, string>, ext?: [number, number, number, number], insertAtIndex?: number) {
         const source = new TileWmsSource({
+            tileLoadFunction,
             crossOrigin: 'anonymous',
             url: wmsUrl,
             params: { LAYERS: ln, TILED: true, ...cParms }
@@ -199,14 +216,14 @@ export const WMSLayer: React.FC<WMSLayerProps> = ({ name, isHidden, extent, url,
                         INFO_FORMAT: infoFormat
                     });
                     if (url) {
-                        fetch(url)
+                        (fetchFeatureInfo ?? fetch)(url)
                             .then(r => r.text())
                             .then(content => onGetFeatureInfo(content));
                     }
                 }
             }
         },
-        [onGetFeatureInfo, infoFormat]
+        [onGetFeatureInfo, infoFormat, fetchFeatureInfo]
     );
 
     React.useEffect(() => {

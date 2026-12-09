@@ -1,6 +1,7 @@
 import { useOLMap } from '../context';
 import OLTileLayer from 'ol/layer/Tile';
 import OLXYZSource from 'ol/source/XYZ';
+import type { LoadFunction as TileLoadFunction } from 'ol/Tile';
 import React from 'react';
 import type { CommonLayerProps } from './contracts';
 import { useMapMessage } from '../messages';
@@ -21,6 +22,13 @@ export type XYZLayerProps = CommonLayerProps & {
      * Tile layer attributions
      */
     attributions?: string[];
+    /**
+     * An optional function to load a tile given a URL. Use this to augment how
+     * XYZ tiles are requested (eg. to add authentication headers).
+     *
+     * @since 0.15
+     */
+    tileLoadFunction?: TileLoadFunction;
 };
 
 /**
@@ -28,7 +36,7 @@ export type XYZLayerProps = CommonLayerProps & {
  *
  * @since 0.15
  */
-export const XYZLayer: React.FC<XYZLayerProps> = ({ name, isHidden, extent, urls, attributions }) => {
+export const XYZLayer: React.FC<XYZLayerProps> = ({ name, isHidden, extent, urls, attributions, tileLoadFunction }) => {
     const { map, renderDomBreadcrumbs } = useOLMap();
     const messages = useMapMessage();
     const layer = useLayerState<OLTileLayer>(name, isHidden, extent);
@@ -38,7 +46,8 @@ export const XYZLayer: React.FC<XYZLayerProps> = ({ name, isHidden, extent, urls
             const tileSource = new OLXYZSource({
                 crossOrigin: 'anonymous',
                 urls: urls,
-                attributions: attributions
+                attributions: attributions,
+                tileLoadFunction
             });
             const tileLayer = new OLTileLayer({
                 extent,

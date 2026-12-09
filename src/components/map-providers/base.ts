@@ -305,7 +305,7 @@ export interface IMapProviderContext extends IMapViewer, ISelectionPopupContentO
     transferLayerToSwipeSecondary(layerName: string): void;
 }
 
-export type WmsQueryAugmentation = (getFeatureInfoUrl: string) => string;
+export type WmsQueryAugmentation = (getFeatureInfoUrl: string) => string | Promise<Response>;
 
 export abstract class BaseMapProviderContext<TState extends IMapProviderState, TLayerSetGroup extends LayerSetGroupBase> implements IMapProviderContext {
     private _toasterRef: React.RefObject<IToasterRef> | undefined;

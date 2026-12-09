@@ -21757,8 +21757,8 @@ var SelectedFeaturesTooltip = class {
 					var _json$features;
 					const layerName = layer.get(LayerProperty.LAYER_NAME);
 					const augs = callback.getWmsRequestAugmentations();
-					if (augs[layerName]) url = augs[layerName](url);
-					const resp = yield client.getText(url);
+					const request = augs[layerName] ? augs[layerName](url) : url;
+					const resp = typeof request === "string" ? yield client.getText(request) : yield (yield request).text();
 					const json = JSON.parse(resp);
 					if (((_json$features = json.features) === null || _json$features === void 0 ? void 0 : _json$features.length) > 0) {
 						let srcProj = source.getProjection();

@@ -685,11 +685,11 @@ var IOBuffer = class IOBuffer {
 var crcTable = [];
 for (let n = 0; n < 256; n++) {
 	let c = n;
-	for (let k = 0; k < 8; k++) if (c & 1) c = 3988292384 ^ c >>> 1;
+	for (let k = 0; k < 8; k++) if (c & 1) c = 0xedb88320 ^ c >>> 1;
 	else c = c >>> 1;
 	crcTable[n] = c;
 }
-var initialCrc = 4294967295;
+var initialCrc = 0xffffffff;
 function updateCrc(currentCrc, data, length) {
 	let c = currentCrc;
 	for (let n = 0; n < length; n++) c = crcTable[(c ^ data[n]) & 255] ^ c >>> 8;
@@ -1740,7 +1740,7 @@ var d = i.btoa.bind(i);
 */
 function p(t, e) {
 	var r = t[0], n = t[1], i = t[2], a = t[3];
-	r = m(r, n, i, a, e[0], 7, -680876936), a = m(a, r, n, i, e[1], 12, -389564586), i = m(i, a, r, n, e[2], 17, 606105819), n = m(n, i, a, r, e[3], 22, -1044525330), r = m(r, n, i, a, e[4], 7, -176418897), a = m(a, r, n, i, e[5], 12, 1200080426), i = m(i, a, r, n, e[6], 17, -1473231341), n = m(n, i, a, r, e[7], 22, -45705983), r = m(r, n, i, a, e[8], 7, 1770035416), a = m(a, r, n, i, e[9], 12, -1958414417), i = m(i, a, r, n, e[10], 17, -42063), n = m(n, i, a, r, e[11], 22, -1990404162), r = m(r, n, i, a, e[12], 7, 1804603682), a = m(a, r, n, i, e[13], 12, -40341101), i = m(i, a, r, n, e[14], 17, -1502002290), r = v(r, n = m(n, i, a, r, e[15], 22, 1236535329), i, a, e[1], 5, -165796510), a = v(a, r, n, i, e[6], 9, -1069501632), i = v(i, a, r, n, e[11], 14, 643717713), n = v(n, i, a, r, e[0], 20, -373897302), r = v(r, n, i, a, e[5], 5, -701558691), a = v(a, r, n, i, e[10], 9, 38016083), i = v(i, a, r, n, e[15], 14, -660478335), n = v(n, i, a, r, e[4], 20, -405537848), r = v(r, n, i, a, e[9], 5, 568446438), a = v(a, r, n, i, e[14], 9, -1019803690), i = v(i, a, r, n, e[3], 14, -187363961), n = v(n, i, a, r, e[8], 20, 1163531501), r = v(r, n, i, a, e[13], 5, -1444681467), a = v(a, r, n, i, e[2], 9, -51403784), i = v(i, a, r, n, e[7], 14, 1735328473), r = b(r, n = v(n, i, a, r, e[12], 20, -1926607734), i, a, e[5], 4, -378558), a = b(a, r, n, i, e[8], 11, -2022574463), i = b(i, a, r, n, e[11], 16, 1839030562), n = b(n, i, a, r, e[14], 23, -35309556), r = b(r, n, i, a, e[1], 4, -1530992060), a = b(a, r, n, i, e[4], 11, 1272893353), i = b(i, a, r, n, e[7], 16, -155497632), n = b(n, i, a, r, e[10], 23, -1094730640), r = b(r, n, i, a, e[13], 4, 681279174), a = b(a, r, n, i, e[0], 11, -358537222), i = b(i, a, r, n, e[3], 16, -722521979), n = b(n, i, a, r, e[6], 23, 76029189), r = b(r, n, i, a, e[9], 4, -640364487), a = b(a, r, n, i, e[12], 11, -421815835), i = b(i, a, r, n, e[15], 16, 530742520), r = y(r, n = b(n, i, a, r, e[2], 23, -995338651), i, a, e[0], 6, -198630844), a = y(a, r, n, i, e[7], 10, 1126891415), i = y(i, a, r, n, e[14], 15, -1416354905), n = y(n, i, a, r, e[5], 21, -57434055), r = y(r, n, i, a, e[12], 6, 1700485571), a = y(a, r, n, i, e[3], 10, -1894986606), i = y(i, a, r, n, e[10], 15, -1051523), n = y(n, i, a, r, e[1], 21, -2054922799), r = y(r, n, i, a, e[8], 6, 1873313359), a = y(a, r, n, i, e[15], 10, -30611744), i = y(i, a, r, n, e[6], 15, -1560198380), n = y(n, i, a, r, e[13], 21, 1309151649), r = y(r, n, i, a, e[4], 6, -145523070), a = y(a, r, n, i, e[11], 10, -1120210379), i = y(i, a, r, n, e[2], 15, 718787259), n = y(n, i, a, r, e[9], 21, -343485551), t[0] = P(r, t[0]), t[1] = P(n, t[1]), t[2] = P(i, t[2]), t[3] = P(a, t[3]);
+	r = m(r, n, i, a, e[0], 7, -680876936), a = m(a, r, n, i, e[1], 12, -389564586), i = m(i, a, r, n, e[2], 17, 606105819), n = m(n, i, a, r, e[3], 22, -0x3e423112), r = m(r, n, i, a, e[4], 7, -0xa83f051), a = m(a, r, n, i, e[5], 12, 0x4787c62a), i = m(i, a, r, n, e[6], 17, -0x57cfb9ed), n = m(n, i, a, r, e[7], 22, -45705983), r = m(r, n, i, a, e[8], 7, 0x698098d8), a = m(a, r, n, i, e[9], 12, -0x74bb0851), i = m(i, a, r, n, e[10], 17, -42063), n = m(n, i, a, r, e[11], 22, -0x76a32842), r = m(r, n, i, a, e[12], 7, 0x6b901122), a = m(a, r, n, i, e[13], 12, -40341101), i = m(i, a, r, n, e[14], 17, -0x5986bc72), r = v(r, n = m(n, i, a, r, e[15], 22, 0x49b40821), i, a, e[1], 5, -0x9e1da9e), a = v(a, r, n, i, e[6], 9, -0x3fbf4cc0), i = v(i, a, r, n, e[11], 14, 643717713), n = v(n, i, a, r, e[0], 20, -373897302), r = v(r, n, i, a, e[5], 5, -701558691), a = v(a, r, n, i, e[10], 9, 38016083), i = v(i, a, r, n, e[15], 14, -660478335), n = v(n, i, a, r, e[4], 20, -405537848), r = v(r, n, i, a, e[9], 5, 568446438), a = v(a, r, n, i, e[14], 9, -0x3cc8f82a), i = v(i, a, r, n, e[3], 14, -0xb2af279), n = v(n, i, a, r, e[8], 20, 0x455a14ed), r = v(r, n, i, a, e[13], 5, -0x561c16fb), a = v(a, r, n, i, e[2], 9, -51403784), i = v(i, a, r, n, e[7], 14, 0x676f02d9), r = b(r, n = v(n, i, a, r, e[12], 20, -0x72d5b376), i, a, e[5], 4, -378558), a = b(a, r, n, i, e[8], 11, -0x788e097f), i = b(i, a, r, n, e[11], 16, 0x6d9d6122), n = b(n, i, a, r, e[14], 23, -35309556), r = b(r, n, i, a, e[1], 4, -0x5b4115bc), a = b(a, r, n, i, e[4], 11, 0x4bdecfa9), i = b(i, a, r, n, e[7], 16, -0x944b4a0), n = b(n, i, a, r, e[10], 23, -0x41404390), r = b(r, n, i, a, e[13], 4, 681279174), a = b(a, r, n, i, e[0], 11, -358537222), i = b(i, a, r, n, e[3], 16, -722521979), n = b(n, i, a, r, e[6], 23, 76029189), r = b(r, n, i, a, e[9], 4, -640364487), a = b(a, r, n, i, e[12], 11, -421815835), i = b(i, a, r, n, e[15], 16, 530742520), r = y(r, n = b(n, i, a, r, e[2], 23, -995338651), i, a, e[0], 6, -0xbd6ddbc), a = y(a, r, n, i, e[7], 10, 0x432aff97), i = y(i, a, r, n, e[14], 15, -0x546bdc59), n = y(n, i, a, r, e[5], 21, -57434055), r = y(r, n, i, a, e[12], 6, 0x655b59c3), a = y(a, r, n, i, e[3], 10, -0x70f3336e), i = y(i, a, r, n, e[10], 15, -1051523), n = y(n, i, a, r, e[1], 21, -0x7a7ba22f), r = y(r, n, i, a, e[8], 6, 0x6fa87e4f), a = y(a, r, n, i, e[15], 10, -30611744), i = y(i, a, r, n, e[6], 15, -0x5cfebcec), n = y(n, i, a, r, e[13], 21, 0x4e0811a1), r = y(r, n, i, a, e[4], 6, -0x8ac817e), a = y(a, r, n, i, e[11], 10, -0x42c50dcb), i = y(i, a, r, n, e[2], 15, 718787259), n = y(n, i, a, r, e[9], 21, -343485551), t[0] = P(r, t[0]), t[1] = P(n, t[1]), t[2] = P(i, t[2]), t[3] = P(a, t[3]);
 }
 function g(t, e, r, n, i, a) {
 	return e = P(P(e, t), P(n, a)), P(e << i | e >>> 32 - i, r);
@@ -1759,9 +1759,9 @@ function y(t, e, r, n, i, a, o) {
 }
 function w(t) {
 	var e, r = t.length, n = [
-		1732584193,
+		0x67452301,
 		-271733879,
-		-1732584194,
+		-0x67452302,
 		271733878
 	];
 	for (e = 64; e <= t.length; e += 64) p(n, N(t.substring(e - 64, e)));
@@ -1799,7 +1799,7 @@ function x(t) {
 	return e;
 }
 function A(t) {
-	return String.fromCharCode(255 & t, (65280 & t) >> 8, (16711680 & t) >> 16, (4278190080 & t) >> 24);
+	return String.fromCharCode(255 & t, (65280 & t) >> 8, (0xff0000 & t) >> 16, (0xff000000 & t) >> 24);
 }
 function S(t) {
 	return w(t).map(A).join("");
@@ -1813,7 +1813,7 @@ function P(t, e) {
 		var r = (65535 & t) + (65535 & e);
 		return (t >> 16) + (e >> 16) + (r >> 16) << 16 | 65535 & r;
 	}
-	return t + e & 4294967295;
+	return t + e & 0xffffffff;
 }
 /**
 * @license
@@ -2409,8 +2409,7 @@ function E(e) {
 		var e = this.applyToPoint(t), r = this.applyToPoint(new mr(t.x + t.w, t.y + t.h));
 		return new vr(e.x, e.y, r.x - e.x, r.y - e.y);
 	}, Wt.prototype.clone = function() {
-		var t = this.sx, e = this.shy, r = this.shx, n = this.sy, i = this.tx, a = this.ty;
-		return new Wt(t, e, r, n, i, a);
+		return new Wt(this.sx, this.shy, this.shx, this.sy, this.tx, this.ty);
 	}, y.Matrix = Wt;
 	var Vt = y.matrixMult = function(t, e) {
 		return e.multiply(t);
@@ -7625,7 +7624,7 @@ function ue(t) {
 			this.G = o(5, h), this.H = a(5), this.jc = this.Qb = this.qb = this.nd = 0, this.pd = o(Er, f);
 		}
 		function p(t, r, n, i) {
-			e(null != t), e(null != r), e(2147483648 > i), t.Ca = 254, t.I = 0, t.b = -8, t.Ka = 0, t.oa = r, t.pa = n, t.Jd = r, t.Yc = n + i, t.Zc = 4 <= i ? n + i - 4 + 1 : n, _(t);
+			e(null != t), e(null != r), e(0x80000000 > i), t.Ca = 254, t.I = 0, t.b = -8, t.Ka = 0, t.oa = r, t.pa = n, t.Jd = r, t.Yc = n + i, t.Zc = 4 <= i ? n + i - 4 + 1 : n, _(t);
 		}
 		function g(t, e) {
 			for (var r = 0; 0 < e--;) r |= k(t, 128) << e;
@@ -7637,7 +7636,7 @@ function ue(t) {
 		}
 		function v(t, r, n, i) {
 			var a, o = 0;
-			for (e(null != t), e(null != r), e(4294967288 > i), t.Sb = i, t.Ra = 0, t.u = 0, t.h = 0, 4 < i && (i = 4), a = 0; a < i; ++a) o += r[n + a] << 8 * a;
+			for (e(null != t), e(null != r), e(0xfffffff8 > i), t.Sb = i, t.Ra = 0, t.u = 0, t.h = 0, 4 < i && (i = 4), a = 0; a < i; ++a) o += r[n + a] << 8 * a;
 			t.Ra = o, t.bb = i, t.oa = r, t.pa = n;
 		}
 		function b(t) {
@@ -7713,7 +7712,7 @@ function ue(t) {
 			return t + (1 << e) - 1 >>> e;
 		}
 		function R(t, e) {
-			return ((4278255360 & t) + (4278255360 & e) >>> 0 & 4278255360) + ((16711935 & t) + (16711935 & e) >>> 0 & 16711935) >>> 0;
+			return ((0xff00ff00 & t) + (0xff00ff00 & e) >>> 0 & 0xff00ff00) + ((0xff00ff & t) + (0xff00ff & e) >>> 0 & 0xff00ff) >>> 0;
 		}
 		function D(e, r) {
 			t[r] = function(r, n, i, a, o, s, u) {
@@ -7728,7 +7727,7 @@ function ue(t) {
 			this.ud = this.hd = this.jd = 0;
 		}
 		function z(t, e) {
-			return ((4278124286 & (t ^ e)) >>> 1) + (t & e) >>> 0;
+			return ((0xfefefefe & (t ^ e)) >>> 1) + (t & e) >>> 0;
 		}
 		function U(t) {
 			return 0 <= t && 256 > t ? t : 0 > t ? 0 : 255 < t ? 255 : void 0;
@@ -7745,8 +7744,8 @@ function ue(t) {
 		function G(t, e, r, n, i) {
 			var a = 0;
 			for (; a < r; ++a) {
-				var o = t[e + a], s = o >> 8 & 255, u = 16711935 & (u = (u = 16711935 & o) + ((s << 16) + s));
-				n[i + a] = (4278255360 & o) + u >>> 0;
+				var o = t[e + a], s = o >> 8 & 255, u = 0xff00ff & (u = (u = 0xff00ff & o) + ((s << 16) + s));
+				n[i + a] = (0xff00ff00 & o) + u >>> 0;
 			}
 		}
 		function Y(t, e) {
@@ -7756,7 +7755,7 @@ function ue(t) {
 			var o = 0;
 			for (; o < n; ++o) {
 				var s = e[r + o], u = s >>> 8, c = s, l = 255 & (l = (l = s >>> 16) + ((t.jd << 24 >> 24) * (u << 24 >> 24) >>> 5));
-				c = 255 & (c = (c += (t.hd << 24 >> 24) * (u << 24 >> 24) >>> 5) + ((t.ud << 24 >> 24) * (l << 24 >> 24) >>> 5)), i[a + o] = (4278255360 & s) + (l << 16) + c;
+				c = 255 & (c = (c += (t.hd << 24 >> 24) * (u << 24 >> 24) >>> 5) + ((t.ud << 24 >> 24) * (l << 24 >> 24) >>> 5)), i[a + o] = (0xff00ff00 & s) + (l << 16) + c;
 			}
 		}
 		function X(e, r, n, i, a) {
@@ -7802,7 +7801,7 @@ function ue(t) {
 			}
 		}
 		function et(t, e, r, i, a, o) {
-			if (0 == o) for (r = e + r; e < r;) F(i, ((o = t[e++])[0] >> 24 | o[1] >> 8 & 65280 | o[2] << 8 & 16711680 | o[3] << 24) >>> 0), a += 32;
+			if (0 == o) for (r = e + r; e < r;) F(i, ((o = t[e++])[0] >> 24 | o[1] >> 8 & 65280 | o[2] << 8 & 0xff0000 | o[3] << 24) >>> 0), a += 32;
 			else n(i, a, t, e, r);
 		}
 		function rt(e, r) {
@@ -8042,16 +8041,16 @@ function ue(t) {
 							if (S(l), w = bt(y.G[1], y.H[1], l), S(l), _ = bt(y.G[2], y.H[2], l), P = bt(y.G[3], y.H[3], l), l.h) break;
 							r[f] = (P << 24 | w << 16 | N << 8 | _) >>> 0;
 						}
-						if (w = !1, ++f, ++c >= i && (c = 0, ++u, null != s && u <= o && !(u % 16) && s(t, u), null != v)) for (; d < f;) N = r[d++], v.X[(506832829 * N & 4294967295) >>> v.Mb] = N;
+						if (w = !1, ++f, ++c >= i && (c = 0, ++u, null != s && u <= o && !(u % 16) && s(t, u), null != v)) for (; d < f;) N = r[d++], v.X[(506832829 * N & 0xffffffff) >>> v.Mb] = N;
 					} else if (280 > N) {
 						if (N = mt(N - 256, l), _ = bt(y.G[4], y.H[4], l), S(l), _ = vt(i, _ = mt(_, l)), l.h) break;
 						if (f - n < _ || a - f < N) break t;
 						for (P = 0; P < N; ++P) r[f + P] = r[f + P - _];
 						for (f += N, c += N; c >= i;) c -= i, ++u, null != s && u <= o && !(u % 16) && s(t, u);
-						if (e(f <= a), c & b && (y = wt(h, c, u)), null != v) for (; d < f;) N = r[d++], v.X[(506832829 * N & 4294967295) >>> v.Mb] = N;
+						if (e(f <= a), c & b && (y = wt(h, c, u)), null != v) for (; d < f;) N = r[d++], v.X[(506832829 * N & 0xffffffff) >>> v.Mb] = N;
 					} else {
 						if (!(N < g)) break t;
-						for (w = N - 280, e(null != v); d < f;) N = r[d++], v.X[(506832829 * N & 4294967295) >>> v.Mb] = N;
+						for (w = N - 280, e(null != v); d < f;) N = r[d++], v.X[(506832829 * N & 0xffffffff) >>> v.Mb] = N;
 						N = f, e(!(w >>> (_ = v).Xa)), r[N] = _.X[w], w = !0;
 					}
 					w || e(l.h == x(l));
@@ -8161,7 +8160,7 @@ function ue(t) {
 											} else Ut = Gt;
 											for (Ht = 0; Ht < Gt && Ut--;) {
 												S(Xt);
-												var Qt = Zt[0 + (127 & L(Xt))];
+												var Qt = Zt[127 & L(Xt)];
 												A(Xt, Xt.u + Qt.g);
 												var te = Qt.value;
 												if (16 > te) Yt[Ht++] = te, 0 != te && (Kt = te);
@@ -8880,7 +8879,7 @@ function ue(t) {
 						break t;
 					}
 					var w = j(t, m[0] + 4);
-					if (12 > w || 4294967286 < w) {
+					if (12 > w || 0xfffffff6 < w) {
 						y = 3;
 						break t;
 					}
@@ -8910,7 +8909,7 @@ function ue(t) {
 								break t;
 							}
 							var _ = j(L, b[0] + 8), P = 1 + C(L, b[0] + 12);
-							if (2147483648 <= P * (L = 1 + C(L, b[0] + 15))) {
+							if (0x80000000 <= P * (L = 1 + C(L, b[0] + 15))) {
 								y = 3;
 								break t;
 							}
@@ -8942,7 +8941,7 @@ function ue(t) {
 								break t;
 							}
 							var I = j(_, L + 4);
-							if (4294967286 < I) {
+							if (0xfffffff6 < I) {
 								y = 3;
 								break t;
 							}
@@ -8981,7 +8980,7 @@ function ue(t) {
 					y = 0;
 				}
 				if (i = i[0], g.Ja = g.Ja[0], g.xa = g.xa[0], n = n[0], 0 != y) break;
-				if (4294967286 < g.Ja) return 3;
+				if (0xfffffff6 < g.Ja) return 3;
 				if (null == c || b || (c[0] = g.xa ? 2 : 1), u = [u], m = [m], g.xa) {
 					if (5 > i) {
 						y = 7;
@@ -8997,7 +8996,7 @@ function ue(t) {
 				}
 				if (!t) return 3;
 				if (u = u[0], m = m[0], d && (h[0] != u || f[0] != m)) return 3;
-				null != l && (l[0] = g, l.offset = n - l.w, e(4294967286 > n - l.w), e(l.offset == l.ha - i));
+				null != l && (l[0] = g, l.offset = n - l.w, e(0xfffffff6 > n - l.w), e(l.offset == l.ha - i));
 				break;
 			}
 			return 0 == y || 7 == y && d && null == l ? (null != s && (s[0] |= null != g.na && 0 < g.na.length), null != a && (a[0] = u), null != o && (o[0] = m), 0) : y;
@@ -9079,11 +9078,11 @@ function ue(t) {
 			131071,
 			262143,
 			524287,
-			1048575,
+			0xfffff,
 			2097151,
 			4194303,
 			8388607,
-			16777215
+			0xffffff
 		], Dr = 24, Tr = 32, zr = 8, Ur = [
 			0,
 			0,
@@ -9343,7 +9342,7 @@ function ue(t) {
 			7
 		];
 		D("Predictor0", "PredictorAdd0"), t.Predictor0 = function() {
-			return 4278190080;
+			return 0xff000000;
 		}, t.Predictor1 = function(t) {
 			return t;
 		}, t.Predictor2 = function(t, e, r) {
@@ -14303,7 +14302,7 @@ function le() {
 								if (e[t]) return e[t];
 								if (400 === t && e[500]) return e[500];
 								if (500 === t && e[400]) return e[400];
-								var r = jt[t], n = Bt(e, Ct, r, t < 400 ? -1 : 1);
+								var n = Bt(e, Ct, jt[t], t < 400 ? -1 : 1);
 								if (!n) throw new Error("Could not find a matching font-weight for value " + t);
 								return n;
 							}(a.weight, o))) throw new Error("Failed to resolve a font for the rule '" + Et(a) + "'.");
@@ -18965,7 +18964,7 @@ var fe = function() {
 		return this.writeByte(t >>> 24 & 255), this.writeByte(t >> 16 & 255), this.writeByte(t >> 8 & 255), this.writeByte(255 & t);
 	}, t.prototype.readInt32 = function() {
 		var t;
-		return (t = this.readUInt32()) >= 2147483648 ? t - 4294967296 : t;
+		return (t = this.readUInt32()) >= 0x80000000 ? t - 4294967296 : t;
 	}, t.prototype.writeInt32 = function(t) {
 		return t < 0 && (t += 4294967296), this.writeUInt32(t);
 	}, t.prototype.readUInt16 = function() {
@@ -18991,9 +18990,9 @@ var fe = function() {
 		return this.writeInt16(t);
 	}, t.prototype.readLongLong = function() {
 		var t = this.readByte(), e = this.readByte(), r = this.readByte(), n = this.readByte(), i = this.readByte(), a = this.readByte(), o = this.readByte(), s = this.readByte();
-		return 128 & t ? -1 * (72057594037927940 * (255 ^ t) + 281474976710656 * (255 ^ e) + 1099511627776 * (255 ^ r) + 4294967296 * (255 ^ n) + 16777216 * (255 ^ i) + 65536 * (255 ^ a) + 256 * (255 ^ o) + (255 ^ s) + 1) : 72057594037927940 * t + 281474976710656 * e + 1099511627776 * r + 4294967296 * n + 16777216 * i + 65536 * a + 256 * o + s;
+		return 128 & t ? -1 * (0x100000000000000 * (255 ^ t) + 0x1000000000000 * (255 ^ e) + 0x10000000000 * (255 ^ r) + 4294967296 * (255 ^ n) + 16777216 * (255 ^ i) + 65536 * (255 ^ a) + 256 * (255 ^ o) + (255 ^ s) + 1) : 0x100000000000000 * t + 0x1000000000000 * e + 0x10000000000 * r + 4294967296 * n + 16777216 * i + 65536 * a + 256 * o + s;
 	}, t.prototype.writeLongLong = function(t) {
-		var e = Math.floor(t / 4294967296), r = 4294967295 & t;
+		var e = Math.floor(t / 4294967296), r = 0xffffffff & t;
 		return this.writeByte(e >> 24 & 255), this.writeByte(e >> 16 & 255), this.writeByte(e >> 8 & 255), this.writeByte(255 & e), this.writeByte(r >> 24 & 255), this.writeByte(r >> 16 & 255), this.writeByte(r >> 8 & 255), this.writeByte(255 & r);
 	}, t.prototype.readInt = function() {
 		return this.readInt32();
@@ -19023,12 +19022,12 @@ var de = function() {
 	return e.prototype.encode = function(e) {
 		var r, n, i, a, o, s, u, c, l, h, f = Object.keys(e).length, d, p;
 		for (p in s = Math.log(2), l = 16 * Math.floor(Math.log(f) / s), a = Math.floor(l / s), c = 16 * f - l, (n = new fe()).writeInt(this.scalarType), n.writeShort(f), n.writeShort(l), n.writeShort(a), n.writeShort(c), i = 16 * f, u = n.pos + i, o = null, d = [], e) for (h = e[p], n.writeString(p), n.writeInt(t(h)), n.writeInt(u), n.writeInt(h.length), d = d.concat(h), "head" === p && (o = u), u += h.length; u % 4;) d.push(0), u++;
-		return n.write(d), r = 2981146554 - t(n.data), n.pos = o + 8, n.writeUInt32(r), n.data;
+		return n.write(d), r = 0xb1b0afba - t(n.data), n.pos = o + 8, n.writeUInt32(r), n.data;
 	}, t = function(t) {
 		var e, r, n, i;
 		for (t = _e.call(t); t.length % 4;) t.push(0);
 		for (n = new fe(t), r = 0, e = 0, i = t.length; e < i; e = e += 4) r += n.readUInt32();
-		return 4294967295 & r;
+		return 0xffffffff & r;
 	}, e;
 }();
 var pe = {}.hasOwnProperty;
@@ -19324,7 +19323,7 @@ var Ie = function() {
 			var o = this.offsets[a], s = this.offsets[a + 1] - o;
 			s > 0 && (n += s);
 		}
-		for (var u = new Array(4 * r.length), c = 0; c < r.length; ++c) u[4 * c + 3] = 255 & r[c], u[4 * c + 2] = (65280 & r[c]) >> 8, u[4 * c + 1] = (16711680 & r[c]) >> 16, u[4 * c] = (4278190080 & r[c]) >> 24;
+		for (var u = new Array(4 * r.length), c = 0; c < r.length; ++c) u[4 * c + 3] = 255 & r[c], u[4 * c + 2] = (65280 & r[c]) >> 8, u[4 * c + 1] = (0xff0000 & r[c]) >> 16, u[4 * c] = (0xff000000 & r[c]) >> 24;
 		return u;
 	}, t;
 }();

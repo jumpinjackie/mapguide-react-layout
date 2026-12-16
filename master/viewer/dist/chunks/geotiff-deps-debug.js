@@ -168,10 +168,10 @@ for (let i = 1; i < 1024; ++i) {
 for (let i = 1024; i < 2048; ++i) mantissaTable[i] = 939524096 + (i - 1024 << 13);
 var exponentTable = new NativeUint32Array(64);
 for (let i = 1; i < 31; ++i) exponentTable[i] = i << 23;
-exponentTable[31] = 1199570944;
-exponentTable[32] = 2147483648;
-for (let i = 33; i < 63; ++i) exponentTable[i] = 2147483648 + (i - 32 << 23);
-exponentTable[63] = 3347054592;
+exponentTable[31] = 0x47800000;
+exponentTable[32] = 0x80000000;
+for (let i = 33; i < 63; ++i) exponentTable[i] = 0x80000000 + (i - 32 << 23);
+exponentTable[63] = 0xc7800000;
 var offsetTable = new NativeUint16Array(64);
 for (let i = 1; i < 64; ++i) if (i !== 32) offsetTable[i] = 1024;
 /**

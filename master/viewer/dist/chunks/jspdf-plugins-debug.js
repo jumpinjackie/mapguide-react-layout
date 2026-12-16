@@ -705,7 +705,7 @@ var require_to_length = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 	var min = Math.min;
 	module.exports = function(argument) {
 		var len = toIntegerOrInfinity(argument);
-		return len > 0 ? min(len, 9007199254740991) : 0;
+		return len > 0 ? min(len, 0x1fffffffffffff) : 0;
 	};
 }));
 // node_modules/core-js/internals/length-of-array-like.js
@@ -1944,15 +1944,13 @@ var require_es_promise_race = /* @__PURE__ */ __commonJSMin((() => {
 var require_es_promise_reject = /* @__PURE__ */ __commonJSMin((() => {
 	var $ = require_export();
 	var newPromiseCapabilityModule = require_new_promise_capability();
-	var FORCED_PROMISE_CONSTRUCTOR = require_promise_constructor_detection().CONSTRUCTOR;
 	$({
 		target: "Promise",
 		stat: true,
-		forced: FORCED_PROMISE_CONSTRUCTOR
+		forced: require_promise_constructor_detection().CONSTRUCTOR
 	}, { reject: function reject(r) {
 		var capability = newPromiseCapabilityModule.f(this);
-		var capabilityReject = capability.reject;
-		capabilityReject(r);
+		(0, capability.reject)(r);
 		return capability.promise;
 	} });
 }));
@@ -1965,8 +1963,7 @@ var require_promise_resolve = /* @__PURE__ */ __commonJSMin(((exports, module) =
 		anObject(C);
 		if (isObject(x) && x.constructor === C) return x;
 		var promiseCapability = newPromiseCapability.f(C);
-		var resolve = promiseCapability.resolve;
-		resolve(x);
+		(0, promiseCapability.resolve)(x);
 		return promiseCapability.promise;
 	};
 }));
@@ -3130,7 +3127,7 @@ var require_es_string_split = /* @__PURE__ */ __commonJSMin((() => {
 	var stickyHelpers = require_regexp_sticky_helpers();
 	var fails = require_fails();
 	var UNSUPPORTED_Y = stickyHelpers.UNSUPPORTED_Y;
-	var MAX_UINT32 = 4294967295;
+	var MAX_UINT32 = 0xffffffff;
 	var min = Math.min;
 	var push = uncurryThis([].push);
 	var stringSlice = uncurryThis("".slice);
@@ -3810,7 +3807,7 @@ function m$1(t, r, e, i, a) {
 		function r(r) {
 			return Math.round(r * t) / t;
 		}
-		return void 0 === t && (t = 0x9184e72a000), a(t), function(t) {
+		return void 0 === t && (t = 1e13), a(t), function(t) {
 			return void 0 !== t.x1 && (t.x1 = r(t.x1)), void 0 !== t.y1 && (t.y1 = r(t.y1)), void 0 !== t.x2 && (t.x2 = r(t.x2)), void 0 !== t.y2 && (t.y2 = r(t.y2)), void 0 !== t.x && (t.x = r(t.x)), void 0 !== t.y && (t.y = r(t.y)), void 0 !== t.rX && (t.rX = r(t.rX)), void 0 !== t.rY && (t.rY = r(t.rY)), t;
 		};
 	}, t.TO_ABS = r, t.TO_REL = function() {
@@ -4056,7 +4053,7 @@ var f = function(t) {
 		return Object.create(this, { parse: { value: function(r, e) {
 			void 0 === e && (e = []);
 			for (var i = 0, a = Object.getPrototypeOf(this).parse.call(this, r); i < a.length; i++) {
-				var n = a[i], o = t(n);
+				var o = t(a[i]);
 				Array.isArray(o) ? e.push.apply(e, o) : e.push(o);
 			}
 			return e;
@@ -6990,8 +6987,8 @@ var TextElement = class TextElement extends RenderedElement {
 		var textAnchor = firstElement.getStyle("text-anchor").getString("start");
 		var isRTL = false;
 		var shift = 0;
-		if (textAnchor === "start" && !isRTL || textAnchor === "end" && isRTL) shift = firstElement.x - this.minX;
-		else if (textAnchor === "end" && !isRTL || textAnchor === "start" && isRTL) shift = firstElement.x - this.maxX;
+		if (textAnchor === "start" && true || textAnchor === "end" && isRTL) shift = firstElement.x - this.minX;
+		else if (textAnchor === "end" && true || textAnchor === "start" && isRTL) shift = firstElement.x - this.maxX;
 		else shift = firstElement.x - (this.minX + this.maxX) / 2;
 		for (var i = this.textChunkStart; i < this.leafTexts.length; i++) this.leafTexts[i].x += shift;
 		this.minX = Number.POSITIVE_INFINITY;
@@ -9171,6 +9168,7 @@ var Canvg = class Canvg {
 };
 // node_modules/html2canvas/dist/html2canvas.js
 var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$1) => {
+	var define;
 	/*!
 	* html2canvas 1.4.1 <https://html2canvas.hertzen.com>
 	* Copyright (c) 2022 Niklas von Hertzen <https://hertzen.com>
@@ -10752,8 +10750,8 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 				return pack(r, g, b, 1);
 			}
 			if (tokens.length === 4) {
-				var _b = tokens.map(getTokenColorValue), r = _b[0], g = _b[1], b = _b[2], a = _b[3];
-				return pack(r, g, b, a);
+				var _b = tokens.map(getTokenColorValue), r = _b[0], g = _b[1], b = _b[2];
+				return pack(r, g, b, _b[3]);
 			}
 			return 0;
 		};
@@ -10761,7 +10759,7 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 			if (hue < 0) hue += 1;
 			if (hue >= 1) hue -= 1;
 			if (hue < 1 / 6) return (t2 - t1) * hue * 6 + t1;
-			else if (hue < 1 / 2) return t2;
+			else if (hue < .5) return t2;
 			else if (hue < 2 / 3) return (t2 - t1) * 6 * (2 / 3 - hue) + t1;
 			else return t1;
 		}
@@ -10790,155 +10788,155 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 			return color$1.parse(context, Parser.create(value).parseComponentValue());
 		};
 		var COLORS = {
-			ALICEBLUE: 4042850303,
-			ANTIQUEWHITE: 4209760255,
-			AQUA: 16777215,
-			AQUAMARINE: 2147472639,
-			AZURE: 4043309055,
-			BEIGE: 4126530815,
-			BISQUE: 4293182719,
+			ALICEBLUE: 0xf0f8ffff,
+			ANTIQUEWHITE: 0xfaebd7ff,
+			AQUA: 0xffffff,
+			AQUAMARINE: 0x7fffd4ff,
+			AZURE: 0xf0ffffff,
+			BEIGE: 0xf5f5dcff,
+			BISQUE: 0xffe4c4ff,
 			BLACK: 255,
-			BLANCHEDALMOND: 4293643775,
+			BLANCHEDALMOND: 0xffebcdff,
 			BLUE: 65535,
-			BLUEVIOLET: 2318131967,
-			BROWN: 2771004159,
-			BURLYWOOD: 3736635391,
-			CADETBLUE: 1604231423,
-			CHARTREUSE: 2147418367,
-			CHOCOLATE: 3530104575,
-			CORAL: 4286533887,
-			CORNFLOWERBLUE: 1687547391,
-			CORNSILK: 4294499583,
-			CRIMSON: 3692313855,
-			CYAN: 16777215,
+			BLUEVIOLET: 0x8a2be2ff,
+			BROWN: 0xa52a2aff,
+			BURLYWOOD: 0xdeb887ff,
+			CADETBLUE: 0x5f9ea0ff,
+			CHARTREUSE: 0x7fff00ff,
+			CHOCOLATE: 0xd2691eff,
+			CORAL: 0xff7f50ff,
+			CORNFLOWERBLUE: 0x6495edff,
+			CORNSILK: 0xfff8dcff,
+			CRIMSON: 0xdc143cff,
+			CYAN: 0xffffff,
 			DARKBLUE: 35839,
 			DARKCYAN: 9145343,
-			DARKGOLDENROD: 3095837695,
-			DARKGRAY: 2846468607,
+			DARKGOLDENROD: 0xb886bbff,
+			DARKGRAY: 0xa9a9a9ff,
 			DARKGREEN: 6553855,
-			DARKGREY: 2846468607,
-			DARKKHAKI: 3182914559,
-			DARKMAGENTA: 2332068863,
-			DARKOLIVEGREEN: 1433087999,
-			DARKORANGE: 4287365375,
-			DARKORCHID: 2570243327,
-			DARKRED: 2332033279,
-			DARKSALMON: 3918953215,
-			DARKSEAGREEN: 2411499519,
-			DARKSLATEBLUE: 1211993087,
+			DARKGREY: 0xa9a9a9ff,
+			DARKKHAKI: 0xbdb76bff,
+			DARKMAGENTA: 0x8b008bff,
+			DARKOLIVEGREEN: 0x556b2fff,
+			DARKORANGE: 0xff8c00ff,
+			DARKORCHID: 0x9932ccff,
+			DARKRED: 0x8b0000ff,
+			DARKSALMON: 0xe9967aff,
+			DARKSEAGREEN: 0x8fbc8fff,
+			DARKSLATEBLUE: 0x483d8bff,
 			DARKSLATEGRAY: 793726975,
 			DARKSLATEGREY: 793726975,
-			DARKTURQUOISE: 13554175,
-			DARKVIOLET: 2483082239,
-			DEEPPINK: 4279538687,
-			DEEPSKYBLUE: 12582911,
-			DIMGRAY: 1768516095,
-			DIMGREY: 1768516095,
+			DARKTURQUOISE: 0xced1ff,
+			DARKVIOLET: 0x9400d3ff,
+			DEEPPINK: 0xff1493ff,
+			DEEPSKYBLUE: 0xbfffff,
+			DIMGRAY: 0x696969ff,
+			DIMGREY: 0x696969ff,
 			DODGERBLUE: 512819199,
-			FIREBRICK: 2988581631,
-			FLORALWHITE: 4294635775,
+			FIREBRICK: 0xb22222ff,
+			FLORALWHITE: 0xfffaf0ff,
 			FORESTGREEN: 579543807,
-			FUCHSIA: 4278255615,
-			GAINSBORO: 3705462015,
-			GHOSTWHITE: 4177068031,
-			GOLD: 4292280575,
-			GOLDENROD: 3668254975,
-			GRAY: 2155905279,
+			FUCHSIA: 0xff00ffff,
+			GAINSBORO: 0xdcdcdcff,
+			GHOSTWHITE: 0xf8f8ffff,
+			GOLD: 0xffd700ff,
+			GOLDENROD: 0xdaa520ff,
+			GRAY: 0x808080ff,
 			GREEN: 8388863,
-			GREENYELLOW: 2919182335,
-			GREY: 2155905279,
-			HONEYDEW: 4043305215,
-			HOTPINK: 4285117695,
-			INDIANRED: 3445382399,
-			INDIGO: 1258324735,
-			IVORY: 4294963455,
-			KHAKI: 4041641215,
-			LAVENDER: 3873897215,
-			LAVENDERBLUSH: 4293981695,
-			LAWNGREEN: 2096890111,
-			LEMONCHIFFON: 4294626815,
-			LIGHTBLUE: 2916673279,
-			LIGHTCORAL: 4034953471,
-			LIGHTCYAN: 3774873599,
-			LIGHTGOLDENRODYELLOW: 4210742015,
-			LIGHTGRAY: 3553874943,
-			LIGHTGREEN: 2431553791,
-			LIGHTGREY: 3553874943,
-			LIGHTPINK: 4290167295,
-			LIGHTSALMON: 4288707327,
+			GREENYELLOW: 0xadff2fff,
+			GREY: 0x808080ff,
+			HONEYDEW: 0xf0fff0ff,
+			HOTPINK: 0xff69b4ff,
+			INDIANRED: 0xcd5c5cff,
+			INDIGO: 0x4b0082ff,
+			IVORY: 0xfffff0ff,
+			KHAKI: 0xf0e68cff,
+			LAVENDER: 0xe6e6faff,
+			LAVENDERBLUSH: 0xfff0f5ff,
+			LAWNGREEN: 0x7cfc00ff,
+			LEMONCHIFFON: 0xfffacdff,
+			LIGHTBLUE: 0xadd8e6ff,
+			LIGHTCORAL: 0xf08080ff,
+			LIGHTCYAN: 0xe0ffffff,
+			LIGHTGOLDENRODYELLOW: 0xfafad2ff,
+			LIGHTGRAY: 0xd3d3d3ff,
+			LIGHTGREEN: 0x90ee90ff,
+			LIGHTGREY: 0xd3d3d3ff,
+			LIGHTPINK: 0xffb6c1ff,
+			LIGHTSALMON: 0xffa07aff,
 			LIGHTSEAGREEN: 548580095,
-			LIGHTSKYBLUE: 2278488831,
-			LIGHTSLATEGRAY: 2005441023,
-			LIGHTSLATEGREY: 2005441023,
-			LIGHTSTEELBLUE: 2965692159,
-			LIGHTYELLOW: 4294959359,
-			LIME: 16711935,
+			LIGHTSKYBLUE: 0x87cefaff,
+			LIGHTSLATEGRAY: 0x778899ff,
+			LIGHTSLATEGREY: 0x778899ff,
+			LIGHTSTEELBLUE: 0xb0c4deff,
+			LIGHTYELLOW: 0xffffe0ff,
+			LIME: 0xff00ff,
 			LIMEGREEN: 852308735,
-			LINEN: 4210091775,
-			MAGENTA: 4278255615,
-			MAROON: 2147483903,
-			MEDIUMAQUAMARINE: 1724754687,
+			LINEN: 0xfaf0e6ff,
+			MAGENTA: 0xff00ffff,
+			MAROON: 0x800000ff,
+			MEDIUMAQUAMARINE: 0x66cdaaff,
 			MEDIUMBLUE: 52735,
-			MEDIUMORCHID: 3126187007,
-			MEDIUMPURPLE: 2473647103,
-			MEDIUMSEAGREEN: 1018393087,
-			MEDIUMSLATEBLUE: 2070474495,
-			MEDIUMSPRINGGREEN: 16423679,
-			MEDIUMTURQUOISE: 1221709055,
-			MEDIUMVIOLETRED: 3340076543,
+			MEDIUMORCHID: 0xba55d3ff,
+			MEDIUMPURPLE: 0x9370dbff,
+			MEDIUMSEAGREEN: 0x3cb371ff,
+			MEDIUMSLATEBLUE: 0x7b68eeff,
+			MEDIUMSPRINGGREEN: 0xfa9aff,
+			MEDIUMTURQUOISE: 0x48d1ccff,
+			MEDIUMVIOLETRED: 0xc71585ff,
 			MIDNIGHTBLUE: 421097727,
-			MINTCREAM: 4127193855,
-			MISTYROSE: 4293190143,
-			MOCCASIN: 4293178879,
-			NAVAJOWHITE: 4292783615,
+			MINTCREAM: 0xf5fffaff,
+			MISTYROSE: 0xffe4e1ff,
+			MOCCASIN: 0xffe4b5ff,
+			NAVAJOWHITE: 0xffdeadff,
 			NAVY: 33023,
-			OLDLACE: 4260751103,
-			OLIVE: 2155872511,
-			OLIVEDRAB: 1804477439,
-			ORANGE: 4289003775,
-			ORANGERED: 4282712319,
-			ORCHID: 3664828159,
-			PALEGOLDENROD: 4008225535,
-			PALEGREEN: 2566625535,
-			PALETURQUOISE: 2951671551,
-			PALEVIOLETRED: 3681588223,
-			PAPAYAWHIP: 4293907967,
-			PEACHPUFF: 4292524543,
-			PERU: 3448061951,
-			PINK: 4290825215,
-			PLUM: 3718307327,
-			POWDERBLUE: 2967529215,
-			PURPLE: 2147516671,
-			REBECCAPURPLE: 1714657791,
-			RED: 4278190335,
-			ROSYBROWN: 3163525119,
-			ROYALBLUE: 1097458175,
-			SADDLEBROWN: 2336560127,
-			SALMON: 4202722047,
-			SANDYBROWN: 4104413439,
+			OLDLACE: 0xfdf5e6ff,
+			OLIVE: 0x808000ff,
+			OLIVEDRAB: 0x6b8e23ff,
+			ORANGE: 0xffa500ff,
+			ORANGERED: 0xff4500ff,
+			ORCHID: 0xda70d6ff,
+			PALEGOLDENROD: 0xeee8aaff,
+			PALEGREEN: 0x98fb98ff,
+			PALETURQUOISE: 0xafeeeeff,
+			PALEVIOLETRED: 0xdb7093ff,
+			PAPAYAWHIP: 0xffefd5ff,
+			PEACHPUFF: 0xffdab9ff,
+			PERU: 0xcd853fff,
+			PINK: 0xffc0cbff,
+			PLUM: 0xdda0ddff,
+			POWDERBLUE: 0xb0e0e6ff,
+			PURPLE: 0x800080ff,
+			REBECCAPURPLE: 0x663399ff,
+			RED: 0xff0000ff,
+			ROSYBROWN: 0xbc8f8fff,
+			ROYALBLUE: 0x4169e1ff,
+			SADDLEBROWN: 0x8b4513ff,
+			SALMON: 0xfa8072ff,
+			SANDYBROWN: 0xf4a460ff,
 			SEAGREEN: 780883967,
-			SEASHELL: 4294307583,
-			SIENNA: 2689740287,
-			SILVER: 3233857791,
-			SKYBLUE: 2278484991,
-			SLATEBLUE: 1784335871,
-			SLATEGRAY: 1887473919,
-			SLATEGREY: 1887473919,
-			SNOW: 4294638335,
-			SPRINGGREEN: 16744447,
-			STEELBLUE: 1182971135,
-			TAN: 3535047935,
+			SEASHELL: 0xfff5eeff,
+			SIENNA: 0xa0522dff,
+			SILVER: 0xc0c0c0ff,
+			SKYBLUE: 0x87ceebff,
+			SLATEBLUE: 0x6a5acdff,
+			SLATEGRAY: 0x708090ff,
+			SLATEGREY: 0x708090ff,
+			SNOW: 0xfffafaff,
+			SPRINGGREEN: 0xff7fff,
+			STEELBLUE: 0x4682b4ff,
+			TAN: 0xd2b48cff,
 			TEAL: 8421631,
-			THISTLE: 3636451583,
-			TOMATO: 4284696575,
+			THISTLE: 0xd8bfd8ff,
+			TOMATO: 0xff6347ff,
 			TRANSPARENT: 0,
-			TURQUOISE: 1088475391,
-			VIOLET: 4001558271,
-			WHEAT: 4125012991,
-			WHITE: 4294967295,
-			WHITESMOKE: 4126537215,
-			YELLOW: 4294902015,
-			YELLOWGREEN: 2597139199
+			TURQUOISE: 0x40e0d0ff,
+			VIOLET: 0xee82eeff,
+			WHEAT: 0xf5deb3ff,
+			WHITE: 0xffffffff,
+			WHITESMOKE: 0xf5f5f5ff,
+			YELLOW: 0xffff00ff,
+			YELLOWGREEN: 0x9acd32ff
 		};
 		var backgroundClip = {
 			name: "background-clip",
@@ -11049,7 +11047,7 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 				};
 				return stat;
 			}, {
-				optimumDistance: closest ? Infinity : -Infinity,
+				optimumDistance: closest ? 1e400 : -1e400,
 				optimumCorner: null
 			}).optimumCorner;
 		};
@@ -11606,7 +11604,7 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 				case "contents": return 16777216;
 				case "inline-block": return 33554432;
 				case "inline-list-item": return 67108864;
-				case "inline-table": return 134217728;
+				case "inline-table": return 0x8000000;
 				case "inline-flex": return 268435456;
 				case "inline-grid": return 536870912;
 			}
@@ -12390,7 +12388,7 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 				return this.float !== 0;
 			};
 			CSSParsedDeclaration.prototype.isInlineLevel = function() {
-				return contains(this.display, 4) || contains(this.display, 33554432) || contains(this.display, 268435456) || contains(this.display, 536870912) || contains(this.display, 67108864) || contains(this.display, 134217728);
+				return contains(this.display, 4) || contains(this.display, 33554432) || contains(this.display, 268435456) || contains(this.display, 536870912) || contains(this.display, 67108864) || contains(this.display, 0x8000000);
 			};
 			return CSSParsedDeclaration;
 		}();
@@ -12742,7 +12740,7 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 				var range = document.createRange();
 				if (range.getBoundingClientRect) {
 					var testElement = document.createElement("boundtest");
-					testElement.style.height = TEST_HEIGHT + "px";
+					testElement.style.height = "123px";
 					testElement.style.display = "block";
 					document.body.appendChild(testElement);
 					range.selectNode(testElement);
@@ -13125,8 +13123,8 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 				_this.checked = input.checked;
 				_this.value = getInputValue(input);
 				if (_this.type === CHECKBOX || _this.type === RADIO) {
-					_this.styles.backgroundColor = 3739148031;
-					_this.styles.borderTopColor = _this.styles.borderRightColor = _this.styles.borderBottomColor = _this.styles.borderLeftColor = 2779096575;
+					_this.styles.backgroundColor = 0xdededeff;
+					_this.styles.borderTopColor = _this.styles.borderRightColor = _this.styles.borderBottomColor = _this.styles.borderLeftColor = 0xa5a5a5ff;
 					_this.styles.borderTopWidth = _this.styles.borderRightWidth = _this.styles.borderBottomWidth = _this.styles.borderLeftWidth = 1;
 					_this.styles.borderTopStyle = _this.styles.borderRightStyle = _this.styles.borderBottomStyle = _this.styles.borderLeftStyle = 1;
 					_this.styles.backgroundClip = [0];
@@ -15876,7 +15874,7 @@ var require_html2canvas = /* @__PURE__ */ __commonJSMin(((exports, module, this$
 			var ownerDocument = element.ownerDocument;
 			var documentBackgroundColor = ownerDocument.documentElement ? parseColor(context, getComputedStyle(ownerDocument.documentElement).backgroundColor) : COLORS.TRANSPARENT;
 			var bodyBackgroundColor = ownerDocument.body ? parseColor(context, getComputedStyle(ownerDocument.body).backgroundColor) : COLORS.TRANSPARENT;
-			var defaultBackgroundColor = typeof backgroundColorOverride === "string" ? parseColor(context, backgroundColorOverride) : backgroundColorOverride === null ? COLORS.TRANSPARENT : 4294967295;
+			var defaultBackgroundColor = typeof backgroundColorOverride === "string" ? parseColor(context, backgroundColorOverride) : backgroundColorOverride === null ? COLORS.TRANSPARENT : 0xffffffff;
 			return element === ownerDocument.documentElement ? isTransparent(documentBackgroundColor) ? isTransparent(bodyBackgroundColor) ? defaultBackgroundColor : bodyBackgroundColor : documentBackgroundColor : defaultBackgroundColor;
 		};
 		return html2canvas;

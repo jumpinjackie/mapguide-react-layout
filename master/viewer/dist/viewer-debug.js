@@ -8,7 +8,7 @@ import { A as TileWMS, B as ImageMapGuide, C as getRenderPixel, D as Cluster, E 
 // src/constants.ts
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_react_dom = /* @__PURE__ */ __toESM(require_react_dom());
-var MDF_INFINITY = 0xe8d4a51000;
+var MDF_INFINITY = 1e12;
 var WEBLAYOUT_TOOLBAR = "Toolbar";
 var WEBLAYOUT_TASKMENU = "TaskMenu";
 var WEBLAYOUT_CONTEXTMENU = "MapContextMenu";
@@ -21,8 +21,44 @@ var LAYER_ID_MG_BASE = "LAYER_ID_MG_BASE";
 var LAYER_ID_MG_DYNAMIC_OVERLAY = "LAYER_ID_MG_DYNAMIC_OVERLAY";
 var LAYER_ID_MG_SEL_OVERLAY = "LAYER_ID_MG_SEL_OVERLAY";
 var BLANK_GIF_DATA_URI = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==";
-// src/strings/en.ts
-var STRINGS_EN = {
+// src/utils/logger.ts
+/**
+* Log an informational message. Does nothing in a production build
+*
+* @param {*} [message]
+* @param {...any[]} optionalParams
+*/
+function info(message, ...optionalParams) {
+	console.info(message, optionalParams);
+}
+/**
+* Log a warning message. Does nothing in a production build
+*
+* @param {*} [message]
+* @param {...any[]} optionalParams
+*/
+function warn(message, ...optionalParams) {
+	console.warn(message, optionalParams);
+}
+/**
+* Log an error message. Does nothing in a production build
+*
+* @param {*} [message]
+* @param {...any[]} optionalParams
+*/
+function error(message, ...optionalParams) {
+	console.error(message, optionalParams);
+}
+/**
+* Log a debug message. Does nothing in a production build
+*
+* @param {*} [message]
+* @param {...any[]} optionalParams
+*/
+function debug(message, ...optionalParams) {
+	console.debug(message, optionalParams);
+}
+var STRINGS = { "en": {
 	"OK": "OK",
 	"NONE": "NONE",
 	"ERROR": "Error",
@@ -351,45 +387,7 @@ var STRINGS_EN = {
 	"MSG_PANEL_ERROR": "Error Messages",
 	"ABOUT_HASH_LABEL": "Hash:",
 	"QUICKPLOT_DISCLAIMER": "This map was generated client-side and is for reference purposes only."
-};
-// src/utils/logger.ts
-/**
-* Log an informational message. Does nothing in a production build
-*
-* @param {*} [message]
-* @param {...any[]} optionalParams
-*/
-function info(message, ...optionalParams) {
-	console.info(message, optionalParams);
-}
-/**
-* Log a warning message. Does nothing in a production build
-*
-* @param {*} [message]
-* @param {...any[]} optionalParams
-*/
-function warn(message, ...optionalParams) {
-	console.warn(message, optionalParams);
-}
-/**
-* Log an error message. Does nothing in a production build
-*
-* @param {*} [message]
-* @param {...any[]} optionalParams
-*/
-function error(message, ...optionalParams) {
-	console.error(message, optionalParams);
-}
-/**
-* Log a debug message. Does nothing in a production build
-*
-* @param {*} [message]
-* @param {...any[]} optionalParams
-*/
-function debug(message, ...optionalParams) {
-	console.debug(message, optionalParams);
-}
-var STRINGS = { "en": STRINGS_EN };
+} };
 /**
 * Registers a string bundle for the given locale
 *
@@ -1865,17 +1863,17 @@ var import_jsx_runtime = require_jsx_runtime();
 var MnText = ({ component, className, style, children }) => {
 	const cls = ["mrl-text", className].filter(Boolean).join(" ");
 	switch (component !== null && component !== void 0 ? component : "span") {
-		case "p": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+		case "p": return /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 			className: cls,
 			style,
 			children
 		});
-		case "div": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		case "div": return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: cls,
 			style,
 			children
 		});
-		default: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		default: return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 			className: cls,
 			style,
 			children
@@ -1894,32 +1892,32 @@ var MnHeading = ({ level, style, className, children }) => {
 		className
 	].filter(Boolean).join(" ");
 	switch (level) {
-		case 1: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
+		case 1: return /* @__PURE__ */ import_jsx_runtime.jsx("h1", {
 			className: cls,
 			style,
 			children
 		});
-		case 2: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+		case 2: return /* @__PURE__ */ import_jsx_runtime.jsx("h2", {
 			className: cls,
 			style,
 			children
 		});
-		case 3: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h3", {
+		case 3: return /* @__PURE__ */ import_jsx_runtime.jsx("h3", {
 			className: cls,
 			style,
 			children
 		});
-		case 4: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+		case 4: return /* @__PURE__ */ import_jsx_runtime.jsx("h4", {
 			className: cls,
 			style,
 			children
 		});
-		case 5: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h5", {
+		case 5: return /* @__PURE__ */ import_jsx_runtime.jsx("h5", {
 			className: cls,
 			style,
 			children
 		});
-		case 6: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h6", {
+		case 6: return /* @__PURE__ */ import_jsx_runtime.jsx("h6", {
 			className: cls,
 			style,
 			children
@@ -2027,7 +2025,7 @@ var SvgIcon = ({ name, size = 16, style }) => {
 	const iconData = getSvgIconPaths(name);
 	if (!iconData) return null;
 	const { paths, viewBoxSize } = iconData;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("svg", {
 		xmlns: "http://www.w3.org/2000/svg",
 		width: size,
 		height: size,
@@ -2050,7 +2048,7 @@ var MnIcon = ({ icon, style, iconSize }) => {
 	if (!icon) return null;
 	const svgName = getSvgIconName(icon);
 	if (!svgName) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgIcon, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(SvgIcon, {
 		name: svgName,
 		size: iconSize !== null && iconSize !== void 0 ? iconSize : 16,
 		style
@@ -2072,7 +2070,7 @@ var MnButton = ({ type = "button", icon, variant, minimal, active, loading, disa
 		icon && !hasChildren ? "mrl-btn--icon-only" : null,
 		className !== null && className !== void 0 ? className : null
 	].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 		type,
 		className: classes,
 		disabled: disabled || loading,
@@ -2080,15 +2078,15 @@ var MnButton = ({ type = "button", icon, variant, minimal, active, loading, disa
 		title,
 		style,
 		children: [
-			loading && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			loading && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-btn-spinner",
 				"aria-hidden": "true"
 			}),
-			icon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnIcon, {
+			icon && /* @__PURE__ */ import_jsx_runtime.jsx(MnIcon, {
 				icon,
 				iconSize: 16
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-btn-text",
 				children
 			})
@@ -2101,9 +2099,9 @@ var MnButton = ({ type = "button", icon, variant, minimal, active, loading, disa
 * @since 0.15
 */
 var MnRadio = ({ name, label, value, checked, onChange }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 		className: "mrl-radio",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 			type: "radio",
 			name,
 			value,
@@ -2130,9 +2128,9 @@ function computeTickLabels(min, max, labelStepSize, labelValues) {
 var MnSlider = ({ min = 0, max = 100, stepSize, labelStepSize, labelValues, value, onChange, disabled }) => {
 	const range = max - min;
 	const ticks = computeTickLabels(min, max, labelStepSize, labelValues);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "mrl-slider-wrapper",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 			type: "range",
 			className: "mrl-slider",
 			min,
@@ -2141,9 +2139,9 @@ var MnSlider = ({ min = 0, max = 100, stepSize, labelStepSize, labelValues, valu
 			value,
 			disabled,
 			onChange: (e) => onChange === null || onChange === void 0 ? void 0 : onChange(parseFloat(e.target.value))
-		}), ticks.length > 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), ticks.length > 0 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "mrl-slider-labels",
-			children: ticks.map((tick, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: ticks.map((tick, i) => /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-slider-label",
 				style: { left: `${(tick - min) / range * 100}%` },
 				children: tick
@@ -2157,7 +2155,7 @@ var MnSlider = ({ min = 0, max = 100, stepSize, labelStepSize, labelValues, valu
 * @since 0.15
 */
 var MnCollapsible = ({ isOpen, children }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		style: {
 			maxHeight: isOpen ? "9999px" : 0,
 			overflow: isOpen ? "visible" : "hidden",
@@ -2181,25 +2179,25 @@ var DEFAULT_ICON_BY_VARIANT = {
 var MnCallout = ({ variant, title, icon, children }) => {
 	const cls = ["mrl-callout", variant ? `mrl-callout--${variant}` : null].filter(Boolean).join(" ");
 	const resolvedIcon = icon !== null && icon !== void 0 ? icon : variant ? DEFAULT_ICON_BY_VARIANT[variant] : void 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
-		children: resolvedIcon ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: resolvedIcon ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "mrl-callout-content",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-callout-icon",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnIcon, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(MnIcon, {
 					icon: resolvedIcon,
 					iconSize: 20
 				})
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "mrl-callout-body",
-				children: [title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				children: [title && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 					className: "mrl-callout-title",
 					children: title
 				}), children]
 			})]
-		}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+		}) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [title && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 			className: "mrl-callout-title",
 			children: title
 		}), children] })
@@ -2211,9 +2209,9 @@ var MnCallout = ({ variant, title, icon, children }) => {
 * @since 0.15
 */
 var MnCheckbox = ({ checked, label, onChange, disabled, id, name }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 		className: "mrl-checkbox",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 			type: "checkbox",
 			id,
 			name,
@@ -2229,7 +2227,7 @@ var MnCheckbox = ({ checked, label, onChange, disabled, id, name }) => {
 * @since 0.15
 */
 var MnCard = ({ style, children }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "mrl-card",
 		style,
 		children
@@ -2245,7 +2243,7 @@ var MnNumericInput = ({ style, min, max, value, disabled, onChange }) => {
 		const parsed = parseFloat(e.target.value);
 		if (!isNaN(parsed)) onChange === null || onChange === void 0 || onChange(parsed);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 		type: "number",
 		className: "mrl-numeric-input",
 		style,
@@ -2289,19 +2287,19 @@ var MnInputGroup = ({ style, round, autoFocus, leftIcon, placeholder, value, rea
 		leftIcon ? "mrl-input-group--with-left-icon" : null,
 		rightElement ? "mrl-input-group--with-right-element" : null
 	].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: classes,
 		style,
 		children: [
-			leftIcon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			leftIcon && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-input-left-icon",
 				"aria-hidden": "true",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnIcon, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(MnIcon, {
 					icon: leftIcon,
 					iconSize: 14
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 				id,
 				name,
 				type: "text",
@@ -2314,7 +2312,7 @@ var MnInputGroup = ({ style, round, autoFocus, leftIcon, placeholder, value, rea
 				onChange,
 				onClick
 			}),
-			rightElement && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			rightElement && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				ref: rightElementRef,
 				className: "mrl-input-right-element",
 				children: rightElement
@@ -2328,25 +2326,25 @@ var MnInputGroup = ({ style, round, autoFocus, leftIcon, placeholder, value, rea
 * @since 0.15
 */
 var MnNonIdealState = ({ icon, title, description, action }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "mrl-non-ideal-state",
 		children: [
-			icon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			icon && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "mrl-non-ideal-state-icon",
-				children: typeof icon === "string" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnIcon, {
+				children: typeof icon === "string" ? /* @__PURE__ */ import_jsx_runtime.jsx(MnIcon, {
 					icon,
 					iconSize: 40
 				}) : icon
 			}),
-			title && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("h4", {
+			title && /* @__PURE__ */ import_jsx_runtime.jsx("h4", {
 				className: "mrl-non-ideal-state-title",
 				children: title
 			}),
-			description && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			description && /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 				className: "mrl-non-ideal-state-description",
 				children: description
 			}),
-			action && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			action && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				className: "mrl-non-ideal-state-action",
 				children: action
 			})
@@ -2364,7 +2362,7 @@ var MnSpinner = ({ variant, sizePreset = "standard" }) => {
 		`mrl-spinner--${sizePreset}`,
 		variant ? `mrl-spinner--${variant}` : null
 	].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
 		role: "status",
 		"aria-label": "Loading"
@@ -2376,19 +2374,19 @@ var MnSpinner = ({ variant, sizePreset = "standard" }) => {
 * @since 0.15
 */
 var MnSwitch = ({ style, disabled, checked, label, labelElement, onChange }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 		className: "mrl-switch",
 		style,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 				type: "checkbox",
 				checked,
 				disabled,
 				onChange
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-switch-track",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: "mrl-switch-thumb" })
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { className: "mrl-switch-thumb" })
 			}),
 			labelElement !== null && labelElement !== void 0 ? labelElement : label
 		]
@@ -2409,20 +2407,20 @@ var MnSelect = ({ id, name, fill, style, placeholder, value, items, onChange, ke
 		const selected = e.target.value;
 		onChange === null || onChange === void 0 || onChange(selected === "" ? void 0 : selected);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: wrapperCls,
 		style,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("select", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("select", {
 			id,
 			name,
 			value: value !== null && value !== void 0 ? value : "",
 			onChange: handleChange,
-			children: [placeholder !== void 0 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+			children: [placeholder !== void 0 && /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 				value: "",
 				children: placeholder
 			}), items.map((item, idx) => {
 				const key = keyFunc ? keyFunc(item) : idx;
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+				return /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 					value: String(item.value),
 					children: item.label
 				}, key);
@@ -2437,18 +2435,18 @@ var MnSelect = ({ id, name, fill, style, placeholder, value, items, onChange, ke
 */
 var MnFileInput = ({ fill, text, buttonText, onInputChange }) => {
 	const cls = ["mrl-file-input", fill ? "mrl-file-input--fill" : null].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("label", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("label", {
 		className: cls,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 				type: "file",
 				onChange: onInputChange
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-file-input-text",
 				children: text !== null && text !== void 0 ? text : "Choose file…"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-file-input-btn",
 				children: buttonText !== null && buttonText !== void 0 ? buttonText : "Browse"
 			})
@@ -2462,9 +2460,9 @@ var MnFileInput = ({ fill, text, buttonText, onInputChange }) => {
 */
 var MnFormGroup = ({ label, labelFor, inline, children }) => {
 	const cls = ["mrl-form-group", inline ? "mrl-form-group--inline" : null].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: cls,
-		children: [label && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+		children: [label && /* @__PURE__ */ import_jsx_runtime.jsx("label", {
 			htmlFor: labelFor,
 			children: label
 		}), children]
@@ -2492,9 +2490,9 @@ var MnEditableText = ({ value, onChange }) => {
 			setEditing(false);
 		}
 	};
-	if (editing) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+	if (editing) return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 		className: "mrl-editable-text",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 			className: "mrl-editable-text-input",
 			autoFocus: true,
 			value: localValue,
@@ -2503,9 +2501,9 @@ var MnEditableText = ({ value, onChange }) => {
 			onKeyDown: handleKeyDown
 		})
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 		className: "mrl-editable-text",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 			className: "mrl-editable-text-display",
 			onClick: () => setEditing(true),
 			children: localValue
@@ -2570,7 +2568,7 @@ var AppContextProvider = ({ mapguide, children }) => {
 			return (_mapguide$legendSetti4 = mapguide === null || mapguide === void 0 || (_mapguide$legendSetti5 = mapguide.legendSettings) === null || _mapguide$legendSetti5 === void 0 || (_mapguide$legendSetti6 = _mapguide$legendSetti5.provideExtraGroupIconsHtml) === null || _mapguide$legendSetti6 === void 0 ? void 0 : _mapguide$legendSetti6.call(_mapguide$legendSetti5, options)) !== null && _mapguide$legendSetti4 !== void 0 ? _mapguide$legendSetti4 : [];
 		}
 	}), [mapguide]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppContext.Provider, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(AppContext.Provider, {
 		value: providerImpl,
 		children
 	});
@@ -2610,7 +2608,7 @@ var ToolbarContext = import_react.createContext({
 var Icon = (props) => {
 	const spStyle = _objectSpread2({}, props.style || {});
 	if (!spStyle.display) spStyle.display = "inline-block";
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", _objectSpread2(_objectSpread2({
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", _objectSpread2(_objectSpread2({
 		style: spStyle,
 		onClick: props.onClick
 	}, props.otherProps), {}, { children: props.children(props.baseSize) }));
@@ -2621,7 +2619,7 @@ var Icon = (props) => {
 * @since 0.13
 */
 var ImageIcon = (props) => {
-	if (!props.url && !props.spriteClass) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	if (!props.url && !props.spriteClass) return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 	let url;
 	let spriteClass = props.spriteClass;
 	if (props.url && props.url != "images/icons.png") {
@@ -2631,13 +2629,13 @@ var ImageIcon = (props) => {
 	if (spriteClass) {
 		const spStyle = _objectSpread2({}, props.style || {});
 		if (!spStyle.display) spStyle.display = "inline-block";
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", _objectSpread2({
+		return /* @__PURE__ */ import_jsx_runtime.jsx("div", _objectSpread2({
 			style: spStyle,
 			onClick: props.onClick,
 			className: `icon ${spriteClass}`
 		}, props.otherProps));
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", _objectSpread2(_objectSpread2({
+	return /* @__PURE__ */ import_jsx_runtime.jsx("img", _objectSpread2(_objectSpread2({
 		className: "icon",
 		style: props.style,
 		src: url,
@@ -2667,7 +2665,7 @@ function getEnabled(item) {
 }
 var OpacityIcon = import_react.memo(({ opacity, icon, iconSize }) => {
 	const { Icon } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		style: { opacity },
 		icon,
 		iconSize
@@ -2675,23 +2673,23 @@ var OpacityIcon = import_react.memo(({ opacity, icon, iconSize }) => {
 });
 function getIconElement(item, enabled, size) {
 	const iconStyle = getIconStyle(enabled, size);
-	if (item.iconClass || item.icon) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageIcon, {
+	if (item.iconClass || item.icon) return /* @__PURE__ */ import_jsx_runtime.jsx(ImageIcon, {
 		style: iconStyle,
 		url: item.icon,
 		spriteClass: item.iconClass
 	});
 	else if (item.svgIconName) {
 		const { opacity } = iconStyle;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(OpacityIcon, {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(OpacityIcon, {
 			opacity,
 			icon: item.svgIconName,
 			iconSize: size * SVG_SIZE_RATIO
 		});
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, {});
+	} else return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, {});
 }
 function getFlyoutIconElement(isFlownOut, size) {
 	const { Icon } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		icon: isFlownOut ? "chevron-up" : "chevron-down",
 		iconSize: size * SVG_SIZE_RATIO
 	});
@@ -2784,23 +2782,23 @@ var ComponentFlyoutItem = (props) => {
 	const enabled = getEnabled(item);
 	const style = getItemStyle(enabled, selected, size, isMouseOver, vertical);
 	let label = item.label;
-	if (vertical === true) label = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (vertical === true) label = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "rotated-text",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 			className: "rotated-text__inner rotated-text-ccw",
 			children: getText(item.label)
 		})
 	});
 	const ttip = getTooltip(item);
 	const iconEl = getIconElement(item, enabled, size);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: `noselect toolbar-flyout-btn ${selected ? "selected-item" : ""} ${isMouseOver ? "mouse-over" : ""}`,
 		onMouseEnter,
 		onMouseLeave,
 		onClick,
 		style,
 		title: ttip,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			"data-flyout-id": `flyout-${item.flyoutId}`,
 			style: {
 				display: "inline-flex",
@@ -2848,9 +2846,9 @@ var FlyoutMenuReferenceItem = (props) => {
 	let label = menu.label;
 	if (vertical === true) {
 		const text = typeof menu.label === "function" ? menu.label() : menu.label;
-		label = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		label = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "rotated-text",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "rotated-text__inner rotated-text-ccw",
 				children: text
 			})
@@ -2860,14 +2858,14 @@ var FlyoutMenuReferenceItem = (props) => {
 	if (!align) align = vertical === true ? "right bottom" : "bottom right";
 	const ttip = getTooltip(menu);
 	const iconEl = getIconElement(menu, enabled, size);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: `noselect toolbar-flyout-btn ${selected ? "selected-item" : ""} ${isMouseOver ? "mouse-over" : ""}`,
 		onMouseEnter,
 		onMouseLeave,
 		onClick,
 		style,
 		title: ttip,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			"data-flyout-id": `flyout-${menu.flyoutId}`,
 			style: {
 				display: "inline-flex",
@@ -2886,11 +2884,11 @@ var FlyoutMenuReferenceItem = (props) => {
 };
 var ToolbarSeparator = (props) => {
 	const style = getToolbarSeparatorItemStyle(props.size, props.vertical);
-	if (props.vertical === true) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	if (props.vertical === true) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "noselect toolbar-separator-vertical",
 		style
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "noselect toolbar-separator-horizontal",
 		style,
 		"aria-hidden": "true"
@@ -2919,7 +2917,7 @@ var ToolbarButton = (props) => {
 	else ttip = item.tooltip;
 	if (!enabled) style.opacity = .3;
 	const iconEl = getIconElement(item, enabled, height);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `noselect toolbar-btn ${selected ? "selected-item" : ""} ${isMouseOver && enabled ? "mouse-over" : ""}`,
 		onMouseEnter,
 		onMouseLeave,
@@ -3037,30 +3035,30 @@ var Toolbar = (props) => {
 		height: vertical === true ? height : "100%"
 	};
 	const iconSize = height * SVG_SIZE_RATIO;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContext.Provider, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContext.Provider, {
 		value: providerImpl,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: outerStyle,
 			className: `has-flyout noselect ${containerClass}`,
 			children: [
-				canScrollBefore && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				canScrollBefore && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "noselect toolbar-scroll-btn",
 					style: scrollBtnStyle,
 					onClick: onScrollBefore,
 					title: vertical === true ? "Scroll up" : "Scroll left",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 						icon: vertical === true ? "chevron-up" : "chevron-left",
 						iconSize
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					ref: scrollContainerRef,
 					className: "toolbar-scroll-container",
 					style: scrollContainerStyle,
 					children: childItems.map((item, index) => {
 						if (isComponentFlyout(item)) {
 							const isFlownOut = flyoutStates && !!flyoutStates[item.flyoutId];
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ComponentFlyoutItem, {
+							return /* @__PURE__ */ import_jsx_runtime.jsx(ComponentFlyoutItem, {
 								size: height,
 								item,
 								vertical,
@@ -3068,17 +3066,17 @@ var Toolbar = (props) => {
 							}, index);
 						} else if (isMenuRef(item)) {
 							const isFlownOut = flyoutStates && !!flyoutStates[item.flyoutId];
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutMenuReferenceItem, {
+							return /* @__PURE__ */ import_jsx_runtime.jsx(FlyoutMenuReferenceItem, {
 								size: height,
 								menu: item,
 								vertical,
 								isFlownOut
 							}, index);
-						} else if (item.isSeparator === true) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarSeparator, {
+						} else if (item.isSeparator === true) return /* @__PURE__ */ import_jsx_runtime.jsx(ToolbarSeparator, {
 							size: height,
 							vertical
 						}, index);
-						else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarButton, {
+						else return /* @__PURE__ */ import_jsx_runtime.jsx(ToolbarButton, {
 							height,
 							item,
 							vertical,
@@ -3086,12 +3084,12 @@ var Toolbar = (props) => {
 						}, index);
 					})
 				}),
-				canScrollAfter && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				canScrollAfter && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "noselect toolbar-scroll-btn",
 					style: scrollBtnStyle,
 					onClick: onScrollAfter,
 					title: vertical === true ? "Scroll down" : "Scroll right",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 						icon: vertical === true ? "chevron-down" : "chevron-right",
 						iconSize
 					})
@@ -3102,28 +3100,28 @@ var Toolbar = (props) => {
 };
 // src/components/elements/providers/minimal/menu.tsx
 var MnMenuItems = ({ items, onInvoked }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: items.map((item, idx) => {
-		if (item.isSeparator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: items.map((item, idx) => {
+		if (item.isSeparator) return /* @__PURE__ */ import_jsx_runtime.jsx("li", {
 			className: "mrl-menu-separator",
 			role: "separator"
 		}, idx);
-		if (isMenu(item)) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+		if (isMenu(item)) return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 			className: "mrl-submenu",
 			role: "none",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "mrl-menu-item",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "mrl-menu-item-icon-slot",
 					"aria-hidden": "true",
-					children: (item.icon || item.iconClass) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageIcon, {
+					children: (item.icon || item.iconClass) && /* @__PURE__ */ import_jsx_runtime.jsx(ImageIcon, {
 						url: item.icon,
 						spriteClass: item.iconClass
 					})
 				}), getText(item.label)]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 				className: "mrl-menu",
 				role: "menu",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnMenuItems, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(MnMenuItems, {
 					items: item.childItems,
 					onInvoked
 				})
@@ -3137,15 +3135,15 @@ var MnMenuItems = ({ items, onInvoked }) => {
 				onInvoked === null || onInvoked === void 0 || onInvoked();
 			}
 		};
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 			className: `mrl-menu-item${!enabled ? " mrl-menu-item--disabled" : ""}`,
 			role: "menuitem",
 			"aria-disabled": !enabled,
 			onClick: handleClick,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-menu-item-icon-slot",
 				"aria-hidden": "true",
-				children: (item.icon || item.iconClass) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageIcon, {
+				children: (item.icon || item.iconClass) && /* @__PURE__ */ import_jsx_runtime.jsx(ImageIcon, {
 					url: item.icon,
 					spriteClass: item.iconClass
 				})
@@ -3158,10 +3156,10 @@ var MnMenuItems = ({ items, onInvoked }) => {
 * @since 0.15
 */
 var MnMenuComponent = ({ items, onInvoked }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 		className: "mrl-menu",
 		role: "menu",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnMenuItems, {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(MnMenuItems, {
 			items,
 			onInvoked
 		})
@@ -3181,20 +3179,20 @@ var MnTabSet = ({ id, className, tabs, activeTabId, onTabChanged }) => {
 		onTabChanged === null || onTabChanged === void 0 || onTabChanged(tabId);
 	};
 	const cls = ["mrl-tab-set", className].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		id,
 		className: cls,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "mrl-tab-list",
 			role: "tablist",
-			children: tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			children: tabs.map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				role: "tab",
 				"aria-selected": tab.id === activeId,
 				className: `mrl-tab${tab.id === activeId ? " mrl-tab--active" : ""}`,
 				onClick: () => handleTabClick(tab.id),
 				children: tab.title
 			}, `mrl-tab-${tab.id}`))
-		}), tabs.map((tab) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), tabs.map((tab) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			role: "tabpanel",
 			className: "mrl-tab-panel",
 			hidden: tab.id !== activeId,
@@ -3211,28 +3209,28 @@ var MnDrawer = ({ title, isOpen, position = "right", onClose, children }) => {
 	if (typeof document === "undefined") return null;
 	const posClass = `mrl-drawer--${position}`;
 	const openClass = isOpen ? " mrl-drawer--open" : "";
-	return import_react_dom.createPortal(/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [isOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return import_react_dom.createPortal(/* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [isOpen && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "mrl-drawer-backdrop",
 		onClick: onClose
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `mrl-drawer ${posClass}${openClass}`,
 		role: "dialog",
 		"aria-modal": "true",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "mrl-drawer-header",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("span", {
 				className: "mrl-drawer-title",
 				children: title
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 				className: "mrl-drawer-close mrl-btn mrl-btn--minimal",
 				onClick: onClose,
 				"aria-label": "Close",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgIcon, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(SvgIcon, {
 					name: "cross",
 					size: 14
 				})
 			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "mrl-drawer-body",
 			children
 		})]
@@ -3260,13 +3258,13 @@ var MnPopover = ({ position, children }) => {
 	const trigger = childArray[0];
 	const content = childArray[1];
 	if (!trigger) return null;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_Popover.Popover, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(import_Popover.Popover, {
 		isOpen,
 		positions: [mapPosition$1(position)],
-		content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: content }),
+		content: /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: content }),
 		containerClassName: "mrl-popover-container",
 		onClickOutside: () => setIsOpen(false),
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 			onClick: () => setIsOpen((prev) => !prev),
 			children: trigger
 		})
@@ -3292,18 +3290,18 @@ var MnToaster = import_react.forwardRef((props, ref) => {
 		show(message) {
 			const variant = message.variant;
 			const classes = ["mrl-toast", variant ? `mrl-toast--${variant}` : null].filter(Boolean).join(" ");
-			return zt.custom(/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			return zt.custom(/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: classes,
 				role: "status",
 				"aria-live": "polite",
-				children: [message.icon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				children: [message.icon && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "mrl-toast-icon",
 					"aria-hidden": "true",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnIcon, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(MnIcon, {
 						icon: message.icon,
 						iconSize: 16
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "mrl-toast-message",
 					children: message.message
 				})]
@@ -3313,7 +3311,7 @@ var MnToaster = import_react.forwardRef((props, ref) => {
 			zt.dismiss(key);
 		}
 	}));
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Fe, { position: mapPosition(props.position) });
+	return /* @__PURE__ */ import_jsx_runtime.jsx(Fe, { position: mapPosition(props.position) });
 });
 MnToaster.displayName = "MnToaster";
 // src/components/elements/providers/minimal/dialog.tsx
@@ -3323,29 +3321,29 @@ MnToaster.displayName = "MnToaster";
 */
 var MnDialog = ({ icon, isOpen, title, onClose, children }) => {
 	if (typeof document === "undefined" || !isOpen) return null;
-	return import_react_dom.createPortal(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return import_react_dom.createPortal(/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "mrl-dialog-backdrop",
 		onClick: (e) => {
 			if (e.target === e.currentTarget) onClose === null || onClose === void 0 || onClose();
 		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "mrl-dialog-shell",
 			role: "dialog",
 			"aria-modal": "true",
-			children: [title && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: [title && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: "mrl-dialog-header",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h5", { children: [icon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("h5", { children: [icon && /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 					className: "mrl-dialog-icon",
 					"aria-hidden": "true",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MnIcon, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(MnIcon, {
 						icon,
 						iconSize: 18
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: title })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: title })] }), /* @__PURE__ */ import_jsx_runtime.jsx("button", {
 					className: "mrl-dialog-close mrl-btn mrl-btn--minimal",
 					onClick: onClose,
 					"aria-label": "Close",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SvgIcon, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(SvgIcon, {
 						name: "cross",
 						size: 14
 					})
@@ -3360,7 +3358,7 @@ var MnDialog = ({ icon, isOpen, title, onClose, children }) => {
 */
 var MnDialogContainer = ({ style, className, children }) => {
 	const cls = ["mrl-dialog-container", className].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
 		style,
 		children
@@ -3372,7 +3370,7 @@ var MnDialogContainer = ({ style, className, children }) => {
 */
 var MnDialogShell = ({ style, className, children }) => {
 	const cls = ["mrl-dialog-shell", className].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
 		style,
 		role: "dialog",
@@ -3386,7 +3384,7 @@ var MnDialogShell = ({ style, className, children }) => {
 */
 var MnDialogHeader = ({ className, children }) => {
 	const cls = ["mrl-dialog-header", className].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
 		children
 	});
@@ -3397,7 +3395,7 @@ var MnDialogHeader = ({ className, children }) => {
 */
 var MnDialogBody = ({ style, className, children }) => {
 	const cls = ["mrl-dialog-body", className].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
 		style,
 		children
@@ -3409,7 +3407,7 @@ var MnDialogBody = ({ style, className, children }) => {
 */
 var MnDialogFooter = ({ style, className, children }) => {
 	const cls = ["mrl-dialog-footer", className].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
 		style,
 		children
@@ -3421,7 +3419,7 @@ var MnDialogFooter = ({ style, className, children }) => {
 */
 var MnDialogFooterActions = ({ style, className, children }) => {
 	const cls = ["mrl-dialog-footer-actions", className].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: cls,
 		style,
 		children
@@ -3439,7 +3437,7 @@ var MnHtmlTable = ({ condensed, bordered, className, style, children }) => {
 		bordered ? "mrl-table--bordered" : null,
 		className !== null && className !== void 0 ? className : null
 	].filter(Boolean).join(" ");
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("table", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("table", {
 		className: cls,
 		style,
 		children
@@ -3508,7 +3506,7 @@ var ElementProvider = ElementContext.Provider;
 function TypedSelect(props) {
 	const { id, name, value, onChange, items, fill, placeholder, keyFunc, style } = props;
 	const { Select } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Select, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(Select, {
 		id,
 		name,
 		value,
@@ -3528,7 +3526,7 @@ function TypedSelect(props) {
 * @since 0.15
 */
 var ElementGroup = ({ style, vertical, children }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		style,
 		className: `mrl-element-group ${vertical === true ? "mrl-element-group-vertical" : "mrl-element-group-horizontal"}`,
 		children
@@ -3559,17 +3557,17 @@ var Error$1 = (props) => {
 		if (props.errorRenderer) return props.errorRenderer(err);
 		else {
 			const stack = normalizeStack(err);
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+			return /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 				variant: "danger",
 				icon: "error",
 				title: err.message,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 					className: "error-stack",
-					children: stack.map((ln, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ln }, `stack-line-${i}`))
+					children: stack.map((ln, i) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: ln }, `stack-line-${i}`))
 				})
 			});
 		}
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+	} else return /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 		variant: "danger",
 		icon: "error",
 		title: err
@@ -3636,7 +3634,7 @@ var PlaceholderComponent = (props) => {
 	const { id, componentProps, locale } = props;
 	const factory = getComponentFactory(id);
 	if (factory) return factory(componentProps);
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Error$1, { error: tr("ERR_UNREGISTERED_COMPONENT", locale, { componentId: id }) });
+	else return /* @__PURE__ */ import_jsx_runtime.jsx(Error$1, { error: tr("ERR_UNREGISTERED_COMPONENT", locale, { componentId: id }) });
 };
 // src/utils/number.ts
 var SHIM_EPSILON = Math.pow(2, -52);
@@ -6061,7 +6059,7 @@ function initDefaultCommands() {
                                 <title>Print View</title>
                                 `;
 					printWindow.document.body.innerHTML = "<div id=\"print\"></div>";
-					(0, import_client.createRoot)(printWindow.document.getElementById("print")).render(el);
+					import_client.createRoot(printWindow.document.getElementById("print")).render(el);
 				}
 			} });
 		}
@@ -6117,7 +6115,7 @@ var MapProviderContext = import_react.createContext({});
 * 
 * @since 0.14
 */
-var ReduxProvider = ({ store, children }) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Provider, {
+var ReduxProvider = ({ store, children }) => /* @__PURE__ */ import_jsx_runtime.jsx(Provider, {
 	store,
 	children
 });
@@ -6144,7 +6142,7 @@ function useAppState(selector, equalityFn) {
 * @since 0.14
 */
 var MapProviderContextProvider = ({ value, children }) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapProviderContext.Provider, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(MapProviderContext.Provider, {
 		value,
 		children
 	});
@@ -6168,11 +6166,11 @@ var MapContextProvider = ({ value, store, children }) => {
 		};
 	}, [value, store]);
 	let inner = children;
-	if (store) inner = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ReduxProvider, {
+	if (store) inner = /* @__PURE__ */ import_jsx_runtime.jsx(ReduxProvider, {
 		store,
 		children
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapProviderContextProvider, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(MapProviderContextProvider, {
 		value,
 		children: inner
 	});
@@ -6187,8 +6185,8 @@ var selectActiveMapLayers = createSelector([(state) => state.config.activeMapNam
 	}
 });
 function usePrevious(value) {
-	const ref = (0, import_react.useRef)();
-	(0, import_react.useEffect)(() => {
+	const ref = import_react.useRef();
+	import_react.useEffect(() => {
 		ref.current = value;
 	}, [value]);
 	return ref.current;
@@ -6570,7 +6568,7 @@ var ToolbarContainer = (props) => {
 			tbContainerStyle.overflow = "auto";
 		}
 		const childItems = processMenuItems(toolbar.items.map((tb) => mapToolbarReference(tb, tbState, invokeCommandAction)));
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toolbar, {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(Toolbar, {
 			vertical,
 			hideVerticalLabels,
 			childItems,
@@ -6582,7 +6580,7 @@ var ToolbarContainer = (props) => {
 			onOpenFlyout,
 			onCloseFlyout
 		});
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
+	} else return /* @__PURE__ */ import_jsx_runtime.jsx("div", {});
 };
 // src/components/flyout-region.tsx
 /**
@@ -6610,7 +6608,7 @@ var FlyoutRegion = (props) => {
 			document.removeEventListener("touchstart", dismissContextMenu, true);
 		};
 	}, [isContextMenuOpen, props.onCloseFlyout]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: (() => {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: (() => {
 		const children = [];
 		for (const flyoutId in props.flyoutConf) {
 			const flyout = props.flyoutConf[flyoutId];
@@ -6638,22 +6636,22 @@ var FlyoutRegion = (props) => {
 				};
 				let className = "mg-flyout-menu-container";
 				if (flyout.componentName) className = "mg-flyout-component-container";
-				children.push(/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children.push(/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					ref: flyoutId === "MapContextMenu" ? contextMenuRef : void 0,
 					className,
 					style: containerStyle,
 					children: [(() => {
-						if (flyout.componentName) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						if (flyout.componentName) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: flyout.componentName,
 							componentProps: flyout.componentProps,
 							locale: props.locale
 						});
-						else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuComponent, {
+						else return /* @__PURE__ */ import_jsx_runtime.jsx(MenuComponent, {
 							items,
 							onInvoked: invoked
 						});
 					})(), (() => {
-						if (flyoutId === "TaskMenu") return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("iframe", {
+						if (flyoutId === "TaskMenu") return /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 							src: "about:blank",
 							className: "iframe-iehack-zindex"
 						});
@@ -6683,7 +6681,7 @@ var FlyoutRegionContainer = () => {
 			prepared[flyoutId].metrics = flyouts[flyoutId].metrics;
 		} else prepared[flyoutId] = flyouts[flyoutId];
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegion, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegion, {
 		flyoutConf: prepared,
 		onCloseFlyout,
 		locale
@@ -6719,7 +6717,7 @@ var FormFrameShim = class extends import_react.Component {
 	}
 	render() {
 		const { target, action, params } = this.state;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("form", {
+		return /* @__PURE__ */ import_jsx_runtime.jsx("form", {
 			style: {
 				visibility: "hidden",
 				width: 0,
@@ -6733,7 +6731,7 @@ var FormFrameShim = class extends import_react.Component {
 			encType: "application/x-www-form-urlencoded",
 			children: (() => {
 				const fields = [];
-				for (let i = 0; i < params.length; i += 2) fields.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				for (let i = 0; i < params.length; i += 2) fields.push(/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 					id: `f${i}`,
 					type: "hidden",
 					name: params[i],
@@ -7330,21 +7328,21 @@ var FusionWidgetApiShim = class FusionWidgetApiShim {
 	}
 	info(msg) {
 		const { viewer } = this.parent.props;
-		if (viewer.isReady()) this._activeToast = viewer.toastPrimary("info-sign", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		if (viewer.isReady()) this._activeToast = viewer.toastPrimary("info-sign", /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "mg-fusion-message",
 			dangerouslySetInnerHTML: { __html: purify_default.sanitize(msg) }
 		}));
 	}
 	warn(msg) {
 		const { viewer } = this.parent.props;
-		if (viewer.isReady()) this._activeToast = viewer.toastPrimary("warning-sign", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		if (viewer.isReady()) this._activeToast = viewer.toastPrimary("warning-sign", /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "mg-fusion-message",
 			dangerouslySetInnerHTML: { __html: purify_default.sanitize(msg) }
 		}));
 	}
 	error(msg) {
 		const { viewer } = this.parent.props;
-		if (viewer.isReady()) this._activeToast = viewer.toastPrimary("error", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		if (viewer.isReady()) this._activeToast = viewer.toastPrimary("error", /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "mg-fusion-message",
 			dangerouslySetInnerHTML: { __html: purify_default.sanitize(msg) }
 		}));
@@ -7918,7 +7916,7 @@ var ViewerApiShimInner = class extends import_react.Component {
 		if (nextProps.busyCount != prevProps.busyCount) this.triggerFusionEvent(this.fusionAPI.Event.MAP_BUSY_CHANGED);
 	}
 	render() {
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormFrameShim, { ref: this.onFormFrameMounted }) });
+		return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(FormFrameShim, { ref: this.onFormFrameMounted }) });
 	}
 };
 var ViewerApiShim = () => {
@@ -7935,7 +7933,7 @@ var ViewerApiShim = () => {
 	const invokeCommandAction = (cmd, parameters) => dispatch(invokeCommand(cmd, viewer, parameters));
 	const setSelectionAction = (mapName, res) => dispatch(setSelection(mapName, res));
 	const queryMapFeaturesAction = (mapName, options) => dispatch(queryMapFeatures(mapName, options));
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShimInner, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShimInner, {
 		map,
 		viewer,
 		selectionSet,
@@ -7954,7 +7952,7 @@ var ViewerApiShim = () => {
 var DIAG_HEADER_HEIGHT = 40;
 var RndModalDialog = (props) => {
 	const { Icon, Button, NonIdealState, Heading, DialogContainer, DialogShell, DialogHeader, DialogBody } = useElementContext();
-	if (props.isOpen === false) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
+	if (props.isOpen === false) return /* @__PURE__ */ import_jsx_runtime.jsx("div", {});
 	const [isDragging, setIsDragging] = import_react.useState(false);
 	const [isResizing, setIsResizing] = import_react.useState(false);
 	const [diagWidth, setDiagWidth] = import_react.useState(props.width);
@@ -7978,7 +7976,7 @@ var RndModalDialog = (props) => {
 	}, ZINDEX);
 	const rndStyle = _objectSpread2({}, ZINDEX);
 	const diagSize = [diagWidth, diagHeight - DIAG_HEADER_HEIGHT];
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Rnd, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(Rnd, {
 		style: rndStyle,
 		enableResizing: {
 			bottomRight: true,
@@ -8031,17 +8029,17 @@ var RndModalDialog = (props) => {
 			width: props.width,
 			height: props.height
 		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogContainer, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogShell, {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(DialogContainer, { children: /* @__PURE__ */ import_jsx_runtime.jsxs(DialogShell, {
 			style: modalStyle,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogHeader, {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs(DialogHeader, {
 				className: "noselect mrl-modal-diag-drag-handle mrl-rnd-modal-header",
 				children: [
-					props.icon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: props.icon }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+					props.icon && /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: props.icon }),
+					/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 						level: 4,
 						children: props.title
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 						className: "mrl-modal-diag-close-btn",
 						onClick: props.onClose,
 						"aria-label": tr("ACTION_CLOSE", props.locale),
@@ -8049,11 +8047,11 @@ var RndModalDialog = (props) => {
 						icon: "small-cross"
 					})
 				]
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogBody, {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx(DialogBody, {
 				className: "mrl-rnd-modal-body",
 				style: modalBodyStyle,
 				children: (() => {
-					if (props.enableInteractionMask && (isResizing || isDragging)) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
+					if (props.enableInteractionMask && (isResizing || isDragging)) return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
 						icon: "arrows-horizontal",
 						description: tr(isResizing ? "WINDOW_RESIZING" : "WINDOW_MOVING", props.locale)
 					});
@@ -8081,8 +8079,8 @@ var ModalLauncher = (props) => {
 	const onModalChanged = (name, args) => {
 		dispatch(updateModal(name, args));
 	};
-	if (!modal) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [Object.keys(modal).map((key) => {
+	if (!modal) return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [Object.keys(modal).map((key) => {
 		var _diag$modal$position, _diag$modal$size;
 		const diag = modal[key];
 		const pos = (_diag$modal$position = diag.modal.position) !== null && _diag$modal$position !== void 0 ? _diag$modal$position : DEFAULT_MODAL_POSITION;
@@ -8091,7 +8089,7 @@ var ModalLauncher = (props) => {
 			const componentId = getComponentId(diag);
 			if (componentId) {
 				const componentRenderer = getComponentFactory(componentId.name);
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RndModalDialog, {
+				return /* @__PURE__ */ import_jsx_runtime.jsx(RndModalDialog, {
 					title: diag.modal.title,
 					x: pos[0],
 					y: pos[1],
@@ -8107,11 +8105,11 @@ var ModalLauncher = (props) => {
 						if (componentRenderer) {
 							if (isModalComponentDisplayOptions(diag)) return componentRenderer(diag.componentProps);
 							else return componentRenderer(componentId.props);
-						} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Error$1, { error: tr("ERR_UNREGISTERED_COMPONENT", locale, { componentId }) });
+						} else return /* @__PURE__ */ import_jsx_runtime.jsx(Error$1, { error: tr("ERR_UNREGISTERED_COMPONENT", locale, { componentId }) });
 					}
 				}, key);
-			} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Error$1, { error: tr("ERR_NO_COMPONENT_ID", locale) });
-		} else if (isModalDisplayOptions(diag)) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RndModalDialog, {
+			} else return /* @__PURE__ */ import_jsx_runtime.jsx(Error$1, { error: tr("ERR_NO_COMPONENT_ID", locale) });
+		} else if (isModalDisplayOptions(diag)) return /* @__PURE__ */ import_jsx_runtime.jsx(RndModalDialog, {
 			title: diag.modal.title,
 			isOpen: true,
 			x: pos[0],
@@ -8122,7 +8120,7 @@ var ModalLauncher = (props) => {
 			height: size[1],
 			onChange: (args) => onModalChanged(key, args),
 			onClose: () => onCloseModal(key),
-			children: ([w, h]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("iframe", {
+			children: ([w, h]) => /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 				frameBorder: 0,
 				src: diag.url,
 				width: w,
@@ -9740,19 +9738,19 @@ var InitWarningDisplay = () => {
 	const acknowledge = () => dispatch(acknowledgeInitWarnings());
 	const warnings = useInitWarnings();
 	const locale = useViewerLocale();
-	if (warnings && warnings.length && acknowledge) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Dialog, {
+	if (warnings && warnings.length && acknowledge) return /* @__PURE__ */ import_jsx_runtime.jsxs(Dialog, {
 		icon: "warning-sign",
 		isOpen: true,
 		usePortal: false,
 		onClose: acknowledge,
 		title: tr("WARNING", locale),
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(DialogBody, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("INIT_WARNINGS_FOUND", locale) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: warnings.map((w) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: w }, w)) })] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooter, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DialogFooterActions, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs(DialogBody, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("INIT_WARNINGS_FOUND", locale) }), /* @__PURE__ */ import_jsx_runtime.jsx("ul", { children: warnings.map((w) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: w }, w)) })] }), /* @__PURE__ */ import_jsx_runtime.jsx(DialogFooter, { children: /* @__PURE__ */ import_jsx_runtime.jsx(DialogFooterActions, { children: /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 			variant: "primary",
 			onClick: acknowledge,
 			children: tr("OK", locale)
 		}) }) })]
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 };
 // src/reducers/template.ts
 var TEMPLATE_INITIAL_STATE = {
@@ -9882,7 +9880,7 @@ var Pane = (props) => {
 		if (props.vertical) style.height = `${size}${unit}`;
 		else style.width = `${size}${unit}`;
 	} else classes += " layout-pane-primary";
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: classes,
 		style,
 		children: props.children
@@ -10033,7 +10031,7 @@ var SplitterLayout = (props) => {
 	if (props.vertical) containerClasses += " splitter-layout-vertical";
 	if (resizing) containerClasses += " layout-changing";
 	const children = import_react.Children.toArray(props.children).slice(0, 2);
-	if (children.length === 0) children.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {}));
+	if (children.length === 0) children.push(/* @__PURE__ */ import_jsx_runtime.jsx("div", {}));
 	const wrappedChildren = [];
 	const primaryIndex = props.primaryIndex !== 0 && props.primaryIndex !== 1 ? 0 : props.primaryIndex;
 	for (let i = 0; i < children.length; ++i) {
@@ -10043,7 +10041,7 @@ var SplitterLayout = (props) => {
 			primary = false;
 			size = secondaryPaneSize;
 		}
-		wrappedChildren.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Pane, {
+		wrappedChildren.push(/* @__PURE__ */ import_jsx_runtime.jsx(Pane, {
 			vertical: props.vertical,
 			percentage: props.percentage,
 			primary,
@@ -10051,12 +10049,12 @@ var SplitterLayout = (props) => {
 			children: children[i]
 		}, i));
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: containerClasses,
 		ref: containerRef,
 		children: [
 			wrappedChildren[0],
-			wrappedChildren.length > 1 && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			wrappedChildren.length > 1 && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				role: "separator",
 				className: "layout-splitter",
 				ref: splitterRef,
@@ -10096,13 +10094,13 @@ var AjaxViewerLayout = () => {
 	const bottomOffset = hasStatusBar ? 20 : 0;
 	const lgStyle = {};
 	const selStyle = {};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					position: "absolute",
 					left: 0,
@@ -10110,14 +10108,14 @@ var AjaxViewerLayout = () => {
 					top: 0,
 					bottom: bottomOffset
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SplitterLayout, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs(SplitterLayout, {
 					customClassName: "ajax-viewer-splitter",
 					primaryIndex: 0,
 					secondaryInitialSize: initTaskPaneWidth,
 					onDragStart,
 					onDragEnd,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [(() => {
-						if (hasToolbar) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [(() => {
+						if (hasToolbar) return /* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: WEBLAYOUT_TOOLBAR,
 							containerStyle: {
 								position: "absolute",
@@ -10128,7 +10126,7 @@ var AjaxViewerLayout = () => {
 								backgroundColor: TOOLBAR_BACKGROUND_COLOR
 							}
 						});
-					})(), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					})(), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						style: {
 							position: "absolute",
 							left: 0,
@@ -10136,27 +10134,27 @@ var AjaxViewerLayout = () => {
 							bottom: 0,
 							right: 0
 						},
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SplitterLayout, {
+						children: /* @__PURE__ */ import_jsx_runtime.jsxs(SplitterLayout, {
 							customClassName: "ajax-viewer-splitter",
 							primaryIndex: 1,
 							secondaryInitialSize: initInfoPaneWidth,
 							onSecondaryPaneSizeChange: onSplitterChanged,
 							children: [(() => {
-								if (hasLegend || hasSelectionPanel) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SplitterLayout, {
+								if (hasLegend || hasSelectionPanel) return /* @__PURE__ */ import_jsx_runtime.jsxs(SplitterLayout, {
 									customClassName: "ajax-viewer-splitter",
 									vertical: true,
 									onDragStart,
 									onDragEnd,
 									children: [(() => {
-										if (hasLegend) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										if (hasLegend) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "ajax-sidebar-panel",
 											style: lgStyle,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "ajax-sidebar-panel-heading",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: tr("TPL_TITLE_LEGEND", locale) })
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: tr("TPL_TITLE_LEGEND", locale) })
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "ajax-sidebar-panel-body",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 													id: DefaultComponentNames.Legend,
 													locale,
 													componentProps: DEFAULT_LEGEND_COMPONENT_PROPS$5
@@ -10164,15 +10162,15 @@ var AjaxViewerLayout = () => {
 											})]
 										});
 									})(), (() => {
-										if (hasSelectionPanel) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+										if (hasSelectionPanel) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 											className: "ajax-sidebar-panel",
 											style: selStyle,
-											children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+											children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "ajax-sidebar-panel-heading",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: tr("TPL_TITLE_SELECTION_PANEL", locale) })
-											}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+												children: /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: tr("TPL_TITLE_SELECTION_PANEL", locale) })
+											}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 												className: "ajax-sidebar-panel-body",
-												children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+												children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 													id: DefaultComponentNames.SelectionPanel,
 													locale
 												})
@@ -10180,7 +10178,7 @@ var AjaxViewerLayout = () => {
 										});
 									})()]
 								});
-							})(), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+							})(), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 								style: {
 									position: "absolute",
 									left: 0,
@@ -10188,11 +10186,11 @@ var AjaxViewerLayout = () => {
 									top: 0,
 									bottom: 0
 								},
-								children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+								children: [/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 									id: DefaultComponentNames.Map,
 									locale
 								}), (() => {
-									if (hasNavigator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+									if (hasNavigator) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 										id: DefaultComponentNames.Navigator,
 										locale
 									});
@@ -10200,7 +10198,7 @@ var AjaxViewerLayout = () => {
 							})]
 						})
 					})] }), (() => {
-						if (hasTaskPane) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						if (hasTaskPane) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							locale,
 							id: DefaultComponentNames.TaskPane,
 							componentProps: { isResizing }
@@ -10209,7 +10207,7 @@ var AjaxViewerLayout = () => {
 				})
 			}),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					style: {
 						position: "absolute",
 						left: 0,
@@ -10219,33 +10217,33 @@ var AjaxViewerLayout = () => {
 						backgroundColor: TOOLBAR_BACKGROUND_COLOR
 					},
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.MouseCoordinates,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ScaleDisplay,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ViewSize,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.SelectedFeatureCount,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.PoweredByMapGuide,
 							locale
 						})
 					]
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalLauncher, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ModalLauncher, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {})
 		]
 	});
 };
@@ -10339,13 +10337,13 @@ var SidebarHeader = (props) => {
 		margin: 0
 	};
 	sbHeaderStyle.paddingLeft = 10;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("h1", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("h1", {
 		style: sbHeaderStyle,
 		className: "sidebar-header",
-		children: [props.text, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: [props.text, /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 			className: "sidebar-close",
 			onClick: props.onCloseClick,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("i", { className: "icon-left-open" })
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("i", { className: "icon-left-open" })
 		})]
 	});
 };
@@ -10392,73 +10390,73 @@ var Sidebar = (props) => {
 		}
 	}, [lastAction]);
 	const { position, busy, collapsed, activeTab } = props;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: `sidebar ${collapsed ? "collapsed" : ""} sidebar-${position}`,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "sidebar-tabs",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("ul", {
 				role: "tablist",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: (() => {
-						if (busy === true) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, { sizePreset: "small" }) });
-						else if (collapsed) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("li", { children: (() => {
+						if (busy === true) return /* @__PURE__ */ import_jsx_runtime.jsx("a", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Spinner, { sizePreset: "small" }) });
+						else if (collapsed) return /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							onClick: onClickExpand,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "menu-open" })
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "menu-open" })
 						});
-						else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+						else return /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							onClick: onClickCollapse,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "menu-closed" })
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "menu-closed" })
 						});
 					})() }),
 					(() => {
-						if (props.taskpane) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+						if (props.taskpane) return /* @__PURE__ */ import_jsx_runtime.jsx("li", {
 							className: collapsed == false && activeTab == "tasks" ? "active" : "",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 								onClick: onActivateTasks,
 								title: tr("TPL_SIDEBAR_OPEN_TASKPANE", props.locale),
 								role: "tab",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "application" })
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "application" })
 							})
 						});
 					})(),
 					(() => {
-						if (props.legend) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+						if (props.legend) return /* @__PURE__ */ import_jsx_runtime.jsx("li", {
 							className: collapsed == false && activeTab == "legend" ? "active" : "",
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 								onClick: onActivateLegend,
 								title: tr("TPL_SIDEBAR_OPEN_LEGEND", props.locale),
 								role: "tab",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "layers" })
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "layers" })
 							})
 						});
 					})(),
 					(() => {
-						if (props.selection) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+						if (props.selection) return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 							className: collapsed == false && activeTab == "selection" ? "active" : "",
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx("a", {
 								onClick: onActivateSelection,
 								title: tr("TPL_SIDEBAR_OPEN_SELECTION_PANEL", props.locale),
 								role: "tab",
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "th" })
-							}), props.hasSelection && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "th" })
+							}), props.hasSelection && /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "sidebar-has-selection-badge",
 								children: "\xA0"
 							})]
 						});
 					})(),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { className: "sidebar-separator" })
+					/* @__PURE__ */ import_jsx_runtime.jsx("li", { className: "sidebar-separator" })
 				]
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "sidebar-content",
 			children: [
 				(() => {
-					if (props.taskpane) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					if (props.taskpane) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `sidebar-pane ${activeTab == "tasks" ? "active" : ""}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarHeader, {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(SidebarHeader, {
 							text: tr("TPL_TITLE_TASKPANE", props.locale),
 							onCloseClick: onClickCollapse
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							style: {
 								position: "absolute",
 								top: 40,
@@ -10466,7 +10464,7 @@ var Sidebar = (props) => {
 								right: 0,
 								left: 0
 							},
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								id: DefaultComponentNames.TaskPane,
 								locale: props.locale
 							})
@@ -10474,12 +10472,12 @@ var Sidebar = (props) => {
 					});
 				})(),
 				(() => {
-					if (props.legend) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					if (props.legend) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `sidebar-pane ${activeTab == "legend" ? "active" : ""}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarHeader, {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(SidebarHeader, {
 							text: tr("TPL_TITLE_LEGEND", props.locale),
 							onCloseClick: onClickCollapse
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							style: {
 								position: "absolute",
 								top: 40,
@@ -10488,7 +10486,7 @@ var Sidebar = (props) => {
 								left: 0,
 								overflow: "auto"
 							},
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								id: DefaultComponentNames.Legend,
 								locale: props.locale,
 								componentProps: DEFAULT_LEGEND_COMPONENT_PROPS$4
@@ -10497,12 +10495,12 @@ var Sidebar = (props) => {
 					});
 				})(),
 				(() => {
-					if (props.selection) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					if (props.selection) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						className: `sidebar-pane ${activeTab == "selection" ? "active" : ""}`,
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarHeader, {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(SidebarHeader, {
 							text: tr("TPL_TITLE_SELECTION_PANEL", props.locale),
 							onCloseClick: onClickCollapse
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							style: {
 								position: "absolute",
 								top: 40,
@@ -10510,7 +10508,7 @@ var Sidebar = (props) => {
 								right: 0,
 								left: 0
 							},
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								id: DefaultComponentNames.SelectionPanel,
 								locale: props.locale
 							})
@@ -10589,13 +10587,13 @@ var SidebarLayout = () => {
 		}
 	};
 	const collapsed = !(showLegend || showSelection || showTaskPane);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Sidebar, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Sidebar, {
 				position: "left",
 				busy: busyCount > 0,
 				legend: hasLegend,
@@ -10617,13 +10615,13 @@ var SidebarLayout = () => {
 					if (!hasSelectionPanel) top -= 40;
 					if (!hasLegend) top -= 40;
 					if (!hasTaskPane) top -= 40;
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						id: "toolbar-region",
 						style: {
 							top,
 							bottom: toolbarBottom
 						},
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: WEBLAYOUT_TOOLBAR,
 							containerClass: "sidebar-toolbar",
 							vertical: true,
@@ -10641,44 +10639,44 @@ var SidebarLayout = () => {
 				}
 			})(),
 			(() => {
-				if (hasNavigator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+				if (hasNavigator) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 					id: DefaultComponentNames.Navigator,
 					locale
 				});
 			})(),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 					id: DefaultComponentNames.MouseCoordinates,
 					locale
 				});
 			})(),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 					id: DefaultComponentNames.ScaleDisplay,
 					locale
 				});
 			})(),
 			(() => {
-				if (hasViewSize) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+				if (hasViewSize) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 					id: DefaultComponentNames.ViewSize,
 					locale
 				});
 			})(),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 					id: DefaultComponentNames.SelectedFeatureCount,
 					locale
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalLauncher, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ModalLauncher, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 				id: DefaultComponentNames.Map,
 				locale
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 				id: DefaultComponentNames.PoweredByMapGuide,
 				locale
 			})
@@ -10776,13 +10774,13 @@ var AquaTemplateLayout = () => {
 	const TB_Z_INDEX = 0;
 	const initInfoPaneWidth = useTemplateInitialInfoPaneWidth();
 	const initTaskPaneWidth = useTemplateInitialTaskPaneWidth();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 				id: "FileMenu",
 				containerClass: "aqua-file-menu",
 				containerStyle: {
@@ -10793,7 +10791,7 @@ var AquaTemplateLayout = () => {
 					right: 0
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 				id: "Toolbar",
 				containerClass: "aqua-toolbar",
 				containerStyle: {
@@ -10805,7 +10803,7 @@ var AquaTemplateLayout = () => {
 					right: 0
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 				id: "ToolbarVertical",
 				containerClass: "aqua-toolbar-vertical",
 				vertical: true,
@@ -10817,7 +10815,7 @@ var AquaTemplateLayout = () => {
 					bottom: bottomOffset
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 				id: "ToolbarVertical",
 				containerClass: "aqua-toolbar-vertical",
 				vertical: true,
@@ -10830,7 +10828,7 @@ var AquaTemplateLayout = () => {
 					width: AQUA_VERTICAL_TOOLBAR_WIDTH
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				style: {
 					position: "absolute",
 					left,
@@ -10839,19 +10837,19 @@ var AquaTemplateLayout = () => {
 					right
 				},
 				children: [(() => {
-					if (map !== null && map !== void 0 ? map : subject) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					if (map !== null && map !== void 0 ? map : subject) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.Map,
 						locale
 					});
 				})(), (() => {
-					if (hasNavigator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					if (hasNavigator) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.Navigator,
 						locale
 					});
 				})()]
 			}),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "aqua-status-bar",
 					style: {
 						position: "absolute",
@@ -10861,36 +10859,36 @@ var AquaTemplateLayout = () => {
 						height: bottomOffset
 					},
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.MouseCoordinates,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ScaleDisplay,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.SelectedFeatureCount,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ViewSize,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.PoweredByMapGuide,
 							locale
 						})
 					]
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ModalLauncher, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs(ModalLauncher, { children: [
 				(() => {
 					if (hasSelectionPanel) {
 						const pos = posSelection !== null && posSelection !== void 0 ? posSelection : [40, 500];
 						const size = sizeSelection !== null && sizeSelection !== void 0 ? sizeSelection : [initInfoPaneWidth, SELECTION_DIALOG_HEIGHT];
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RndModalDialog, {
+						return /* @__PURE__ */ import_jsx_runtime.jsx(RndModalDialog, {
 							icon: "th",
 							locale,
 							isOpen: !!showSelection,
@@ -10906,7 +10904,7 @@ var AquaTemplateLayout = () => {
 							height: size[1],
 							disableYOverflow: true,
 							enableInteractionMask: true,
-							children: ([, h]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: ([, h]) => /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								locale,
 								id: DefaultComponentNames.SelectionPanel,
 								componentProps: { maxHeight: h }
@@ -10918,7 +10916,7 @@ var AquaTemplateLayout = () => {
 					if (hasLegend) {
 						const pos = posLegend !== null && posLegend !== void 0 ? posLegend : [40, 70];
 						const size = sizeLegend !== null && sizeLegend !== void 0 ? sizeLegend : [initInfoPaneWidth, LEGEND_DIALOG_HEIGHT];
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RndModalDialog, {
+						return /* @__PURE__ */ import_jsx_runtime.jsx(RndModalDialog, {
 							icon: "layers",
 							locale,
 							isOpen: !!showLegend,
@@ -10933,7 +10931,7 @@ var AquaTemplateLayout = () => {
 							width: size[0],
 							height: size[1],
 							enableInteractionMask: true,
-							children: ([, h]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: ([, h]) => /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								locale,
 								id: DefaultComponentNames.Legend,
 								componentProps: {
@@ -10948,7 +10946,7 @@ var AquaTemplateLayout = () => {
 					if (hasTaskPane) {
 						const pos = posTaskPane !== null && posTaskPane !== void 0 ? posTaskPane : [document.body.clientWidth - initTaskPaneWidth - 70, 80];
 						const size = sizeTaskPane !== null && sizeTaskPane !== void 0 ? sizeTaskPane : [initTaskPaneWidth, TASK_DIALOG_HEIGHT];
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RndModalDialog, {
+						return /* @__PURE__ */ import_jsx_runtime.jsx(RndModalDialog, {
 							icon: "application",
 							locale,
 							isOpen: !!showTaskPane,
@@ -10964,7 +10962,7 @@ var AquaTemplateLayout = () => {
 							y: pos[1],
 							disableYOverflow: true,
 							enableInteractionMask: false,
-							children: ([, h]) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: ([, h]) => /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								locale,
 								id: DefaultComponentNames.TaskPane,
 								componentProps: { maxHeight: h - 15 }
@@ -10973,8 +10971,8 @@ var AquaTemplateLayout = () => {
 					}
 				})()
 			] }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {})
 		]
 	});
 };
@@ -11086,13 +11084,13 @@ var TurquoiseYellowTemplateLayout = () => {
 	const legendTitle = tr("TPL_TITLE_LEGEND", locale);
 	const selectionTitle = tr("TPL_TITLE_SELECTION_PANEL", locale);
 	const TB_Z_INDEX = 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					position: "absolute",
 					left: 0,
@@ -11100,7 +11098,7 @@ var TurquoiseYellowTemplateLayout = () => {
 					bottom: bottomOffset,
 					right: 0
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SplitterLayout, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs(SplitterLayout, {
 					customClassName: "turquoise-yellow-splitter",
 					primaryIndex: 1,
 					secondaryInitialSize: sbWidth,
@@ -11116,9 +11114,9 @@ var TurquoiseYellowTemplateLayout = () => {
 								tabs: []
 							}, extraTabsProps);
 							if (hasTaskPane) {
-								const panel = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								const panel = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									style: tabPanelStyle,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 										id: DefaultComponentNames.TaskPane,
 										locale,
 										componentProps: { isResizing }
@@ -11131,9 +11129,9 @@ var TurquoiseYellowTemplateLayout = () => {
 								});
 							}
 							if (hasLegend) {
-								const panel = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								const panel = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									style: _objectSpread2(_objectSpread2({}, tabPanelStyle), { overflow: "auto" }),
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 										id: DefaultComponentNames.Legend,
 										locale,
 										componentProps: DEFAULT_LEGEND_COMPONENT_PROPS$3
@@ -11146,9 +11144,9 @@ var TurquoiseYellowTemplateLayout = () => {
 								});
 							}
 							if (hasSelectionPanel) {
-								const panel = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								const panel = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									style: tabPanelStyle,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 										id: DefaultComponentNames.SelectionPanel,
 										locale
 									})
@@ -11159,7 +11157,7 @@ var TurquoiseYellowTemplateLayout = () => {
 									content: panel
 								});
 							}
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "turquoise-yellow-sidebar",
 								style: {
 									position: "absolute",
@@ -11168,11 +11166,11 @@ var TurquoiseYellowTemplateLayout = () => {
 									bottom: SIDEBAR_PADDING$1,
 									right: 0
 								},
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabSet, _objectSpread2({}, tabProps))
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TabSet, _objectSpread2({}, tabProps))
 							});
 						}
-					})(), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+					})(), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "FileMenu",
 							containerClass: "turquoise-yellow-file-menu",
 							containerStyle: {
@@ -11183,7 +11181,7 @@ var TurquoiseYellowTemplateLayout = () => {
 								right: 0
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "Toolbar",
 							containerClass: "turquoise-yellow-toolbar",
 							containerStyle: {
@@ -11194,7 +11192,7 @@ var TurquoiseYellowTemplateLayout = () => {
 								right: 0
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "ToolbarVertical",
 							containerClass: "turquoise-yellow-toolbar-vertical",
 							vertical: true,
@@ -11206,7 +11204,7 @@ var TurquoiseYellowTemplateLayout = () => {
 								bottom: SIDEBAR_PADDING$1
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							style: {
 								position: "absolute",
 								left: 29,
@@ -11214,11 +11212,11 @@ var TurquoiseYellowTemplateLayout = () => {
 								bottom: SIDEBAR_PADDING$1,
 								right: 0
 							},
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								id: DefaultComponentNames.Map,
 								locale
 							}), (() => {
-								if (hasNavigator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+								if (hasNavigator) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 									id: DefaultComponentNames.Navigator,
 									locale
 								});
@@ -11228,7 +11226,7 @@ var TurquoiseYellowTemplateLayout = () => {
 				})
 			}),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "turquoise-yellow-status-bar",
 					style: {
 						position: "absolute",
@@ -11238,33 +11236,33 @@ var TurquoiseYellowTemplateLayout = () => {
 						height: bottomOffset
 					},
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.MouseCoordinates,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ScaleDisplay,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.SelectedFeatureCount,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ViewSize,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.PoweredByMapGuide,
 							locale
 						})
 					]
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalLauncher, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ModalLauncher, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {})
 		]
 	});
 };
@@ -11377,13 +11375,13 @@ var LimeGoldTemplateLayout = () => {
 	const legendTitle = tr("TPL_TITLE_LEGEND", locale);
 	const selectionTitle = tr("TPL_TITLE_SELECTION_PANEL", locale);
 	const TB_Z_INDEX = 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 				id: "FileMenu",
 				containerClass: "limegold-file-menu",
 				containerStyle: {
@@ -11394,7 +11392,7 @@ var LimeGoldTemplateLayout = () => {
 					right: 0
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 				id: "Toolbar",
 				containerClass: "limegold-toolbar",
 				containerStyle: {
@@ -11405,7 +11403,7 @@ var LimeGoldTemplateLayout = () => {
 					right: 0
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 				id: "ToolbarSecondary",
 				containerClass: "limegold-toolbar-secondary",
 				containerStyle: {
@@ -11416,7 +11414,7 @@ var LimeGoldTemplateLayout = () => {
 					right: 0
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					position: "absolute",
 					left: 0,
@@ -11424,14 +11422,14 @@ var LimeGoldTemplateLayout = () => {
 					bottom: bottomOffset + SIDEBAR_PADDING,
 					right: 0
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SplitterLayout, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs(SplitterLayout, {
 					customClassName: "limegold-splitter",
 					primaryIndex: 0,
 					secondaryInitialSize: sbWidth,
 					onSecondaryPaneSizeChange: onSplitterChanged,
 					onDragStart,
 					onDragEnd,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						style: {
 							position: "absolute",
 							left: 0,
@@ -11439,11 +11437,11 @@ var LimeGoldTemplateLayout = () => {
 							top: 0,
 							bottom: 0
 						},
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.Map,
 							locale
 						}), (() => {
-							if (hasNavigator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							if (hasNavigator) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								id: DefaultComponentNames.Navigator,
 								locale
 							});
@@ -11457,9 +11455,9 @@ var LimeGoldTemplateLayout = () => {
 								tabs: []
 							}, extraTabsProps);
 							if (hasTaskPane) {
-								const panel = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								const panel = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									style: tabPanelStyle,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 										id: DefaultComponentNames.TaskPane,
 										locale,
 										componentProps: { isResizing }
@@ -11472,9 +11470,9 @@ var LimeGoldTemplateLayout = () => {
 								});
 							}
 							if (hasLegend) {
-								const panel = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								const panel = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									style: _objectSpread2(_objectSpread2({}, tabPanelStyle), { overflow: "auto" }),
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 										id: DefaultComponentNames.Legend,
 										locale,
 										componentProps: DEFAULT_LEGEND_COMPONENT_PROPS$2
@@ -11487,9 +11485,9 @@ var LimeGoldTemplateLayout = () => {
 								});
 							}
 							if (hasSelectionPanel) {
-								const panel = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+								const panel = /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 									style: tabPanelStyle,
-									children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+									children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 										id: DefaultComponentNames.SelectionPanel,
 										locale
 									})
@@ -11500,7 +11498,7 @@ var LimeGoldTemplateLayout = () => {
 									content: panel
 								});
 							}
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								className: "limegold-sidebar",
 								style: {
 									position: "absolute",
@@ -11509,14 +11507,14 @@ var LimeGoldTemplateLayout = () => {
 									left: 0,
 									bottom: 0
 								},
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabSet, _objectSpread2({}, tabProps))
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(TabSet, _objectSpread2({}, tabProps))
 							});
 						}
 					})()]
 				})
 			}),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "limegold-status-bar",
 					style: {
 						position: "absolute",
@@ -11526,33 +11524,33 @@ var LimeGoldTemplateLayout = () => {
 						height: bottomOffset
 					},
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.MouseCoordinates,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ScaleDisplay,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.SelectedFeatureCount,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ViewSize,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.PoweredByMapGuide,
 							locale
 						})
 					]
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalLauncher, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ModalLauncher, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {})
 		]
 	});
 };
@@ -11570,14 +11568,14 @@ function extractSize(entry, box, sizeType) {
 	return Array.isArray(entry[box]) ? entry[box][0][sizeType] : entry[box][sizeType];
 }
 function useIsMounted() {
-	const isMounted = (0, import_react.useRef)(false);
-	(0, import_react.useEffect)(() => {
+	const isMounted = import_react.useRef(false);
+	import_react.useEffect(() => {
 		isMounted.current = true;
 		return () => {
 			isMounted.current = false;
 		};
 	}, []);
-	return (0, import_react.useCallback)(() => isMounted.current, []);
+	return import_react.useCallback(() => isMounted.current, []);
 }
 var initialSize = {
 	width: void 0,
@@ -11592,12 +11590,12 @@ var initialSize = {
 */
 function useResizeObserver(options) {
 	const { ref, box = "content-box" } = options;
-	const [{ width, height }, setSize] = (0, import_react.useState)(initialSize);
+	const [{ width, height }, setSize] = import_react.useState(initialSize);
 	const isMounted = useIsMounted();
-	const previousSize = (0, import_react.useRef)(_objectSpread2({}, initialSize));
-	const onResize = (0, import_react.useRef)(void 0);
+	const previousSize = import_react.useRef(_objectSpread2({}, initialSize));
+	const onResize = import_react.useRef(void 0);
 	onResize.current = options.onResize;
-	(0, import_react.useEffect)(() => {
+	import_react.useEffect(() => {
 		if (!ref.current) return;
 		if (typeof window === "undefined" || !("ResizeObserver" in window)) return;
 		const observer = new ResizeObserver(([entry]) => {
@@ -11673,25 +11671,25 @@ var Accordion = import_react.memo((props) => {
 			onActivePanelChanged === null || onActivePanelChanged === void 0 || onActivePanelChanged(id);
 		}
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		ref: target,
 		style,
 		className: "component-accordion",
 		children: panels.map((p) => {
 			const isPanelOpen = p.id == openPanel;
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				className: `component-accordion-panel`,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "component-accordion-panel-header",
 					style: { height: PANEL_HEADER_HEIGHT },
 					"data-accordion-panel-id": p.id,
 					onClick: onTogglePanel,
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, { icon: isPanelOpen ? "chevron-up" : "chevron-down" }),
+						/* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, { icon: isPanelOpen ? "chevron-up" : "chevron-down" }),
 						" ",
 						p.title
 					]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collapsible, {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx(Collapsible, {
 					isOpen: isPanelOpen,
 					children: p.contentRenderer({
 						width: dim.width,
@@ -11786,13 +11784,13 @@ var SlateTemplateLayout = () => {
 			id: "Legend",
 			title: tr("TPL_TITLE_LEGEND", locale),
 			contentRenderer: (dim) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						width: dim.width,
 						height: dim.height,
 						overflowY: "auto"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.Legend,
 						locale,
 						componentProps: DEFAULT_LEGEND_COMPONENT_PROPS$1
@@ -11804,13 +11802,13 @@ var SlateTemplateLayout = () => {
 			id: "Selection",
 			title: tr("TPL_TITLE_SELECTION_PANEL", locale),
 			contentRenderer: (dim) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						width: dim.width,
 						height: dim.height,
 						overflowY: "auto"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.SelectionPanel,
 						locale
 					})
@@ -11821,13 +11819,13 @@ var SlateTemplateLayout = () => {
 			id: "TaskPane",
 			title: tr("TPL_TITLE_TASKPANE", locale),
 			contentRenderer: (dim, isResizing) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						width: dim.width,
 						height: dim.height,
 						overflowY: "auto"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.TaskPane,
 						locale,
 						componentProps: { isResizing }
@@ -11853,13 +11851,13 @@ var SlateTemplateLayout = () => {
 	].filter((st) => st.visible);
 	if (active.length == 1) activeId = active[0].id;
 	const TB_Z_INDEX = 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					position: "absolute",
 					left: 0,
@@ -11867,7 +11865,7 @@ var SlateTemplateLayout = () => {
 					bottom: bottomOffset,
 					right: 0
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SplitterLayout, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs(SplitterLayout, {
 					customClassName: "slate-splitter",
 					primaryIndex: 1,
 					secondaryInitialSize: sbWidth,
@@ -11875,15 +11873,15 @@ var SlateTemplateLayout = () => {
 					onDragStart,
 					onDragEnd,
 					children: [(() => {
-						if (showSelection || showTaskPane || showLegend) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Accordion, {
+						if (showSelection || showTaskPane || showLegend) return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Accordion, {
 							style: ACCORDION_STYLE$1,
 							onActivePanelChanged: onActiveElementChanged,
 							activePanelId: activeId,
 							panels,
 							isResizing
 						}) });
-					})(), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+					})(), /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "FileMenu",
 							containerClass: "slate-file-menu",
 							containerStyle: {
@@ -11894,7 +11892,7 @@ var SlateTemplateLayout = () => {
 								right: 0
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "Toolbar",
 							containerClass: "slate-toolbar",
 							containerStyle: {
@@ -11905,7 +11903,7 @@ var SlateTemplateLayout = () => {
 								right: 0
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "ToolbarSecondary",
 							containerClass: "slate-toolbar-secondary",
 							containerStyle: {
@@ -11916,7 +11914,7 @@ var SlateTemplateLayout = () => {
 								right: 0
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							style: {
 								position: "absolute",
 								left: 0,
@@ -11924,22 +11922,22 @@ var SlateTemplateLayout = () => {
 								top: topOffset,
 								bottom: 0
 							},
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								id: DefaultComponentNames.Map,
 								locale
 							}), (() => {
-								if (hasNavigator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+								if (hasNavigator) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 									id: DefaultComponentNames.Navigator,
 									locale
 								});
 							})()]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {})
+						/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {})
 					] })]
 				})
 			}),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "slate-status-bar",
 					style: {
 						position: "absolute",
@@ -11949,32 +11947,32 @@ var SlateTemplateLayout = () => {
 						height: bottomOffset
 					},
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.MouseCoordinates,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ScaleDisplay,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.SelectedFeatureCount,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ViewSize,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.PoweredByMapGuide,
 							locale
 						})
 					]
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalLauncher, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(ModalLauncher, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {})
 		]
 	});
 };
@@ -12060,13 +12058,13 @@ var MaroonTemplateLayout = () => {
 			id: "Legend",
 			title: tr("TPL_TITLE_LEGEND", locale),
 			contentRenderer: (dim) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						width: dim.width,
 						height: dim.height,
 						overflowY: "auto"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.Legend,
 						locale,
 						componentProps: DEFAULT_LEGEND_COMPONENT_PROPS
@@ -12078,13 +12076,13 @@ var MaroonTemplateLayout = () => {
 			id: "Selection",
 			title: tr("TPL_TITLE_SELECTION_PANEL", locale),
 			contentRenderer: (dim) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						width: dim.width,
 						height: dim.height,
 						overflowY: "auto"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.SelectionPanel,
 						locale
 					})
@@ -12095,13 +12093,13 @@ var MaroonTemplateLayout = () => {
 			id: "TaskPane",
 			title: tr("TPL_TITLE_TASKPANE", locale),
 			contentRenderer: (dim, isResizing) => {
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						width: dim.width,
 						height: dim.height,
 						overflowY: "auto"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.TaskPane,
 						locale,
 						componentProps: { isResizing }
@@ -12130,13 +12128,13 @@ var MaroonTemplateLayout = () => {
 	const initTaskPaneWidth = useTemplateInitialTaskPaneWidth();
 	const sbWidth = Math.max(initInfoPaneWidth, initTaskPaneWidth);
 	const TB_Z_INDEX = 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					position: "absolute",
 					left: 0,
@@ -12144,15 +12142,15 @@ var MaroonTemplateLayout = () => {
 					bottom: bottomOffset,
 					right: 0
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(SplitterLayout, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs(SplitterLayout, {
 					customClassName: "maroon-splitter",
 					primaryIndex: 0,
 					secondaryInitialSize: sbWidth,
 					onSecondaryPaneSizeChange: onSplitterChanged,
 					onDragStart,
 					onDragEnd,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "FileMenu",
 							containerClass: "maroon-file-menu",
 							containerStyle: {
@@ -12163,7 +12161,7 @@ var MaroonTemplateLayout = () => {
 								zIndex: TB_Z_INDEX
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "Toolbar",
 							containerClass: "maroon-toolbar",
 							containerStyle: {
@@ -12174,7 +12172,7 @@ var MaroonTemplateLayout = () => {
 								zIndex: TB_Z_INDEX
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ToolbarContainer, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(ToolbarContainer, {
 							id: "ToolbarVertical",
 							containerClass: "maroon-toolbar-vertical",
 							vertical: true,
@@ -12187,7 +12185,7 @@ var MaroonTemplateLayout = () => {
 								right: 0
 							}
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 							style: {
 								position: "absolute",
 								left: OUTER_PADDING + 29,
@@ -12195,18 +12193,18 @@ var MaroonTemplateLayout = () => {
 								top: topOffset,
 								bottom: 0
 							},
-							children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+							children: [/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 								id: DefaultComponentNames.Map,
 								locale
 							}), (() => {
-								if (hasNavigator) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+								if (hasNavigator) return /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 									id: DefaultComponentNames.Navigator,
 									locale
 								});
 							})()]
 						})
 					] }), (() => {
-						if (showSelection || showTaskPane || showLegend) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Accordion, {
+						if (showSelection || showTaskPane || showLegend) return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Accordion, {
 							style: ACCORDION_STYLE,
 							onActivePanelChanged: onActiveElementChanged,
 							activePanelId: activeId,
@@ -12217,7 +12215,7 @@ var MaroonTemplateLayout = () => {
 				})
 			}),
 			(() => {
-				if (hasStatusBar) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				if (hasStatusBar) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "maroon-status-bar",
 					style: {
 						position: "absolute",
@@ -12227,33 +12225,33 @@ var MaroonTemplateLayout = () => {
 						height: bottomOffset
 					},
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.MouseCoordinates,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ScaleDisplay,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.SelectedFeatureCount,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.ViewSize,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.PoweredByMapGuide,
 							locale
 						})
 					]
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalLauncher, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(ModalLauncher, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {})
 		]
 	});
 };
@@ -12267,14 +12265,14 @@ function formatCoordinates(props) {
 		y: `${decimals != null ? y.toFixed(decimals) : y}`,
 		units: units || ""
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(strTrim(str)) } });
+	return /* @__PURE__ */ import_jsx_runtime.jsx("span", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(strTrim(str)) } });
 }
 /**
 * Displays tracked mouse coordinates
 * @param props
 */
 var MouseCoordinates = (props) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "status-bar-component component-mouse-coordinates",
 		style: props.style,
 		children: formatCoordinates(props)
@@ -12314,14 +12312,14 @@ var MouseCoordinatesContainer = (props) => {
 		if (projection && mapProjection) try {
 			coords = transform(coords, mapProjection, projection);
 		} catch (e) {}
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MouseCoordinates, {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(MouseCoordinates, {
 			units,
 			coords,
 			style,
 			decimals,
 			format: mapCoordinateFormat || format
 		});
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
+	} else return /* @__PURE__ */ import_jsx_runtime.jsx("div", {});
 };
 // src/components/navigator.tsx
 var Draggable = cjs_default;
@@ -12403,51 +12401,51 @@ var Navigator = (props) => {
 		setPos(pos);
 		setPreviewPos(pos);
 	}, [props.scale, props.finiteScaleList]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		id: "Navigator",
 		style: props.style,
 		className: "component-navigator noselect",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("map", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("map", {
 				name: "Navigator_ImageMap",
 				id: "Navigator_ImageMap",
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("area", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("area", {
 						onClick: onPanEast,
 						shape: "poly",
 						alt: tr("NAVIGATOR_PAN_EAST", locale),
 						title: tr("NAVIGATOR_PAN_EAST", locale),
 						coords: "27,176, 27,177, 40,190, 44,182, 44,159"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("area", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("area", {
 						onClick: onPanWest,
 						shape: "poly",
 						alt: tr("NAVIGATOR_PAN_WEST", locale),
 						title: tr("NAVIGATOR_PAN_WEST", locale),
 						coords: "24,177, 24,176, 7,159, 7,182, 11,190"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("area", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("area", {
 						onClick: onPanSouth,
 						shape: "poly",
 						alt: tr("NAVIGATOR_PAN_SOUTH", locale),
 						title: tr("NAVIGATOR_PAN_SOUTH", locale),
 						coords: "25,178, 12,191, 21,197, 30,197, 39,191, 26,178"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("area", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("area", {
 						onClick: onPanNorth,
 						shape: "poly",
 						alt: tr("NAVIGATOR_PAN_NORTH", locale),
 						title: tr("NAVIGATOR_PAN_NORTH", locale),
 						coords: "26,175, 43,158, 8,158, 25,175"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("area", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("area", {
 						onClick: onZoomOut,
 						shape: "circle",
 						alt: tr("NAVIGATOR_ZOOM_OUT", locale),
 						title: tr("NAVIGATOR_ZOOM_OUT", locale),
 						coords: "25,142,8"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("area", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("area", {
 						onClick: onZoomIn,
 						shape: "circle",
 						alt: tr("NAVIGATOR_ZOOM_IN", locale),
@@ -12456,7 +12454,7 @@ var Navigator = (props) => {
 					})
 				]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 				src: sliderscale_default,
 				className: "png24",
 				width: "51",
@@ -12468,7 +12466,7 @@ var Navigator = (props) => {
 					top: 0
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					position: "absolute",
 					top: 6,
@@ -12476,7 +12474,7 @@ var Navigator = (props) => {
 					width: 39,
 					height: 16
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("img", {
 					src: spinner_default,
 					className: "navigator-spinner",
 					width: "18",
@@ -12489,7 +12487,7 @@ var Navigator = (props) => {
 					}
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Draggable, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Draggable, {
 				axis: "y",
 				handle: "img.navigator-drag-handle",
 				position: {
@@ -12509,7 +12507,7 @@ var Navigator = (props) => {
 				onStart,
 				onDrag,
 				onStop,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 					src: slider_default,
 					className: "png24 navigator-drag-handle",
 					width: "29",
@@ -12522,7 +12520,7 @@ var Navigator = (props) => {
 				}), (() => {
 					if (isDragging === true) {
 						const dragLabel = tr("FMT_NAVIGATOR_ZOOM_TO_SCALE", props.locale, { scale: calculateScaleForPos(previewPos).toFixed(2) });
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							className: "tooltip",
 							style: {
 								position: "relative",
@@ -12580,7 +12578,7 @@ var NavigatorContainer = (props) => {
 	const onRequestZoomToScale = (scale) => {
 		if (activeMapName) setScaleAction(activeMapName, scale);
 	};
-	if (view) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Navigator, {
+	if (view) return /* @__PURE__ */ import_jsx_runtime.jsx(Navigator, {
 		style,
 		scale: view.scale,
 		finiteScaleList: finiteScales,
@@ -12590,7 +12588,7 @@ var NavigatorContainer = (props) => {
 		onPan,
 		onZoom
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("div", {});
 };
 // src/components/scale-display.tsx
 /**
@@ -12611,18 +12609,18 @@ var ScaleDisplay = (props) => {
 	const label = tr("FMT_SCALE_DISPLAY", locale, { scale: "" });
 	if (finiteScales) {
 		const fiScale = finiteScales[getFiniteScaleIndexForScale(finiteScales, view.scale)];
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			className: "status-bar-component component-scale-display",
 			style,
 			children: [
 				label,
 				" ",
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("select", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("select", {
 					className: "scale-input",
 					value: fiScale,
 					onChange: onFiniteScaleChanged,
 					children: finiteScales.map((s) => {
-						return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("option", {
+						return /* @__PURE__ */ import_jsx_runtime.jsx("option", {
 							value: s,
 							children: s
 						}, s);
@@ -12630,13 +12628,13 @@ var ScaleDisplay = (props) => {
 				})
 			]
 		});
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	} else return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "status-bar-component component-scale-display",
 		style,
 		children: [
 			label,
 			" ",
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 				className: "scale-input",
 				type: "number",
 				value: localScale || "",
@@ -12659,14 +12657,14 @@ var ScaleDisplayContainer = (props) => {
 	const onScaleChanged = (scale) => {
 		if (activeMapName) setScaleAction(activeMapName, scale);
 	};
-	if (view) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScaleDisplay, {
+	if (view) return /* @__PURE__ */ import_jsx_runtime.jsx(ScaleDisplay, {
 		onScaleChanged,
 		view,
 		style,
 		finiteScales,
 		locale
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 };
 // src/components/task-pane.tsx
 var TASK_PANE_OVERLAY_BGCOLOR = "#dee8f9";
@@ -12677,7 +12675,7 @@ function currentUrlDoesNotMatchMapName(currentUrl, mapName) {
 }
 var TaskFrameLoadingOverlay = ({ locale }) => {
 	const { NonIdealState, Spinner } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		style: {
 			position: "absolute",
 			left: 0,
@@ -12686,8 +12684,8 @@ var TaskFrameLoadingOverlay = ({ locale }) => {
 			bottom: 0,
 			backgroundColor: TASK_PANE_OVERLAY_BGCOLOR
 		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
-			icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, { sizePreset: "large" }),
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
+			icon: /* @__PURE__ */ import_jsx_runtime.jsx(Spinner, { sizePreset: "large" }),
 			title: tr("TASK_PANE_LOADING", locale),
 			description: tr("TASK_PANE_LOADING_DESC", locale)
 		})
@@ -12804,12 +12802,12 @@ var TaskPane = (props) => {
 		taskComponentContainerStyle.maxHeight = showTaskBar === true ? maxHeight - 29 : maxHeight;
 		taskComponentContainerStyle.overflowY = "auto";
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: rootStyle,
-		children: [showTaskBar === true && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: [showTaskBar === true && /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: taskBarStyle,
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toolbar, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(Toolbar, {
 					childItems: taskButtons,
 					containerStyle: {
 						float: "left",
@@ -12819,7 +12817,7 @@ var TaskPane = (props) => {
 					onOpenFlyout: handleOpenFlyout,
 					flyoutStates
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toolbar, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(Toolbar, {
 					childItems: [taskMenu],
 					containerStyle: {
 						float: "right",
@@ -12829,27 +12827,27 @@ var TaskPane = (props) => {
 					onOpenFlyout: handleOpenFlyout,
 					flyoutStates
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { clear: "both" } })
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", { style: { clear: "both" } })
 			]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: taskBodyStyle,
-			children: [activeComponent != null ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: [activeComponent != null ? /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: _objectSpread2(_objectSpread2({}, taskComponentContainerStyle), {}, { overflowY: "auto" }),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 					id: activeComponent,
 					componentProps: activeComponentProps,
 					locale
 				})
 			}) : (() => {
-				const components = [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("iframe", {
+				const components = [/* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 					name: "taskPaneFrame",
 					ref: handleFrameMounted,
 					onLoad: handleFrameLoaded,
 					style: taskFrameStyle
 				}, "taskPaneFrame")];
-				if (frameContentLoaded === false) components.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskFrameLoadingOverlay, { locale }, "loading-overlay"));
+				if (frameContentLoaded === false) components.push(/* @__PURE__ */ import_jsx_runtime.jsx(TaskFrameLoadingOverlay, { locale }, "loading-overlay"));
 				return components;
-			})(), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("iframe", {
+			})(), /* @__PURE__ */ import_jsx_runtime.jsx("iframe", {
 				name: "scriptFrame",
 				style: {
 					width: 0,
@@ -12863,7 +12861,7 @@ var TaskPane = (props) => {
 // src/containers/task-pane.tsx
 var TaskPaneResizingPlaceholder = ({ locale }) => {
 	const { NonIdealState } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		style: {
 			position: "absolute",
 			left: 0,
@@ -12872,7 +12870,7 @@ var TaskPaneResizingPlaceholder = ({ locale }) => {
 			bottom: 0,
 			backgroundColor: TASK_PANE_OVERLAY_BGCOLOR
 		},
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
 			icon: "arrows-horizontal",
 			description: tr("TASK_PANE_RESIZING", locale)
 		})
@@ -12944,8 +12942,7 @@ var TaskPaneContainer = (props) => {
 	const onCloseFlyout = import_react.useCallback((id) => closeFlyoutAction(id), [closeFlyoutAction]);
 	const onOpenFlyout = import_react.useCallback((id, metrics) => openFlyoutAction(id, metrics), [openFlyoutAction]);
 	const onUrlLoaded = import_react.useCallback((url) => {
-		const currentUrl = navigationStack[navIndex];
-		if (!areUrlsSame(currentUrl, url)) pushUrlAction(url);
+		if (!areUrlsSame(navigationStack[navIndex], url)) pushUrlAction(url);
 	}, [
 		navigationStack,
 		navIndex,
@@ -12958,13 +12955,13 @@ var TaskPaneContainer = (props) => {
 			const ids = Object.keys(flyouts);
 			for (const fid of ids) flyoutStates[fid] = !!flyouts[fid].open;
 		}
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: {
 				width: "100%",
 				height: "100%",
 				position: "relative"
 			},
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskPane, {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(TaskPane, {
 				currentUrl: navigationStack[navIndex],
 				showTaskBar: hasTaskBar,
 				lastUrlPushed,
@@ -12979,10 +12976,10 @@ var TaskPaneContainer = (props) => {
 				maxHeight: props.maxHeight,
 				flyoutStates,
 				locale: getLocale()
-			}), props.isResizing === true && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskPaneResizingPlaceholder, { locale: getLocale() })]
+			}), props.isResizing === true && /* @__PURE__ */ import_jsx_runtime.jsx(TaskPaneResizingPlaceholder, { locale: getLocale() })]
 		});
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 };
 // src/components/about.tsx
 /**
@@ -12991,31 +12988,31 @@ var TaskPaneContainer = (props) => {
 var About = () => {
 	const { Heading } = useElementContext();
 	const locale = useViewerLocale();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "component-about-dialog-content",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 				level: 4,
 				children: "mapguide-react-layout"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("hr", {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx("hr", {}),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
 				tr("ABOUT_HASH_LABEL", locale),
 				" ",
 				""
 			] }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("hr", {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("hr", {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				target: "_blank",
 				href: "https://github.com/jumpinjackie/mapguide-react-layout",
 				children: "GitHub"
 			}) }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				target: "_blank",
 				href: "https://github.com/jumpinjackie/mapguide-react-layout/issues",
 				children: "Issues"
 			}) }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: ["Uses icons from the ", /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: ["Uses icons from the ", /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				target: "_blank",
 				href: "http://p.yusukekamiyamane.com/",
 				children: "Fugue icon set by Yusuke Kamiyamane"
@@ -15148,49 +15145,49 @@ var MeasureContainer = () => {
 		value: "Polygon",
 		label: tr("MEASUREMENT_TYPE_AREA", locale)
 	}];
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "component-measure",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 			className: "form-inline",
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("MEASUREMENT_TYPE", locale),
 					inline: true,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 						value: drawType,
 						onChange: onTypeChanged,
 						items: measurementTypes
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				/* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 						type: "button",
 						icon: "play",
 						disabled: measuring,
 						onClick: onStartMeasure,
 						children: tr("MEASUREMENT_START", locale)
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 						type: "button",
 						icon: "stop",
 						disabled: !measuring,
 						onClick: onEndMeasure,
 						children: tr("MEASUREMENT_END", locale)
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 						type: "button",
 						icon: "cross",
 						onClick: onClearMeasurements,
 						children: tr("MEASUREMENT_CLEAR", locale)
 					})
 				] }),
-				measuring === true && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+				measuring === true && /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 					variant: "primary",
 					title: tr("MEASURING", locale),
 					children: tr("MEASURING_MESSAGE", locale)
-				}), segments && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(HtmlTable, {
+				}), segments && /* @__PURE__ */ import_jsx_runtime.jsxs(HtmlTable, {
 					condensed: true,
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: tr("MEASURE_SEGMENT", locale) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: tr("MEASURE_LENGTH", locale) })] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tbody", { children: [segments.map((s) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: tr("MEASURE_SEGMENT_PART", locale, { segment: s.segment }) }), measureUnits ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: `${roundTo(s.length, 2)} ${toProjUnit(measureUnits)}` }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: tr("UNIT_FMT_M", locale, { value: roundTo(s.length, 2) }) })] }, `segment-${s.segment}`)), segmentTotal !== void 0 && activeType && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: activeType === "Area" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: tr("MEASURE_TOTAL_AREA", locale) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: measureUnits ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: { __html: `${roundTo(segmentTotal, 4)} ${toProjUnit(measureUnits)} <sup>2</sup>` } }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(tr("UNIT_FMT_SQM", locale, { value: `${roundTo(segmentTotal, 4)}` })) } }) })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: tr("MEASURE_TOTAL_LENGTH", locale) }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: measureUnits ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: { __html: `${roundTo(segmentTotal, 4)} ${toProjUnit(measureUnits)}` } }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(tr("UNIT_FMT_M", locale, { value: `${roundTo(segmentTotal, 4)}` })) } }) })] }) })] })]
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("th", { children: tr("MEASURE_SEGMENT", locale) }), /* @__PURE__ */ import_jsx_runtime.jsx("th", { children: tr("MEASURE_LENGTH", locale) })] }) }), /* @__PURE__ */ import_jsx_runtime.jsxs("tbody", { children: [segments.map((s) => /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", { children: tr("MEASURE_SEGMENT_PART", locale, { segment: s.segment }) }), measureUnits ? /* @__PURE__ */ import_jsx_runtime.jsx("td", { children: `${roundTo(s.length, 2)} ${toProjUnit(measureUnits)}` }) : /* @__PURE__ */ import_jsx_runtime.jsx("td", { children: tr("UNIT_FMT_M", locale, { value: roundTo(s.length, 2) }) })] }, `segment-${s.segment}`)), segmentTotal !== void 0 && activeType && /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: activeType === "Area" ? /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", { children: /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: tr("MEASURE_TOTAL_AREA", locale) }) }), /* @__PURE__ */ import_jsx_runtime.jsx("td", { children: measureUnits ? /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: { __html: `${roundTo(segmentTotal, 4)} ${toProjUnit(measureUnits)} <sup>2</sup>` } }) : /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(tr("UNIT_FMT_SQM", locale, { value: `${roundTo(segmentTotal, 4)}` })) } }) })] }) : /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", { children: /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: tr("MEASURE_TOTAL_LENGTH", locale) }) }), /* @__PURE__ */ import_jsx_runtime.jsx("td", { children: measureUnits ? /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: { __html: `${roundTo(segmentTotal, 4)} ${toProjUnit(measureUnits)}` } }) : /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(tr("UNIT_FMT_M", locale, { value: `${roundTo(segmentTotal, 4)}` })) } }) })] }) })] })]
 				})] })
 			]
 		})
@@ -15216,18 +15213,18 @@ var BaseLayerSwitcher = (props) => {
 	import_react.useEffect(() => {
 		setSelected(visLayers.length == 1 ? visLayers[0].name : "");
 	}, [visLayers]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "base-layer-switcher-item-container",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 			value: "",
 			checked: strIsNullOrEmpty(selected),
 			onChange: onBaseLayerChanged,
 			label: tr("NONE", locale)
 		})
 	}), externalBaseLayers.filter((ebl) => isVisualBaseLayer(ebl)).map((layer) => {
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "base-layer-switcher-item-container",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 				value: layer.name,
 				checked: layer.name === selected,
 				onChange: onBaseLayerChanged,
@@ -15246,12 +15243,12 @@ var BaseLayerSwitcherContainer = () => {
 	const onBaseLayerChanged = (layerName) => {
 		if (mapName) setBaseLayerAction === null || setBaseLayerAction === void 0 || setBaseLayerAction(mapName, layerName);
 	};
-	if (locale && externalBaseLayers) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseLayerSwitcher, {
+	if (locale && externalBaseLayers) return /* @__PURE__ */ import_jsx_runtime.jsx(BaseLayerSwitcher, {
 		onBaseLayerChanged,
 		externalBaseLayers,
 		locale
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 };
 // src/components/map-menu.tsx
 /**
@@ -15267,10 +15264,10 @@ var MapMenu = (props) => {
 		setSelected(value);
 		(_props$onActiveMapCha = props.onActiveMapChanged) === null || _props$onActiveMapCha === void 0 || _props$onActiveMapCha.call(props, value);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: props.maps.map((layer) => {
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: props.maps.map((layer) => {
+		return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "map-menu-item-container",
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 				value: layer.mapName,
 				checked: layer.mapName === props.selectedMap,
 				onChange: onActiveMapChanged,
@@ -15293,13 +15290,13 @@ var MapMenuContainer = () => {
 				mapName: m.value
 			};
 		});
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapMenu, {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(MapMenu, {
 			onActiveMapChanged,
 			selectedMap: activeMapName,
 			maps: entries,
 			locale
 		});
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	} else return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 };
 // src/containers/coordinate-tracker.tsx
 var CoordinateTrackerContainer = (props) => {
@@ -15309,9 +15306,9 @@ var CoordinateTrackerContainer = (props) => {
 	const locale = useViewerLocale();
 	const mouse = useCurrentMouseCoordinates();
 	const proj = useActiveMapProjection();
-	if (aProjections && aProjections.length) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	if (aProjections && aProjections.length) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: { margin: 8 },
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 			level: 3,
 			children: tr("COORDTRACKER", locale)
 		}), aProjections.map((p) => {
@@ -15320,20 +15317,20 @@ var CoordinateTrackerContainer = (props) => {
 			if (mouse && proj) try {
 				[x, y] = transform(mouse, proj, p);
 			} catch (e) {}
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+			return /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 				style: { marginBottom: 10 },
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+					/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 						level: 5,
 						children: p
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: tr("COORDTRACKER_X", locale) }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: tr("COORDTRACKER_X", locale) }),
 						" ",
 						x
 					] }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: tr("COORDTRACKER_Y", locale) }),
+					/* @__PURE__ */ import_jsx_runtime.jsxs("p", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: tr("COORDTRACKER_Y", locale) }),
 						" ",
 						y
 					] })
@@ -15341,7 +15338,7 @@ var CoordinateTrackerContainer = (props) => {
 			}, p);
 		})]
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+	else return /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 		variant: "danger",
 		title: tr("ERROR", locale),
 		icon: "error",
@@ -15361,8 +15358,8 @@ var ColorPicker = (props) => {
 	const onPickerToggle = () => {
 		setIsPickerOpen(!isPickerOpen);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 			disabled: props.disabled,
 			style: {
 				width: 80,
@@ -15376,7 +15373,7 @@ var ColorPicker = (props) => {
 				"\xA0"
 			]
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+		/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 			type: "text",
 			"aria-label": tr("COLOR_PICKER_INPUT_LABEL", props.locale),
 			value: (_props$value2 = props.value) !== null && _props$value2 !== void 0 ? _props$value2 : "#" + DEFAULT_COLOR,
@@ -15387,13 +15384,13 @@ var ColorPicker = (props) => {
 				opacity: 0
 			}
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collapsible, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(Collapsible, {
 			isOpen: isPickerOpen,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Z, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Z, {
 				style: { width: "100%" },
 				color: (_props$value3 = props.value) !== null && _props$value3 !== void 0 ? _props$value3 : DEFAULT_COLOR,
 				onChange: (c) => props.onChange(c)
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "chevron-up",
 				variant: "primary",
 				onClick: () => setIsPickerOpen(false),
@@ -15482,7 +15479,7 @@ function ExprEditorInner(props) {
 		if (isEditing) onCancelEditing();
 		else setIsEditing(true);
 	};
-	const editButton = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+	const editButton = /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 		icon: "edit",
 		minimal: true,
 		variant: "primary",
@@ -15492,19 +15489,19 @@ function ExprEditorInner(props) {
 		},
 		onClick: (e) => onEditClick()
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 		style: roStyle,
 		readOnly: true,
 		value: stringifyExpr(props.value, locale),
 		rightElement: editButton
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collapsible, {
+	}), /* @__PURE__ */ import_jsx_runtime.jsx(Collapsible, {
 		isOpen: isEditing,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 				level: 5,
 				children: tr("EXPR_EDITOR_EDIT_VALUE", locale)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 				name: "edit-mode",
 				label: tr("EXPR_EDITOR_VALUE", locale),
 				value: "edit-value",
@@ -15512,14 +15509,14 @@ function ExprEditorInner(props) {
 				onChange: (e) => setEditMode(e.target.value)
 			}),
 			renderValueEditor(localValue, onUpdateLocalValue, locale, editMode != "edit-value"),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 				name: "edit-mode",
 				label: tr("EXPR_EDITOR_EXPRESSION", locale),
 				value: "edit-expr",
 				checked: editMode == "edit-expr",
 				onChange: (e) => setEditMode(e.target.value)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 				disabled: editMode != "edit-expr",
 				placeholder: "e.g. [\"get\",\"propertyName\"]",
 				value: exprText,
@@ -15531,12 +15528,12 @@ function ExprEditorInner(props) {
 					} catch (_unused) {}
 				}
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				disabled: !isEditValid,
 				variant: "success",
 				onClick: (e) => onApplyValue(),
 				children: tr("APPLY", locale)
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				variant: "danger",
 				onClick: (e) => onCancelEditing(),
 				children: tr("CANCEL", locale)
@@ -15547,11 +15544,11 @@ function ExprEditorInner(props) {
 var NumberExprEditor = (props) => {
 	const { NumericInput } = useElementContext();
 	const { min, max } = props;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExprEditorInner, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(ExprEditorInner, {
 		locale: props.locale,
 		value: props.value,
 		onChange: props.onChange,
-		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericInput, {
+		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ import_jsx_runtime.jsx(NumericInput, {
 			disabled,
 			min,
 			max,
@@ -15563,11 +15560,11 @@ var NumberExprEditor = (props) => {
 var SliderExprEditor = (props) => {
 	const { Slider } = useElementContext();
 	const { min, max, labelStepSize } = props;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExprEditorInner, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(ExprEditorInner, {
 		locale: props.locale,
 		value: props.value,
 		onChange: props.onChange,
-		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 			disabled,
 			min,
 			max,
@@ -15579,11 +15576,11 @@ var SliderExprEditor = (props) => {
 };
 var StringExprEditor = (props) => {
 	const { InputGroup } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExprEditorInner, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(ExprEditorInner, {
 		locale: props.locale,
 		value: props.value,
 		onChange: props.onChange,
-		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 			disabled,
 			value: stringifyExprIf(v, "edit-value"),
 			onChange: (e) => oc(e.target.value)
@@ -15597,12 +15594,12 @@ var ColorExprEditor = (props) => {
 		backgroundColor: value,
 		color: contrast(value)
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExprEditorInner, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(ExprEditorInner, {
 		roStyle,
 		locale: props.locale,
 		value,
 		onChange: props.onChange,
-		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorPicker, {
+		renderValueEditor: (v, oc, loc, disabled) => /* @__PURE__ */ import_jsx_runtime.jsx(ColorPicker, {
 			locale: loc,
 			value: stringifyExprIf(v, "edit-value"),
 			onChange: (e) => oc(e)
@@ -15673,8 +15670,8 @@ function getLegendImage(item, canvas = void 0, row = 0) {
 					if (imgElt && imgElt.complete && !imgElt.naturalWidth) {
 						if (typeof item.onload === "function") imgElt.addEventListener("load", function() {
 							setTimeout(function() {
-								var _item$onload;
-								(_item$onload = item.onload) === null || _item$onload === void 0 || _item$onload.call(item);
+								var _item$onload, _item;
+								(_item$onload = (_item = item).onload) === null || _item$onload === void 0 || _item$onload.call(_item);
 							}, 100);
 						});
 						img.load();
@@ -15748,7 +15745,7 @@ function assertValue(val) {
 }
 function ExprEditor(props) {
 	assertValue(props.expr);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [tr("EXPR_EDITOR_EXPR_PREFIX", props.locale), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [tr("EXPR_EDITOR_EXPR_PREFIX", props.locale), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 		type: "text",
 		value: `${props.expr}`,
 		onChange: (e) => props.onExprChanged(props.converter(e.target.value))
@@ -15756,14 +15753,14 @@ function ExprEditor(props) {
 }
 var DynamicSwitch = (props) => {
 	const { Switch } = useElementContext();
-	if (isEvaluatable(props.expr)) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExprEditor, _objectSpread2(_objectSpread2({}, props), {}, { converter: (v) => (v === null || v === void 0 ? void 0 : v.toLowerCase()) == "true" }));
+	if (isEvaluatable(props.expr)) return /* @__PURE__ */ import_jsx_runtime.jsx(ExprEditor, _objectSpread2(_objectSpread2({}, props), {}, { converter: (v) => (v === null || v === void 0 ? void 0 : v.toLowerCase()) == "true" }));
 	else {
 		const { expr, onExprChanged } = props, rest = _objectWithoutProperties(props, _excluded$3);
 		const innerProps = _objectSpread2(_objectSpread2({}, rest), {}, {
 			checked: props.expr,
 			onChange: (e) => props.onExprChanged(e.target.checked)
 		});
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, _objectSpread2({}, innerProps));
+		return /* @__PURE__ */ import_jsx_runtime.jsx(Switch, _objectSpread2({}, innerProps));
 	}
 };
 var buildFont = (size, bold, italic, font = "sans-serif") => `${bold ? "bold" : ""} ${italic ? "italic" : ""} ${size}px ${font}`;
@@ -15822,67 +15819,67 @@ var LabelStyleEditor = (props) => {
 		localBgColorAlpha,
 		localBgColor
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(Switch, {
 			checked: hasLabel,
 			onChange: (e) => setHasLabel(e.target.checked),
 			label: tr("ENABLE_LABELS", locale)
 		}),
-		hasLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		hasLabel && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("LABEL_TEXT", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(StringExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(StringExprEditor, {
 				locale,
 				value: localLabel.text,
 				onChange: (t) => setLocalLabel(_objectSpread2(_objectSpread2({}, localLabel), {}, { text: t }))
 			})
 		}),
-		hasLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		hasLabel && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("LABEL_SIZE", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumberExprEditor, {
 				locale,
 				value: localFontSize,
 				onChange: (t) => setLocalFontSize(coalesceExpr(t, DEFAULT_FONT_SIZE))
 			})
 		}),
-		hasLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+		hasLabel && /* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				variant: "primary",
 				active: bold,
 				onClick: (e) => setBold(!bold),
 				children: tr("LABEL_BOLD", locale)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				variant: "primary",
 				active: italic,
 				onClick: (e) => setItalic(!italic),
 				children: tr("LABEL_ITALIC", locale)
 			}),
-			isLine && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			isLine && /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				variant: "primary",
 				active: localLabel.placement == "line",
 				onClick: (e) => onToggleLinePlacement(),
 				children: tr("LABEL_LINE_PLACEMENT", locale)
 			})
 		] }),
-		hasLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		hasLabel && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("LABEL_COLOR", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(ColorExprEditor, {
 				locale,
 				value: localBgColor,
 				onChange: (c) => setLocalBgColor(c)
 			})
 		}),
-		hasLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		hasLabel && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("LABEL_OUTLINE_COLOR", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(ColorExprEditor, {
 				locale,
 				value: localStrokeColor,
 				onChange: (c) => setLocalStrokeColor(c)
 			})
 		}),
-		hasLabel && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		hasLabel && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("LABEL_OUTLINE_THICKNESS", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumberExprEditor, {
 				locale,
 				value: localStrokeWidth,
 				onChange: (t) => setLocalStrokeWidth(t)
@@ -15896,43 +15893,43 @@ var PointIconStyleEditor = ({ style, onChange, locale }) => {
 	import_react.useEffect(() => {
 		setLocalSrc(style.src);
 	}, [style.src]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsxs(FormGroup, {
 			label: tr("VSED_PT_ICON_SRC", locale),
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(StringExprEditor, {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(StringExprEditor, {
 				value: localSrc,
 				onChange: (e) => setLocalSrc(e),
 				locale
-			}), !isEvaluatable(style.src) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: style.src })]
+			}), !isEvaluatable(style.src) && /* @__PURE__ */ import_jsx_runtime.jsx("img", { src: style.src })]
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsxs(FormGroup, {
 			label: tr("VSED_PT_ICON_ANCHOR", locale),
 			children: [
 				tr("VSED_PT_ICON_ANCHOR_H", locale),
 				" ",
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericInput, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(NumericInput, {
 					value: style.anchor[0],
 					min: 0,
 					onChange: (e) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { anchor: [e, style.anchor[1]] }))
 				}),
 				tr("VSED_PT_ICON_ANCHOR_V", locale),
 				" ",
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericInput, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(NumericInput, {
 					value: style.anchor[1],
 					min: 0,
 					onChange: (e) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { anchor: [style.anchor[0], e] }))
 				})
 			]
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(DynamicSwitch, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(DynamicSwitch, {
 			label: tr("VSED_PT_ICON_ROTATE_WITH_VIEW", locale),
 			expr: style.rotateWithView,
 			onExprChanged: (e) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { rotateWithView: e })),
 			locale
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_ICON_ROTATION", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SliderExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(SliderExprEditor, {
 				locale,
 				min: 0,
 				max: 360,
@@ -15941,9 +15938,9 @@ var PointIconStyleEditor = ({ style, onChange, locale }) => {
 				onChange: (n) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { rotation: n }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_ICON_SCALE", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumberExprEditor, {
 				value: style.scale,
 				onChange: (n) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { scale: n })),
 				locale
@@ -15953,10 +15950,10 @@ var PointIconStyleEditor = ({ style, onChange, locale }) => {
 };
 var PointCircleStyleEditor = ({ style, onChange, locale }) => {
 	const { FormGroup } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_FILL_COLOR", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(ColorExprEditor, {
 				locale,
 				value: style.fill.color,
 				onChange: (c) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { fill: {
@@ -15965,9 +15962,9 @@ var PointCircleStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_FILL_COLOR_ALPHA", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SliderExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(SliderExprEditor, {
 				locale,
 				min: 0,
 				max: 255,
@@ -15979,18 +15976,18 @@ var PointCircleStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_RADIUS", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumberExprEditor, {
 				locale,
 				value: style.radius,
 				min: 1,
 				onChange: (n) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { radius: n }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_OUTLINE_COLOR", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(ColorExprEditor, {
 				locale,
 				value: style.stroke.color,
 				onChange: (c) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { stroke: {
@@ -16000,9 +15997,9 @@ var PointCircleStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_OUTLINE_COLOR_ALPHA", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SliderExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(SliderExprEditor, {
 				locale,
 				min: 0,
 				max: 255,
@@ -16015,9 +16012,9 @@ var PointCircleStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PT_OUTLINE_WIDTH", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumberExprEditor, {
 				locale,
 				value: style.stroke.width,
 				min: 1,
@@ -16071,31 +16068,31 @@ var PointStyleEditor = ({ style, onChange, locale }) => {
 	import_react.useEffect(() => {
 		applyCurrentStyle(style);
 	}, [style]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("VSED_PT_TYPE", locale) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("VSED_PT_TYPE", locale) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 			label: tr("VSED_PT_TYPE_CIRCLE", locale),
 			value: "Circle",
 			checked: currentStyle.type === "Circle",
 			onChange: (e) => onStyleTypeChange(e.target.value)
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 			label: tr("VSED_PT_TYPE_ICON", locale),
 			value: "Icon",
 			checked: currentStyle.type === "Icon",
 			onChange: (e) => onStyleTypeChange(e.target.value)
 		}),
-		currentStyle.type == "Icon" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PointIconStyleEditor, {
+		currentStyle.type == "Icon" && /* @__PURE__ */ import_jsx_runtime.jsx(PointIconStyleEditor, {
 			style: currentStyle,
 			onChange,
 			locale
 		}),
-		currentStyle.type == "Circle" && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PointCircleStyleEditor, {
+		currentStyle.type == "Circle" && /* @__PURE__ */ import_jsx_runtime.jsx(PointCircleStyleEditor, {
 			style: currentStyle,
 			onChange,
 			locale
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LabelStyleEditor, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(LabelStyleEditor, {
 			style: currentStyle,
 			locale,
 			onChange
@@ -16104,10 +16101,10 @@ var PointStyleEditor = ({ style, onChange, locale }) => {
 };
 var LineStyleEditor = ({ style, onChange, locale }) => {
 	const { FormGroup } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_LN_OUTLINE_COLOR", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(ColorExprEditor, {
 				locale,
 				value: style.color,
 				onChange: (c) => onChange(_objectSpread2(_objectSpread2({}, style), {}, {
@@ -16117,9 +16114,9 @@ var LineStyleEditor = ({ style, onChange, locale }) => {
 				}))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_LN_OUTLINE_COLOR_ALPHA", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SliderExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(SliderExprEditor, {
 				locale,
 				min: 0,
 				max: 255,
@@ -16132,9 +16129,9 @@ var LineStyleEditor = ({ style, onChange, locale }) => {
 				}))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_LN_OUTLINE_THICKNESS", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumberExprEditor, {
 				locale,
 				min: 1,
 				value: style.width,
@@ -16145,7 +16142,7 @@ var LineStyleEditor = ({ style, onChange, locale }) => {
 				}))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LabelStyleEditor, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(LabelStyleEditor, {
 			style,
 			locale,
 			onChange,
@@ -16155,10 +16152,10 @@ var LineStyleEditor = ({ style, onChange, locale }) => {
 };
 var PolygonStyleEditor = ({ style, onChange, locale }) => {
 	const { FormGroup } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PL_FILL_COLOR", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(ColorExprEditor, {
 				locale,
 				value: style.fill.color,
 				onChange: (c) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { fill: {
@@ -16167,9 +16164,9 @@ var PolygonStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PL_FILL_COLOR_ALPHA", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SliderExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(SliderExprEditor, {
 				locale,
 				min: 0,
 				max: 255,
@@ -16181,9 +16178,9 @@ var PolygonStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PL_OUTLINE_COLOR", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(ColorExprEditor, {
 				locale,
 				value: style.stroke.color,
 				onChange: (c) => onChange(_objectSpread2(_objectSpread2({}, style), {}, { stroke: {
@@ -16193,9 +16190,9 @@ var PolygonStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PL_OUTLINE_COLOR_ALPHA", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SliderExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(SliderExprEditor, {
 				locale,
 				min: 0,
 				max: 255,
@@ -16208,9 +16205,9 @@ var PolygonStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("VSED_PL_OUTLINE_THICKNESS", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumberExprEditor, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumberExprEditor, {
 				locale,
 				value: style.stroke.width,
 				min: 1,
@@ -16221,7 +16218,7 @@ var PolygonStyleEditor = ({ style, onChange, locale }) => {
 				} }))
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LabelStyleEditor, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(LabelStyleEditor, {
 			style,
 			locale,
 			onChange
@@ -16257,7 +16254,7 @@ var VectorStyleEditor = (props) => {
 		if (newStyle.line) setLineStyle(newStyle.line);
 		if (newStyle.polygon) setPolyStyle(newStyle.polygon);
 	};
-	if (!enableLine && !enablePoint && !enablePolygon) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
+	if (!enableLine && !enablePoint && !enablePolygon) return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
 		icon: "warning-sign",
 		title: tr("VSED_NO_STYLES_TITLE", locale),
 		description: tr("VSED_NO_STYLES_DESC", locale)
@@ -16280,7 +16277,7 @@ var VectorStyleEditor = (props) => {
 		if (enablePoint) tabProps.tabs.push({
 			id: "pointStyle",
 			title: tr("VSED_TAB_POINT", locale),
-			content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PointStyleEditor, {
+			content: /* @__PURE__ */ import_jsx_runtime.jsx(PointStyleEditor, {
 				style: pointStyle,
 				locale,
 				onChange: onPointStyleChanged
@@ -16289,7 +16286,7 @@ var VectorStyleEditor = (props) => {
 		if (enableLine) tabProps.tabs.push({
 			id: "lineStyle",
 			title: tr("VSED_TAB_LINE", locale),
-			content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LineStyleEditor, {
+			content: /* @__PURE__ */ import_jsx_runtime.jsx(LineStyleEditor, {
 				style: lineStyle,
 				locale,
 				onChange: onLineStyleChanged
@@ -16298,13 +16295,13 @@ var VectorStyleEditor = (props) => {
 		if (enablePolygon) tabProps.tabs.push({
 			id: "polyStyle",
 			title: tr("VSED_TAB_POLY", locale),
-			content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PolygonStyleEditor, {
+			content: /* @__PURE__ */ import_jsx_runtime.jsx(PolygonStyleEditor, {
 				style: polyStyle,
 				locale,
 				onChange: onPolygonStyleChanged
 			})
 		});
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabSet, _objectSpread2({}, tabProps));
+		return /* @__PURE__ */ import_jsx_runtime.jsx(TabSet, _objectSpread2({}, tabProps));
 	}
 };
 /**
@@ -16389,20 +16386,20 @@ var FilterItem = (props) => {
 	if (!props.enableLine) colSpan--;
 	if (!props.enablePoint) colSpan--;
 	if (!props.enablePolygon) colSpan--;
-	const filterExprEd = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: featureStyle.label });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [
-		props.enablePoint && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: pointStyleUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: pointStyleUrl }) }),
-		props.enableLine && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: lineStyleUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: lineStyleUrl }) }),
-		props.enablePolygon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: polyStyleUrl && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: polyStyleUrl }) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: isDefault ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: tr("VSED_DEFAULT_STYLE", props.locale) }) : filterExprEd }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+	const filterExprEd = /* @__PURE__ */ import_jsx_runtime.jsx("span", { children: featureStyle.label });
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [
+		props.enablePoint && /* @__PURE__ */ import_jsx_runtime.jsx("td", { children: pointStyleUrl && /* @__PURE__ */ import_jsx_runtime.jsx("img", { src: pointStyleUrl }) }),
+		props.enableLine && /* @__PURE__ */ import_jsx_runtime.jsx("td", { children: lineStyleUrl && /* @__PURE__ */ import_jsx_runtime.jsx("img", { src: lineStyleUrl }) }),
+		props.enablePolygon && /* @__PURE__ */ import_jsx_runtime.jsx("td", { children: polyStyleUrl && /* @__PURE__ */ import_jsx_runtime.jsx("img", { src: polyStyleUrl }) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx("td", { children: isDefault ? /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: tr("VSED_DEFAULT_STYLE", props.locale) }) : filterExprEd }),
+		/* @__PURE__ */ import_jsx_runtime.jsx("td", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 			variant: isStyleEditorOpen ? "danger" : "primary",
 			onClick: onToggle,
 			icon: isStyleEditorOpen ? "cross" : "edit"
 		}) })
-	] }), isStyleEditorOpen && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+	] }), isStyleEditorOpen && /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: /* @__PURE__ */ import_jsx_runtime.jsx("td", {
 		colSpan,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VectorStyleEditor, {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(VectorStyleEditor, {
 			style: featureStyle,
 			onChange: onInnerStyleChanged,
 			enableLine: props.enableLine,
@@ -16432,29 +16429,29 @@ var VectorLayerStyleEditor = (props) => {
 		else opEds[key] = true;
 		setOpenStyleEditors(opEds);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("table", {
 		style: { width: "100%" },
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("colgroup", { children: [
-			props.enablePoint && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("col", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("colgroup", { children: [
+			props.enablePoint && /* @__PURE__ */ import_jsx_runtime.jsx("col", {
 				span: 1,
 				style: { width: 24 }
 			}),
-			props.enableLine && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("col", {
+			props.enableLine && /* @__PURE__ */ import_jsx_runtime.jsx("col", {
 				span: 1,
 				style: { width: 24 }
 			}),
-			props.enablePolygon && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("col", {
+			props.enablePolygon && /* @__PURE__ */ import_jsx_runtime.jsx("col", {
 				span: 1,
 				style: { width: 24 }
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("col", { span: 1 }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("col", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("col", { span: 1 }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("col", {
 				span: 1,
 				style: { width: 32 }
 			})
-		] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tbody", { children: [rules.map((rule, i) => {
+		] }), /* @__PURE__ */ import_jsx_runtime.jsxs("tbody", { children: [rules.map((rule, i) => {
 			const key = `rule-${i}`;
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilterItem, {
+			return /* @__PURE__ */ import_jsx_runtime.jsx(FilterItem, {
 				filter: rule.filter,
 				isDefault: false,
 				onChange: (s) => onRuleStyleChanged(i, s),
@@ -16466,7 +16463,7 @@ var VectorLayerStyleEditor = (props) => {
 				enablePoint: props.enablePoint,
 				enablePolygon: props.enablePolygon
 			}, key);
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FilterItem, {
+		}), /* @__PURE__ */ import_jsx_runtime.jsx(FilterItem, {
 			isDefault: true,
 			onChange: (s) => onDefaultStyleChanged(s),
 			featureStyle: props.style.default,
@@ -16523,7 +16520,7 @@ var ManageLayerItem = (props) => {
 		}
 		setOpenPanel(p);
 	};
-	if (layer.busyWorkerCount > 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, { sizePreset: "small" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+	if (layer.busyWorkerCount > 0) return /* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Spinner, { sizePreset: "small" }), /* @__PURE__ */ import_jsx_runtime.jsx("p", {
 		style: {
 			textAlign: "center",
 			marginTop: 5
@@ -16539,21 +16536,21 @@ var ManageLayerItem = (props) => {
 	if (extensions) switch (extensions.type) {
 		case "WMS":
 			isWms = true;
-			if (extensions.getLegendUrl) extraActions.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			if (extensions.getLegendUrl) extraActions.push(/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				variant: "success",
 				icon: "info-sign",
 				onClick: () => onToggleWmsLegend(extensions.getLegendUrl)
 			}, "toggle-wms-legend"));
 	}
 	if (layer.vectorStyle) {
-		if (layer.type != "KML" && layer.heatmap == null) extraActions.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+		if (layer.type != "KML" && layer.heatmap == null) extraActions.push(/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 			title: tr("LAYER_MANAGER_TT_EDIT_STYLE", locale),
 			variant: "primary",
 			icon: "edit",
 			onClick: () => toggleOpenPanel(2)
 		}, "edit-vector-style"));
 	}
-	extraActions.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+	extraActions.push(/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 		title: tr("LAYER_MANAGER_TT_MORE_OPTIONS", locale),
 		variant: "primary",
 		icon: "cog",
@@ -16574,43 +16571,43 @@ var ManageLayerItem = (props) => {
 		if (s.line) enableLine = true;
 		if (s.polygon) enablePolygon = true;
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(Switch, {
 			style: LAYER_SWITCH_STYLE,
 			checked: layer.visible,
 			onChange: () => onSetVisibility(layer.name, !layer.visible),
-			labelElement: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+			labelElement: /* @__PURE__ */ import_jsx_runtime.jsxs("span", {
 				title: layerLabel,
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: iconName }),
+					/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: iconName }),
 					" ",
 					layerLabel
 				]
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+		/* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				disabled: !canMoveUp,
 				title: tr("LAYER_MANAGER_TT_MOVE_UP", locale),
 				variant: "primary",
 				icon: "caret-up",
 				onClick: () => onMoveLayerUp(layer.name)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				disabled: !canMoveDown,
 				title: tr("LAYER_MANAGER_TT_MOVE_DOWN", locale),
 				variant: "primary",
 				icon: "caret-down",
 				onClick: () => onMoveLayerDown(layer.name)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				disabled: !canZoom,
 				title: tr("LAYER_MANAGER_TT_ZOOM_EXTENTS", locale),
 				variant: "success",
 				icon: "zoom-to-fit",
 				onClick: () => onZoomToBounds(layer.name)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				title: tr("LAYER_MANAGER_TT_REMOVE", locale),
 				variant: "danger",
 				icon: "trash",
@@ -16618,19 +16615,19 @@ var ManageLayerItem = (props) => {
 			}),
 			extraActions
 		] }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collapsible, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(Collapsible, {
 			isOpen: openPanel == 1,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 					level: 5,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 						href: "#",
 						children: tr("MORE_LAYER_OPTIONS", locale)
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("LAYER_OPACITY", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 						min: 0,
 						max: 1,
 						stepSize: .01,
@@ -16638,9 +16635,9 @@ var ManageLayerItem = (props) => {
 						onChange: (e) => onSetOpacity(layer.name, e)
 					})
 				}),
-				layer.heatmap && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				layer.heatmap && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("LAYER_HEATMAP_BLUR", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 						min: 1,
 						max: 50,
 						stepSize: 1,
@@ -16648,9 +16645,9 @@ var ManageLayerItem = (props) => {
 						value: layer.heatmap.blur,
 						onChange: (e) => onSetHeatmapBlur(layer.name, e)
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("LAYER_HEATMAP_RADIUS", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 						min: 1,
 						max: 50,
 						stepSize: 1,
@@ -16661,27 +16658,27 @@ var ManageLayerItem = (props) => {
 				})] })
 			] })
 		}),
-		isWms && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collapsible, {
+		isWms && /* @__PURE__ */ import_jsx_runtime.jsx(Collapsible, {
 			isOpen: isWmsLegendOpen,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 				level: 5,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 					href: "#",
 					children: tr("WMS_LEGEND", locale)
 				})
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", { src: wmsLegendUrl })] })
+			}), /* @__PURE__ */ import_jsx_runtime.jsx("img", { src: wmsLegendUrl })] })
 		}),
-		theVectorStyle && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Collapsible, {
+		theVectorStyle && /* @__PURE__ */ import_jsx_runtime.jsx(Collapsible, {
 			isOpen: openPanel == 2,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 				style: { padding: 5 },
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 					level: 5,
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 						href: "#",
 						children: tr("VECTOR_LAYER_STYLE", locale)
 					})
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(VectorLayerStyleEditor, {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx(VectorLayerStyleEditor, {
 					onChange: (st) => onVectorStyleChanged(layer.name, st, which),
 					locale,
 					style: theVectorStyle,
@@ -16703,10 +16700,10 @@ var ManageLayers = (props) => {
 	import_react.useEffect(() => {
 		setLayers(props.layers);
 	}, [props.layers]);
-	if (layers.length) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: layers.map((lyr, i) => {
+	if (layers.length) return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: layers.map((lyr, i) => {
 		const cannotMoveUp = i == 0 || layers.length <= 1;
 		const cannotMoveDown = i >= layers.length - 1 || layers.length <= 1;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ManageLayerItem, {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(ManageLayerItem, {
 			layer: lyr,
 			locale,
 			canMoveUp: !cannotMoveUp,
@@ -16723,7 +16720,7 @@ var ManageLayers = (props) => {
 			onVectorStyleChanged
 		}, `manage-layer-${i}`);
 	}) });
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
+	else return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
 		icon: "layers",
 		title: tr("NO_EXTERNAL_LAYERS", locale),
 		description: tr("NO_EXTERNAL_LAYERS_DESC", locale, { tabName: tr("ADD_LAYER", locale) })
@@ -16756,48 +16753,48 @@ var WmsCapabilitiesPanel = (props) => {
 	const { locale, onAddLayer } = props;
 	const { capabilities: caps } = props;
 	const layers = extractWmsLayers(caps);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 			level: 5,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				href: "#",
 				children: tr("WMS_SERVICE_INFO", locale)
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("WMS_VERSION", locale, { version: caps.version }) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_SERVICE_NAME", locale, { name: caps.Service.Name }) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_SERVICE_TITLE", locale, { title: caps.Service.Title }) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_SERVICE_ABSTRACT", locale, { abstract: caps.Service.Abstract }) })
-	] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("WMS_VERSION", locale, { version: caps.version }) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_SERVICE_NAME", locale, { name: caps.Service.Name }) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_SERVICE_TITLE", locale, { title: caps.Service.Title }) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_SERVICE_ABSTRACT", locale, { abstract: caps.Service.Abstract }) })
+	] }), /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 		style: { marginBottom: 10 },
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 			level: 5,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				href: "#",
 				children: tr("WMS_AVAILABLE_LAYERS", locale)
 			})
 		}), layers.map(([layer, styles]) => {
-			const otherActions = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, {});
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+			const otherActions = /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, {});
+			return /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 				style: {
 					padding: 15,
 					paddingTop: 5
 				},
 				children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Heading, {
+					/* @__PURE__ */ import_jsx_runtime.jsxs(Heading, {
 						level: 4,
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "layer" }),
+							/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "layer" }),
 							" ",
 							layer.Name
 						]
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_LAYER_TITLE", locale, { title: layer.Title }) }),
+					/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_LAYER_TITLE", locale, { title: layer.Title }) }),
 					(() => {
-						if (styles.length) return styles.map((st) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, {
+						if (styles.length) return styles.map((st) => /* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, {
 							vertical: true,
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 									onClick: () => {
 										var _st$LegendURL;
 										return onAddLayer(layer.Name, layer.queryable, false, st, (_st$LegendURL = st.LegendURL) === null || _st$LegendURL === void 0 || (_st$LegendURL = _st$LegendURL[0]) === null || _st$LegendURL === void 0 ? void 0 : _st$LegendURL.OnlineResource);
@@ -16806,7 +16803,7 @@ var WmsCapabilitiesPanel = (props) => {
 									icon: "new-layer",
 									children: tr("ADD_LAYER_WITH_WMS_STYLE", locale, { style: st.Name })
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 									onClick: () => {
 										var _st$LegendURL2;
 										return onAddLayer(layer.Name, layer.queryable, true, st, (_st$LegendURL2 = st.LegendURL) === null || _st$LegendURL2 === void 0 || (_st$LegendURL2 = _st$LegendURL2[0]) === null || _st$LegendURL2 === void 0 ? void 0 : _st$LegendURL2.OnlineResource);
@@ -16818,16 +16815,16 @@ var WmsCapabilitiesPanel = (props) => {
 								otherActions
 							]
 						}, st.Name));
-						else return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, {
+						else return /* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, {
 							vertical: true,
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 									onClick: () => onAddLayer(layer.Name, layer.queryable, false, void 0),
 									variant: "primary",
 									icon: "new-layer",
 									children: tr("ADD_LAYER", locale)
 								}),
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+								/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 									onClick: () => onAddLayer(layer.Name, layer.queryable, true, void 0),
 									variant: "primary",
 									icon: "new-layer",
@@ -16880,17 +16877,17 @@ function getMaxRamp(scheme) {
 }
 var ColorBrewerSwatch = (props) => {
 	const ramp = getMaxRamp(index[props.theme]);
-	if (ramp) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("table", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("colgroup", { children: ramp.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("col", {
+	if (ramp) return /* @__PURE__ */ import_jsx_runtime.jsxs("table", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("colgroup", { children: ramp.map((r, i) => /* @__PURE__ */ import_jsx_runtime.jsx("col", {
 		span: 1,
 		style: { width: 12 }
-	}, `ramp-col-${i}`)) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tr", { children: ramp.map((r, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+	}, `ramp-col-${i}`)) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", { children: /* @__PURE__ */ import_jsx_runtime.jsx("tr", { children: ramp.map((r, i) => /* @__PURE__ */ import_jsx_runtime.jsx("td", {
 		style: {
 			border: "1px solid black",
 			backgroundColor: r
 		},
 		children: "\xA0"
 	}, `ramp-${i}`)) }) })] });
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, {});
+	return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, {});
 };
 // src/api/layer-manager.ts
 function cloneObject(obj) {
@@ -17251,31 +17248,31 @@ var AddWmsLayer = (props) => {
 	const onWmsUrlChange = (e) => {
 		setWmsUrl(e.target.value);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 		leftIcon: "geosearch",
 		placeholder: tr("ADD_WMS_LAYER_URL", locale),
 		value: wmsUrl,
 		onChange: onWmsUrlChange,
 		readOnly: loadingCapabilities,
-		rightElement: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+		rightElement: /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 			variant: "primary",
 			icon: "arrow-right",
 			onClick: onLoadCaps,
 			disabled: loadingCapabilities
 		})
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: (() => {
-		if (loadingCapabilities) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
-			icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, { sizePreset: "large" }),
+	}), /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: (() => {
+		if (loadingCapabilities) return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
+			icon: /* @__PURE__ */ import_jsx_runtime.jsx(Spinner, { sizePreset: "large" }),
 			title: tr("ADD_WMS_LAYER_LOADING", locale),
 			description: tr("ADD_WMS_LAYER_LOADING_DESC", locale)
 		});
-		else if (caps) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WmsCapabilitiesPanel, {
+		else if (caps) return /* @__PURE__ */ import_jsx_runtime.jsx(WmsCapabilitiesPanel, {
 			onAddLayer,
 			capabilities: caps[0],
 			locale
 		});
-		else if (error) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Error$1, { error });
-		else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
+		else if (error) return /* @__PURE__ */ import_jsx_runtime.jsx(Error$1, { error });
+		else return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
 			icon: "issue",
 			title: tr("ADD_WMS_LAYER_NO_LAYERS", locale),
 			description: tr("WMS_NO_LAYER_DESCRIPTION", locale)
@@ -17431,22 +17428,22 @@ var WfsCapabilitiesPanel = (props) => {
 	const { Card, Icon, Button, Heading } = useElementContext();
 	const { locale, capabilities, onAddLayer } = props;
 	const { layers, info } = capabilities;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs(Card, { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 			level: 5,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				href: "#",
 				children: tr("WFS_SERVICE_INFO", locale)
 			})
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("WFS_VERSION", locale, { version: info.version }) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_SERVICE_TITLE", locale, { title: info.title }) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_SERVICE_ABSTRACT", locale, { abstract: info.abstract }) })
-	] }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("WFS_VERSION", locale, { version: info.version }) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_SERVICE_TITLE", locale, { title: info.title }) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_SERVICE_ABSTRACT", locale, { abstract: info.abstract }) })
+	] }), /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 		style: { marginBottom: 10 },
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 			level: 5,
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				href: "#",
 				children: tr("WFS_AVAILABLE_LAYERS", locale)
 			})
@@ -17454,24 +17451,24 @@ var WfsCapabilitiesPanel = (props) => {
 			const geoJsonFmt = getGeoJsonFormat(info, layer);
 			const [epsgCode, origCrs] = getLayerCrs(layer);
 			if (epsgCode && geoJsonFmt) {
-				const otherActions = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, {});
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				const otherActions = /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, {});
+				return /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 					style: {
 						padding: 15,
 						paddingTop: 5
 					},
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Heading, {
+						/* @__PURE__ */ import_jsx_runtime.jsxs(Heading, {
 							level: 4,
 							children: [
-								/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "layer" }),
+								/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "layer" }),
 								" ",
 								layer.name
 							]
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_LAYER_TITLE", locale, { title: layer.title }) }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("OWS_LAYER_CRS", locale, { crs: `EPSG:${epsgCode}` }) }),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_LAYER_TITLE", locale, { title: layer.title }) }),
+						/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("OWS_LAYER_CRS", locale, { crs: `EPSG:${epsgCode}` }) }),
+						/* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 							onClick: () => onAddLayer(layer.name, info.version, geoJsonFmt, origCrs, epsgCode, layer.wgs84Bounds),
 							variant: "primary",
 							icon: "new-layer",
@@ -17549,31 +17546,31 @@ var AddWfsLayer = (props) => {
 	const onWmsUrlChange = (e) => {
 		setWfsUrl(e.target.value);
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 		leftIcon: "geosearch",
 		placeholder: tr("ADD_WFS_LAYER_URL", locale),
 		value: wfsUrl,
 		onChange: onWmsUrlChange,
 		readOnly: loadingCapabilities,
-		rightElement: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+		rightElement: /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 			variant: "primary",
 			icon: "arrow-right",
 			onClick: onLoadCaps,
 			disabled: loadingCapabilities
 		})
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: (() => {
-		if (loadingCapabilities) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
-			icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, { sizePreset: "large" }),
+	}), /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: (() => {
+		if (loadingCapabilities) return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
+			icon: /* @__PURE__ */ import_jsx_runtime.jsx(Spinner, { sizePreset: "large" }),
 			title: tr("ADD_WFS_LAYER_LOADING", locale),
 			description: tr("ADD_WFS_LAYER_LOADING_DESC", locale)
 		});
-		else if (caps) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(WfsCapabilitiesPanel, {
+		else if (caps) return /* @__PURE__ */ import_jsx_runtime.jsx(WfsCapabilitiesPanel, {
 			onAddLayer,
 			capabilities: caps,
 			locale
 		});
-		else if (error) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Error$1, { error });
-		else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
+		else if (error) return /* @__PURE__ */ import_jsx_runtime.jsx(Error$1, { error });
+		else return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
 			icon: "issue",
 			title: tr("ADD_WFS_LAYER_NO_LAYERS", locale),
 			description: tr("WFS_NO_LAYER_DESCRIPTION", locale)
@@ -17584,11 +17581,11 @@ var AddWfsLayer = (props) => {
 var ADD_URL_LAYER_TYPES = {
 	"WMS": {
 		label: "WMS",
-		content: (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddWmsLayer, _objectSpread2({}, props))
+		content: (props) => /* @__PURE__ */ import_jsx_runtime.jsx(AddWmsLayer, _objectSpread2({}, props))
 	},
 	"WFS": {
 		label: "WFS",
-		content: (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddWfsLayer, _objectSpread2({}, props))
+		content: (props) => /* @__PURE__ */ import_jsx_runtime.jsx(AddWfsLayer, _objectSpread2({}, props))
 	}
 };
 function getCreateVectorLayerOptions(geomTypes, locale) {
@@ -17761,13 +17758,13 @@ var AddFileLayer = (props) => {
 		if (createLayerAs == "Themed") {
 			if (strIsNullOrEmpty(themeOnProperty)) canAdd = false;
 		}
-		const labelEl = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+		const labelEl = /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Switch, {
 			label: tr("ENABLE_LABELS", locale),
 			checked: enableLabels,
 			onChange: (e) => setEnableLabels(e.target.checked)
-		}), enableLabels && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		}), enableLabels && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("LABEL_USING_PROPERTY", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Select, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(Select, {
 				value: labelOnProperty,
 				onChange: (s) => setLabelOnProperty(s),
 				items: themableProperties.map((th) => ({
@@ -17776,11 +17773,11 @@ var AddFileLayer = (props) => {
 				}))
 			})
 		})] });
-		const colorBrewerLabel = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(tr("COLORBREWER_THEME", locale)) } });
-		const themeEl = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		const colorBrewerLabel = /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(tr("COLORBREWER_THEME", locale)) } });
+		const themeEl = /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+			/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 				label: tr("THEME_ON_PROPERTY", locale),
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Select, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(Select, {
 					value: themeOnProperty,
 					onChange: (s) => setThemeOnProperty(s),
 					items: themableProperties.map((th) => ({
@@ -17789,9 +17786,9 @@ var AddFileLayer = (props) => {
 					}))
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 				label: colorBrewerLabel,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Select, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(Select, {
 					value: themeToUse,
 					onChange: (s) => setThemeToUse(s),
 					items: themableRamps.map((th) => ({
@@ -17800,7 +17797,7 @@ var AddFileLayer = (props) => {
 					}))
 				})
 			}),
-			themeToUse && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ColorBrewerSwatch, { theme: themeToUse })
+			themeToUse && /* @__PURE__ */ import_jsx_runtime.jsx(ColorBrewerSwatch, { theme: themeToUse })
 		] });
 		const clusterActions = [{
 			value: ClusterClickAction.ShowPopup,
@@ -17809,23 +17806,23 @@ var AddFileLayer = (props) => {
 			value: ClusterClickAction.ZoomToClusterExtents,
 			label: tr("CLUSTER_CLICK_ACTION_ZOOM_EXTENTS", locale)
 		}];
-		const clusterEl = /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		const clusterEl = /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("POINT_CLUSTER_DISTANCE", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericInput, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(NumericInput, {
 				min: 1,
 				value: clusterDistance,
 				onChange: (v) => setClusterDistance(v)
 			})
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+		}), /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 			label: tr("CLUSTER_CLICK_ACTION", locale),
-			children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+			children: /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 				value: clusterClickAction,
 				onChange: (e) => setClusterClickAction(e),
 				items: clusterActions
 			})
 		})] });
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
-			title: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EditableText, {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
+			title: /* @__PURE__ */ import_jsx_runtime.jsx(EditableText, {
 				value: addLayerName,
 				onChange: (v) => setAddLayerName(v)
 			}),
@@ -17834,22 +17831,22 @@ var AddFileLayer = (props) => {
 				size: loadedFile.size,
 				type: strIsNullOrEmpty(loadedFile.type) ? tr("UNKNOWN_FILE_TYPE", locale) : loadedFile.type
 			}),
-			action: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-				addLayerError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+			action: /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+				addLayerError && /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 					variant: "danger",
 					title: tr("ADDING_LAYER_ERROR", locale),
 					children: addLayerError.message
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("ADD_LAYER_PROJECTION", locale),
-					children: loadedFile.defaultProjection ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("strong", { children: ["EPSG:", addProjection] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
-						label: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+					children: loadedFile.defaultProjection ? /* @__PURE__ */ import_jsx_runtime.jsxs("strong", { children: ["EPSG:", addProjection] }) : /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
+						label: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 							href: "https://spatialreference.org/",
 							target: "_blank",
 							children: "EPSG:"
 						}),
 						inline: true,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NumericInput, {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(NumericInput, {
 							style: { width: 60 },
 							min: 0,
 							value: addProjection,
@@ -17857,9 +17854,9 @@ var AddFileLayer = (props) => {
 						})
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("CREATE_LAYER_AS", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Select, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Select, {
 						value: createLayerAs,
 						onChange: (e) => setCreateLayerAs(e),
 						items: createOptions
@@ -17867,20 +17864,20 @@ var AddFileLayer = (props) => {
 				}),
 				(() => {
 					switch (createLayerAs) {
-						case "Vector": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: labelEl });
-						case "Themed": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [labelEl, themeEl] });
-						case "Clustered": return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [labelEl, clusterEl] });
-						case "Heatmap": return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, {});
+						case "Vector": return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: labelEl });
+						case "Themed": return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [labelEl, themeEl] });
+						case "Clustered": return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [labelEl, clusterEl] });
+						case "Heatmap": return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, {});
 						default: assertNever(createLayerAs);
 					}
 				})(),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				/* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 					disabled: !canAdd,
 					loading: isAddingLayer,
 					onClick: (e) => onAddFileLayer(addProjection),
 					variant: "primary",
 					children: tr("ADD_LAYER", locale)
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 					loading: isAddingLayer,
 					onClick: (e) => onCancelAddFile(),
 					variant: "danger",
@@ -17888,19 +17885,19 @@ var AddFileLayer = (props) => {
 				})] })
 			] })
 		});
-	} else if (isProcessingFile) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
-		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, { sizePreset: "large" }),
+	} else if (isProcessingFile) return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
+		icon: /* @__PURE__ */ import_jsx_runtime.jsx(Spinner, { sizePreset: "large" }),
 		title: tr("ADD_FILE_PROCESSING", locale)
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [addLayerError && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+	else return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [addLayerError && /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 		variant: "danger",
 		title: tr("ADDING_LAYER_ERROR", locale),
 		children: addLayerError.message
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
+	}), /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
 		title: tr("ADD_FILE", locale),
 		icon: "upload",
 		description: tr("ADD_FILE_INSTRUCTIONS", locale),
-		action: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FileInput, {
+		action: /* @__PURE__ */ import_jsx_runtime.jsx(FileInput, {
 			fill: true,
 			text: tr("CHOOSE_FILE", locale),
 			buttonText: tr("BROWSE", locale),
@@ -17915,9 +17912,9 @@ var AddUrlLayer = (props) => {
 		value: lt,
 		label: ADD_URL_LAYER_TYPES[lt].label
 	}));
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: { marginBottom: 16 },
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("LAYER_TYPE", locale) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("LAYER_TYPE", locale) }), /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 			fill: true,
 			value: selectedUrlType || "",
 			placeholder: tr("SELECT_LAYER_TYPE", locale),
@@ -17949,25 +17946,25 @@ var AddLayer = (props) => {
 	const onAddLayerKindChanged = (e) => {
 		setAddLayerKind(parseInt(e.target.value, 10));
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("ADD_LAYER_KIND_PROMPT", props.locale) }),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("ADD_LAYER_KIND_PROMPT", props.locale) }),
+		/* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 			label: tr("LAYER_KIND_FILE", props.locale),
 			checked: addLayerKind == 0,
 			value: 0,
 			onChange: onAddLayerKindChanged
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Radio, {
+		/* @__PURE__ */ import_jsx_runtime.jsx(Radio, {
 			label: tr("LAYER_KIND_URL", props.locale),
 			checked: addLayerKind == 1,
 			value: 1,
 			onChange: onAddLayerKindChanged
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("hr", {}),
+		/* @__PURE__ */ import_jsx_runtime.jsx("hr", {}),
 		(() => {
 			switch (addLayerKind) {
-				case 0: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddFileLayer, _objectSpread2({}, props));
-				case 1: return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddUrlLayer, _objectSpread2({}, props));
+				case 0: return /* @__PURE__ */ import_jsx_runtime.jsx(AddFileLayer, _objectSpread2({}, props));
+				case 1: return /* @__PURE__ */ import_jsx_runtime.jsx(AddUrlLayer, _objectSpread2({}, props));
 			}
 		})()
 	] });
@@ -18128,7 +18125,7 @@ var MapComparisonControl = () => {
 		e.stopPropagation();
 		dispatch(setComparisonMode("none"));
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		ref: containerRef,
 		style: {
 			position: "absolute",
@@ -18136,7 +18133,7 @@ var MapComparisonControl = () => {
 			pointerEvents: "none",
 			zIndex: 10
 		},
-		children: [mode === "swipe" && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: [mode === "swipe" && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			onPointerDown: (e) => {
 				e.currentTarget.setPointerCapture(e.pointerId);
 				setIsDragging(true);
@@ -18168,7 +18165,7 @@ var MapComparisonControl = () => {
 				pointerEvents: "all",
 				zIndex: 11
 			},
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: {
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { style: {
 				position: "absolute",
 				top: 0,
 				bottom: 0,
@@ -18178,7 +18175,7 @@ var MapComparisonControl = () => {
 				boxShadow: "0 0 4px rgba(0,0,0,0.5)",
 				transform: "translateX(-50%)",
 				pointerEvents: "none"
-			} }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			} }), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: {
 					position: "absolute",
 					top: "50%",
@@ -18196,12 +18193,12 @@ var MapComparisonControl = () => {
 					pointerEvents: "none",
 					userSelect: "none"
 				},
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("svg", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("svg", {
 					width: "20",
 					height: "20",
 					viewBox: "0 0 20 20",
 					fill: "none",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("path", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("path", {
 						d: "M7 4L3 10L7 16M13 4L17 10L13 16",
 						stroke: "#555",
 						strokeWidth: "2",
@@ -18210,7 +18207,7 @@ var MapComparisonControl = () => {
 					})
 				})
 			})]
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: {
 				position: "absolute",
 				top: 8,
@@ -18223,11 +18220,11 @@ var MapComparisonControl = () => {
 				pointerEvents: "none"
 			},
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: SWIPE_LABEL_STYLE,
 					children: (_pair$primaryLabel = pair.primaryLabel) !== null && _pair$primaryLabel !== void 0 ? _pair$primaryLabel : tr("MAP_SWIPE_PRIMARY_LABEL", locale)
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("button", {
 					onClick: handleClose,
 					title: tr("MAP_SWIPE_CLOSE", locale),
 					style: {
@@ -18243,12 +18240,12 @@ var MapComparisonControl = () => {
 					},
 					children: ["✕ ", tr("MAP_SWIPE_CLOSE", locale)]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: SWIPE_LABEL_STYLE,
 					children: (_pair$secondaryLabel = pair.secondaryLabel) !== null && _pair$secondaryLabel !== void 0 ? _pair$secondaryLabel : tr("MAP_SWIPE_SECONDARY_LABEL", locale)
 				})
 			]
-		})] }), mode === "spy" && (spyCursor === null || spyCursor === void 0 ? void 0 : spyCursor.visible) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: {
+		})] }), mode === "spy" && (spyCursor === null || spyCursor === void 0 ? void 0 : spyCursor.visible) && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { style: {
 			position: "absolute",
 			left: spyCursor.pixel[0] - spyCursorRadius,
 			top: spyCursor.pixel[1] - spyCursorRadius,
@@ -18259,7 +18256,7 @@ var MapComparisonControl = () => {
 			boxShadow: "0 0 0 2px rgba(255,255,255,0.85)",
 			pointerEvents: "none",
 			zIndex: 12
-		} }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		} }), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: {
 				position: "absolute",
 				left: spyCursor.pixel[0] + spyCursorRadius + 12,
@@ -18277,7 +18274,7 @@ var MapComparisonControl = () => {
 				lineHeight: 1.6
 			},
 			children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					style: { fontWeight: "bold" },
 					children: [
 						tr("MAP_SWIPE_PRIMARY_LABEL", locale),
@@ -18285,7 +18282,7 @@ var MapComparisonControl = () => {
 						(_pair$primaryLabel2 = pair.primaryLabel) !== null && _pair$primaryLabel2 !== void 0 ? _pair$primaryLabel2 : pair.primaryMapName
 					]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					style: { fontWeight: "bold" },
 					children: [
 						tr("MAP_SWIPE_SECONDARY_LABEL", locale),
@@ -18293,7 +18290,7 @@ var MapComparisonControl = () => {
 						(_pair$secondaryLabel2 = pair.secondaryLabel) !== null && _pair$secondaryLabel2 !== void 0 ? _pair$secondaryLabel2 : pair.secondaryMapName
 					]
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						opacity: .75,
 						fontSize: 10,
@@ -18405,17 +18402,17 @@ var AddManageLayersContainer = () => {
 	const updateVectorStyle = (layerName, value, which) => {
 		if (targetMapName) dispatch(setMapLayerVectorStyle(targetMapName, layerName, value, which));
 	};
-	const comparisonMapSelector = isComparisonActive && comparisonInfo ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	const comparisonMapSelector = isComparisonActive && comparisonInfo ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			display: "flex",
 			alignItems: "center",
 			gap: 6,
 			marginBottom: 8
 		},
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 			style: { whiteSpace: "nowrap" },
 			children: tr("MAP_SWIPE_LAYER_MANAGER_FOR", locale)
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+		}), /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 			value: (_ref = selectedMapForLayers !== null && selectedMapForLayers !== void 0 ? selectedMapForLayers : activeMapName) !== null && _ref !== void 0 ? _ref : "",
 			onChange: setSelectedMapForLayers,
 			items: [{
@@ -18434,12 +18431,12 @@ var AddManageLayersContainer = () => {
 			id: "tabs",
 			tabs: [{
 				id: "add_layer",
-				title: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "new-layer" }),
+				title: /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "new-layer" }),
 					" ",
 					tr("ADD_LAYER", locale)
 				] }),
-				content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddLayer, {
+				content: /* @__PURE__ */ import_jsx_runtime.jsx(AddLayer, {
 					onLayerAdded,
 					onAddLayerBusyWorker,
 					onRemoveLayerBusyWorker,
@@ -18448,12 +18445,12 @@ var AddManageLayersContainer = () => {
 				})
 			}, {
 				id: "manage_layers",
-				title: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, { icon: "layers" }),
+				title: /* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx(Icon, { icon: "layers" }),
 					" ",
 					tr("MANAGE_LAYERS", locale)
 				] }),
-				content: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ManageLayers, {
+				content: /* @__PURE__ */ import_jsx_runtime.jsx(ManageLayers, {
 					layers: manageLayers,
 					locale,
 					currentResolution: view === null || view === void 0 ? void 0 : view.resolution,
@@ -18469,11 +18466,11 @@ var AddManageLayersContainer = () => {
 				})
 			}]
 		};
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: { padding: 8 },
-			children: [comparisonMapSelector, /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TabSet, _objectSpread2({}, tabProps))]
+			children: [comparisonMapSelector, /* @__PURE__ */ import_jsx_runtime.jsx(TabSet, _objectSpread2({}, tabProps))]
 		});
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, {});
+	} else return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, {});
 };
 // src/components/view-size.tsx
 var ViewSizeContent = ({ gw, gh, unit }) => {
@@ -18482,15 +18479,15 @@ var ViewSizeContent = ({ gw, gh, unit }) => {
 		gh,
 		unit
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(str) } });
+	return /* @__PURE__ */ import_jsx_runtime.jsx("span", { dangerouslySetInnerHTML: { __html: purify_default.sanitize(str) } });
 };
 var ViewSize = (props) => {
 	const { width, height, view, metersPerUnit, units, precision, locale } = props;
 	const uom = getUnitOfMeasure(units);
 	const [gw, gh] = getMapSize([width, height], metersPerUnit, units, view.resolution, precision);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "status-bar-component component-view-size",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewSizeContent, {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx(ViewSizeContent, {
 			gw,
 			gh,
 			unit: uom.abbreviation(locale)
@@ -18505,7 +18502,7 @@ var ViewSizeContainer = () => {
 	const metersPerUnit = useActiveMapMetersPerUnit();
 	const view = useActiveMapView();
 	const locale = useViewerLocale();
-	if (width && height && metersPerUnit && view) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewSize, {
+	if (width && height && metersPerUnit && view) return /* @__PURE__ */ import_jsx_runtime.jsx(ViewSize, {
 		locale,
 		width,
 		height,
@@ -18513,7 +18510,7 @@ var ViewSizeContainer = () => {
 		metersPerUnit,
 		units: sizeUnits || UnitOfMeasure.Unknown
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 };
 // src/containers/share-link-to-view.tsx
 function NOOP() {}
@@ -18559,8 +18556,8 @@ var ShareLinkToViewContainer = () => {
 	const parsed = parseUrl(`${window.location}`);
 	if (!showSession) delete parsed.query.session;
 	const shareUrl = `${parsed.url}?${stringifyQuery(parsed.query)}`;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("textarea", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+		/* @__PURE__ */ import_jsx_runtime.jsx("textarea", {
 			style: {
 				width: "100%",
 				boxSizing: "border-box",
@@ -18571,14 +18568,14 @@ var ShareLinkToViewContainer = () => {
 			value: shareUrl,
 			onChange: NOOP
 		}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsx)("br", {}),
-		/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		/* @__PURE__ */ import_jsx_runtime.jsx("br", {}),
+		/* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: { padding: 15 },
-			children: [map && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
+			children: [map && /* @__PURE__ */ import_jsx_runtime.jsx(Checkbox, {
 				checked: showSession,
 				label: tr("SHARE_LINK_INCLUDE_SESSION", locale),
 				onChange: onShowSessionChanged
-			}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			}), /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				variant: "primary",
 				onClick: onCopyToClipboard,
 				children: tr("SHARE_LINK_COPY_CLIPBOARD", locale)
@@ -18591,18 +18588,18 @@ var ShareLinkToViewContainer = () => {
 * Registers the default set of components
 */
 function registerDefaultComponents() {
-	registerComponentFactory(DefaultComponentNames.Navigator, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NavigatorContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.MouseCoordinates, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MouseCoordinatesContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.ScaleDisplay, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ScaleDisplayContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.TaskPane, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TaskPaneContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.About, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(About, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.Measure, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MeasureContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.BaseMapSwitcher, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseLayerSwitcherContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.MapMenu, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapMenuContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.ViewSize, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewSizeContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.CoordinateTracker, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CoordinateTrackerContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.AddManageLayers, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AddManageLayersContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.ShareLinkToView, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ShareLinkToViewContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.Navigator, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(NavigatorContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.MouseCoordinates, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(MouseCoordinatesContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.ScaleDisplay, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(ScaleDisplayContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.TaskPane, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(TaskPaneContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.About, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(About, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.Measure, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(MeasureContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.BaseMapSwitcher, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(BaseLayerSwitcherContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.MapMenu, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(MapMenuContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.ViewSize, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(ViewSizeContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.CoordinateTracker, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(CoordinateTrackerContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.AddManageLayers, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(AddManageLayersContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.ShareLinkToView, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(ShareLinkToViewContainer, _objectSpread2({}, props)));
 }
 // src/actions/app.ts
 var app_exports = /* @__PURE__ */ __exportAll({ setAppSetting: () => setAppSetting });
@@ -18814,8 +18811,7 @@ function initMapGuideCommands() {
 		},
 		enabled: (state) => !state.stateless,
 		invoke: (dispatch, getState) => {
-			const enabled = getState().viewer.featureTooltipsEnabled;
-			return dispatch(setFeatureTooltipsEnabled(!enabled));
+			return dispatch(setFeatureTooltipsEnabled(!getState().viewer.featureTooltipsEnabled));
 		}
 	});
 	registerCommand(DefaultCommands.QuickPlot, {
@@ -19108,7 +19104,7 @@ var LegendLabel = (props) => {
 			inner += props.text.substring(idx + ft.length, props.text.length);
 		} else inner = props.text;
 	} else inner = props.text;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 		className: "legend-label",
 		style: {
 			lineHeight: `${props.baseSize}px`,
@@ -19122,7 +19118,7 @@ function getIconUri(iconMimeType, iconBase64) {
 	else return;
 }
 var EmptyNode = (props) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		style: EMPTY_STYLE(props.baseSize),
 		children: "\xA0"
 	});
@@ -19130,18 +19126,18 @@ var EmptyNode = (props) => {
 var RuleNode = (props) => {
 	const icon = getIconUri(props.iconMimeType, props.rule.Icon);
 	const label = props.rule.LegendLabel ? props.rule.LegendLabel : "";
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 		className: "layer-rule-node",
 		style: LI_LIST_STYLE,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyNode, { baseSize: props.baseSize }),
+			/* @__PURE__ */ import_jsx_runtime.jsx(EmptyNode, { baseSize: props.baseSize }),
 			" ",
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("img", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("img", {
 				style: ROW_ITEM_ELEMENT_STYLE,
 				src: icon
 			}),
 			" ",
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendLabel, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(LegendLabel, {
 				baseSize: props.baseSize,
 				text: label
 			})
@@ -19178,26 +19174,26 @@ var LayerNode = (props) => {
 		return selectable;
 	};
 	let text = label;
-	let icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	let icon = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		baseSize: legendCtx.getBaseIconSize(),
 		style: ROW_ITEM_ELEMENT_STYLE,
-		children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+		children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 			icon: ICON_LEGEND_LAYER,
 			iconSize: bs
 		})
 	});
 	let selectable;
-	if (layer.Selectable === true) selectable = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	if (layer.Selectable === true) selectable = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		baseSize: legendCtx.getBaseIconSize(),
 		style: ROW_ITEM_ELEMENT_STYLE,
 		onClick: onToggleSelectability,
-		children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+		children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 			icon: getLayerSelectability(layer.ObjectId) ? ICON_SELECT : ICON_LC_UNSELECT,
 			iconSize: bs
 		})
 	});
 	let chkbox;
-	if (layer.Type == 1) chkbox = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+	if (layer.Type == 1) chkbox = /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 		type: "checkbox",
 		className: "layer-checkbox",
 		style: CHK_STYLE(legendCtx.getBaseIconSize()),
@@ -19218,10 +19214,10 @@ var LayerNode = (props) => {
 		let totalRuleCount = 0;
 		for (const fts of scaleRange.FeatureStyle) totalRuleCount += fts.Rule.length;
 		if (isExpanded && totalRuleCount > 1) {
-			icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+			icon = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 				baseSize: legendCtx.getBaseIconSize(),
 				style: ROW_ITEM_ELEMENT_STYLE,
-				children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+				children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 					icon: ICON_LEGEND_THEME,
 					iconSize: bs
 				})
@@ -19232,62 +19228,62 @@ var LayerNode = (props) => {
 				let bCompressed = false;
 				if (ftsRuleCount > 3) bCompressed = !fts.Rule[1].Icon;
 				if (bCompressed) {
-					ruleElements.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RuleNode, {
+					ruleElements.push(/* @__PURE__ */ import_jsx_runtime.jsx(RuleNode, {
 						baseSize: legendCtx.getBaseIconSize(),
 						iconMimeType,
 						rule: fts.Rule[0]
 					}, `layer-${layer.ObjectId}-style-${fi}-rule-first`));
-					ruleElements.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", {
+					ruleElements.push(/* @__PURE__ */ import_jsx_runtime.jsx("li", {
 						style: LI_LIST_STYLE,
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendLabel, {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(LegendLabel, {
 							baseSize: legendCtx.getBaseIconSize(),
 							text: tr("OTHER_THEME_RULE_COUNT", legendCtx.getLocale(), { count: ftsRuleCount - 2 })
 						})
 					}, `layer-${layer.ObjectId}-style-${fi}-rule-compressed`));
-					ruleElements.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RuleNode, {
+					ruleElements.push(/* @__PURE__ */ import_jsx_runtime.jsx(RuleNode, {
 						baseSize: legendCtx.getBaseIconSize(),
 						iconMimeType,
 						rule: fts.Rule[ftsRuleCount - 1]
 					}, `layer-${layer.ObjectId}-style-${fi}-rule-last`));
 				} else for (let i = 0; i < ftsRuleCount; i++) {
 					const rule = fts.Rule[i];
-					ruleElements.push(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RuleNode, {
+					ruleElements.push(/* @__PURE__ */ import_jsx_runtime.jsx(RuleNode, {
 						baseSize: legendCtx.getBaseIconSize(),
 						iconMimeType,
 						rule
 					}, `layer-${layer.ObjectId}-style-${fi}-rule-${i}`));
 				}
 			}
-		} else if (totalRuleCount > 1) icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+		} else if (totalRuleCount > 1) icon = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 			style: ROW_ITEM_ELEMENT_STYLE,
 			baseSize: legendCtx.getBaseIconSize(),
-			children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+			children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 				icon: ICON_LEGEND_THEME,
 				iconSize: bs
 			})
 		});
 		else {
 			const uri = getIconUri(iconMimeType, scaleRange.FeatureStyle[0].Rule[0].Icon);
-			if (uri) icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageIcon, {
+			if (uri) icon = /* @__PURE__ */ import_jsx_runtime.jsx(ImageIcon, {
 				style: ROW_ITEM_ELEMENT_STYLE,
 				url: uri
 			});
 		}
-		if (ruleElements.length > 0) body = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+		if (ruleElements.length > 0) body = /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 			style: UL_LIST_STYLE(legendCtx.getBaseIconSize()),
 			children: ruleElements
 		});
 		let expanded;
-		if (totalRuleCount > 1) expanded = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+		if (totalRuleCount > 1) expanded = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 			baseSize: legendCtx.getBaseIconSize(),
 			style: ROW_ITEM_ELEMENT_STYLE,
 			onClick: onToggleExpansion,
-			children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+			children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 				icon: isExpanded ? ICON_LEGEND_TOGGLE : ICON_LEGEND_TOGGLE_EXPAND,
 				iconSize: bs
 			})
 		});
-		else expanded = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyNode, { baseSize: legendCtx.getBaseIconSize() });
+		else expanded = /* @__PURE__ */ import_jsx_runtime.jsx(EmptyNode, { baseSize: legendCtx.getBaseIconSize() });
 		const mapName = legendCtx.getMapName();
 		const session = legendCtx.getSessionId();
 		let extras;
@@ -19299,12 +19295,12 @@ var LayerNode = (props) => {
 				session,
 				sanitize: (html) => purify_default.sanitize(html),
 				elementSize: legendCtx.getBaseIconSize()
-			})) !== null && _legendCtx$provideExt !== void 0 ? _legendCtx$provideExt : []).map((html, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			})) !== null && _legendCtx$provideExt !== void 0 ? _legendCtx$provideExt : []).map((html, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: EXTRAS_STYLE(legendCtx.getBaseIconSize()),
 				dangerouslySetInnerHTML: { __html: html }
 			}, `layer-${layer.ObjectId}-extras-${i}`));
 		}
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 			title: tooltip,
 			style: nodeStyle,
 			className: nodeClassName,
@@ -19319,7 +19315,7 @@ var LayerNode = (props) => {
 				" ",
 				icon,
 				" ",
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendLabel, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(LegendLabel, {
 					baseSize: legendCtx.getBaseIconSize(),
 					text
 				}),
@@ -19327,20 +19323,20 @@ var LayerNode = (props) => {
 				body
 			]
 		});
-	} else icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	} else icon = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		baseSize: legendCtx.getBaseIconSize(),
 		style: ROW_ITEM_ELEMENT_STYLE,
-		children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+		children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 			icon: ICON_LEGEND_RASTER,
 			iconSize: bs
 		})
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 		title: tooltip,
 		style: nodeStyle,
 		className: nodeClassName,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmptyNode, { baseSize: legendCtx.getBaseIconSize() }),
+			/* @__PURE__ */ import_jsx_runtime.jsx(EmptyNode, { baseSize: legendCtx.getBaseIconSize() }),
 			" ",
 			chkbox,
 			" ",
@@ -19365,7 +19361,7 @@ var ExternalLayerNode = ({ layer }) => {
 		const activeMapName = legendCtx.getMapName();
 		if (activeMapName) dispatch(setMapLayerVisibility(activeMapName, layer.name, visible));
 	};
-	const chkbox = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+	const chkbox = /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 		type: "checkbox",
 		className: "layer-checkbox",
 		style: CHK_STYLE(legendCtx.getBaseIconSize()),
@@ -19374,15 +19370,15 @@ var ExternalLayerNode = ({ layer }) => {
 	});
 	let iconToUse = ICON_LEGEND_LAYER;
 	if (layer.type == "WMS") iconToUse = ICON_LEGEND_RASTER;
-	const icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	const icon = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		baseSize: legendCtx.getBaseIconSize(),
 		style: ROW_ITEM_ELEMENT_STYLE,
-		children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+		children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 			icon: iconToUse,
 			iconSize: bs
 		})
 	});
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 		style: nodeStyle,
 		className: nodeClassName,
 		children: [
@@ -19397,13 +19393,13 @@ var ExternalLayerNode = ({ layer }) => {
 var ExternalLayersGroupNode = ({ layers }) => {
 	const { Icon: BpIcon } = useElementContext();
 	const legendCtx = import_react.useContext(LegendContext);
-	if (layers.length == 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, {});
+	if (layers.length == 0) return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, {});
 	else {
 		const nodeClassName = "group-node";
-		const icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+		const icon = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 			baseSize: legendCtx.getBaseIconSize(),
 			style: ROW_ITEM_ELEMENT_STYLE,
-			children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+			children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 				icon: ICON_FOLDER_HORIZONTAL,
 				iconSize: bs
 			})
@@ -19412,19 +19408,19 @@ var ExternalLayersGroupNode = ({ layers }) => {
 			whiteSpace: "nowrap",
 			overflow: "hidden"
 		}, LI_LIST_STYLE);
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+		return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 			style: nodeStyle,
 			className: nodeClassName,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+			children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 				icon,
 				" ",
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendLabel, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(LegendLabel, {
 					baseSize: legendCtx.getBaseIconSize(),
 					text: tr("EXTERNAL_LAYERS", legendCtx.getLocale())
 				})
-			] }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+			] }), /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 				style: UL_LIST_STYLE(legendCtx.getBaseIconSize()),
-				children: layers.map((layer, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLayerNode, { layer }, `external-layer=${layer.name}`))
+				children: layers.map((layer, i) => /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLayerNode, { layer }, `external-layer=${layer.name}`))
 			})]
 		});
 	}
@@ -19447,25 +19443,25 @@ var GroupNode = (props) => {
 	};
 	const currentScale = legendCtx.getCurrentScale();
 	const tree = legendCtx.getTree();
-	const icon = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	const icon = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		baseSize: legendCtx.getBaseIconSize(),
 		style: ROW_ITEM_ELEMENT_STYLE,
-		children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+		children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 			icon: ICON_FOLDER_HORIZONTAL,
 			iconSize: bs
 		})
 	});
 	const isExpanded = getExpanded();
-	const expanded = /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Icon, {
+	const expanded = /* @__PURE__ */ import_jsx_runtime.jsx(Icon, {
 		baseSize: legendCtx.getBaseIconSize(),
 		style: ROW_ITEM_ELEMENT_STYLE,
 		onClick: onToggleExpansion,
-		children: (bs) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BpIcon, {
+		children: (bs) => /* @__PURE__ */ import_jsx_runtime.jsx(BpIcon, {
 			icon: isExpanded ? ICON_LEGEND_TOGGLE : ICON_LEGEND_TOGGLE_EXPAND,
 			iconSize: bs
 		})
 	});
-	const chkbox = /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+	const chkbox = /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 		type: "checkbox",
 		className: "group-checkbox",
 		style: CHK_STYLE(legendCtx.getBaseIconSize()),
@@ -19490,16 +19486,16 @@ var GroupNode = (props) => {
 			session,
 			sanitize: (html) => purify_default.sanitize(html),
 			elementSize: legendCtx.getBaseIconSize()
-		})) !== null && _legendCtx$provideExt3 !== void 0 ? _legendCtx$provideExt3 : []).map((html, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		})) !== null && _legendCtx$provideExt3 !== void 0 ? _legendCtx$provideExt3 : []).map((html, i) => /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			style: EXTRAS_STYLE(legendCtx.getBaseIconSize()),
 			dangerouslySetInnerHTML: { __html: html }
 		}, `group-${group.ObjectId}-extras-${i}`));
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("li", {
 		title: tooltip,
 		style: nodeStyle,
 		className: nodeClassName,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: [
+		children: [/* @__PURE__ */ import_jsx_runtime.jsxs("span", { children: [
 			expanded,
 			" ",
 			chkbox,
@@ -19508,20 +19504,20 @@ var GroupNode = (props) => {
 			" ",
 			icon,
 			" ",
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendLabel, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(LegendLabel, {
 				baseSize: legendCtx.getBaseIconSize(),
 				text: group.LegendLabel
 			})
 		] }), (() => {
-			if (isExpanded && props.childItems.length > 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+			if (isExpanded && props.childItems.length > 0) return /* @__PURE__ */ import_jsx_runtime.jsx("ul", {
 				style: UL_LIST_STYLE(legendCtx.getBaseIconSize()),
 				children: props.childItems.map((item) => {
 					if (item.DisplayInLegend === true) {
 						if (isLayer(item)) {
-							if (isLayerVisibleAtScale(item, currentScale, legendCtx.stateless)) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayerNode, { layer: item }, item.ObjectId);
+							if (isLayerVisibleAtScale(item, currentScale, legendCtx.stateless)) return /* @__PURE__ */ import_jsx_runtime.jsx(LayerNode, { layer: item }, item.ObjectId);
 						} else if (isGroupVisibleAtScale(item, tree, currentScale, legendCtx.stateless)) {
 							const children = tree.groupChildren[item.ObjectId] || [];
-							return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GroupNode, {
+							return /* @__PURE__ */ import_jsx_runtime.jsx(GroupNode, {
 								group: item,
 								childItems: children
 							}, item.ObjectId);
@@ -19840,13 +19836,13 @@ var Legend = (props) => {
 		onSetAllSelectable,
 		showInvisibleLayers
 	]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendContext.Provider, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(LegendContext.Provider, {
 		value: providerImpl,
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: rootStyle,
 			onContextMenu: onContextMenuHandler,
 			children: [
-				contextMenu && document.body && (0, import_react_dom.createPortal)(/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				contextMenu && document.body && import_react_dom.createPortal(/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "mg-legend-context-menu",
 					style: {
 						position: "fixed",
@@ -19855,18 +19851,18 @@ var Legend = (props) => {
 						zIndex: 9999
 					},
 					onMouseDown: (e) => e.stopPropagation(),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MenuComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(MenuComponent, {
 						items: contextMenuItems,
 						onInvoked: onCloseContextMenu
 					})
 				}), document.body),
 				(() => {
-					if (externalBaseLayers != null && externalBaseLayers.length > 0 && props.inlineBaseLayerSwitcher) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+					if (externalBaseLayers != null && externalBaseLayers.length > 0 && props.inlineBaseLayerSwitcher) return /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 						style: { marginBottom: 10 },
-						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+						children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 							level: 5,
 							children: tr("EXTERNAL_BASE_LAYERS", props.locale)
-						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BaseLayerSwitcher, {
+						}), /* @__PURE__ */ import_jsx_runtime.jsx(BaseLayerSwitcher, {
 							locale: props.locale,
 							externalBaseLayers,
 							onBaseLayerChanged
@@ -19874,31 +19870,31 @@ var Legend = (props) => {
 					});
 				})(),
 				(() => {
-					if (isFiltering) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+					if (isFiltering) return /* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 						round: true,
 						autoFocus: true,
 						leftIcon: ICON_SEARCH,
 						placeholder: tr("LEGEND_FILTER_LAYERS", props.locale),
 						onChange: (e) => onFilterUpdate(e.target.value),
-						rightElement: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+						rightElement: /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 							minimal: true,
 							icon: ICON_CLEAR,
 							onClick: onExitFilterMode
 						})
 					});
-					else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					else return /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 						onClick: onEnterFilterMode,
 						title: tr("LEGEND_FILTER_LAYERS", props.locale),
 						icon: ICON_SEARCH,
 						style: FILTER_BUTTON_STYLE
 					});
 				})(),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("ul", {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("ul", {
 					style: UL_LIST_STYLE((_props$baseIconSize2 = props.baseIconSize) !== null && _props$baseIconSize2 !== void 0 ? _props$baseIconSize2 : DEFAULT_ICON_SIZE),
 					children: [rootItems.map((item) => {
 						if (item.DisplayInLegend === true) {
 							if (isLayer(item)) {
-								if (showInvisibleLayers || isLayerVisibleAtScale(item, currentScale, props.stateless)) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LayerNode, { layer: item }, item.ObjectId);
+								if (showInvisibleLayers || isLayerVisibleAtScale(item, currentScale, props.stateless)) return /* @__PURE__ */ import_jsx_runtime.jsx(LayerNode, { layer: item }, item.ObjectId);
 							} else {
 								const bGroupVisAtScale = isGroupVisibleAtScale(item, daTree, currentScale, props.stateless);
 								let bGroupVisFilter = false;
@@ -19907,14 +19903,14 @@ var Legend = (props) => {
 								}
 								if (showInvisibleLayers || bGroupVisAtScale || bGroupVisFilter) {
 									const children = daTree.groupChildren[item.ObjectId] || [];
-									return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GroupNode, {
+									return /* @__PURE__ */ import_jsx_runtime.jsx(GroupNode, {
 										group: item,
 										childItems: children
 									}, item.ObjectId);
 								}
 							}
 						}
-					}), props.externalLayers && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ExternalLayersGroupNode, { layers: props.externalLayers })]
+					}), props.externalLayers && /* @__PURE__ */ import_jsx_runtime.jsx(ExternalLayersGroupNode, { layers: props.externalLayers })]
 				})
 			]
 		})
@@ -19982,7 +19978,7 @@ var LegendContainer = (props) => {
 	}, [dispatch]);
 	if ((map || layers) && view) {
 		let scale = view.scale;
-		if (scale || layers) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Legend, {
+		if (scale || layers) return /* @__PURE__ */ import_jsx_runtime.jsx(Legend, {
 			map,
 			activeMapName,
 			stateless,
@@ -20007,8 +20003,8 @@ var LegendContainer = (props) => {
 			provideExtraLayerIconsHtml: appContext.getLegendLayerExtraIconsProvider,
 			provideExtraGroupIconsHtml: appContext.getLegendGroupExtraIconsProvider
 		});
-		else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: tr("LOADING_MSG", locale) });
-	} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: tr("LOADING_MSG", locale) });
+		else return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: tr("LOADING_MSG", locale) });
+	} else return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: tr("LOADING_MSG", locale) });
 };
 // src/api/selection-count.ts
 function isSelectedFeatureSet(ss) {
@@ -20052,7 +20048,7 @@ var SelectedFeatureCount = (props) => {
 	const format = props.format || tr("FMT_SELECTION_COUNT", props.locale);
 	let label;
 	if (props.summary) label = fmt(format, props.summary);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "status-bar-component component-selected-feature-count",
 		style: props.style,
 		children: label
@@ -20065,12 +20061,12 @@ var SelectedFeatureCountContainer = (props) => {
 	const clientSelection = useActiveMapClientSelectionSet();
 	const locale = useViewerLocale();
 	const summary = countSelection(selection === null || selection === void 0 ? void 0 : selection.FeatureSet, clientSelection);
-	if (summary) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectedFeatureCount, {
+	if (summary) return /* @__PURE__ */ import_jsx_runtime.jsx(SelectedFeatureCount, {
 		locale,
 		style,
 		summary
 	});
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {});
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("div", {});
 };
 // src/components/selection-panel.tsx
 var DefaultSelectedFeature = (props) => {
@@ -20082,12 +20078,12 @@ var DefaultSelectedFeature = (props) => {
 		if (matches.length === 1) featureProps.push(matches[0]);
 	}
 	else for (const fp of selectedFeature.Property) featureProps.push(fp);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(HtmlTable, {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs(HtmlTable, {
 		condensed: true,
 		bordered: true,
 		className: "selection-panel-property-grid",
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("thead", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: tr("SELECTION_PROPERTY", locale) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("th", { children: tr("SELECTION_VALUE", locale) })] }) }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("tbody", { children: featureProps.map((prop) => {
-			return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("tr", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("thead", { children: /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("th", { children: tr("SELECTION_PROPERTY", locale) }), /* @__PURE__ */ import_jsx_runtime.jsx("th", { children: tr("SELECTION_VALUE", locale) })] }) }), /* @__PURE__ */ import_jsx_runtime.jsx("tbody", { children: featureProps.map((prop) => {
+			return /* @__PURE__ */ import_jsx_runtime.jsxs("tr", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("td", {
 				className: "property-name-cell",
 				"data-property-name": prop.Name,
 				children: prop.Name
@@ -20101,12 +20097,12 @@ var DefaultSelectedFeature = (props) => {
 				if (allowHtmlValues && !strIsNullOrEmpty(value)) {
 					if (cleanHTML) value = cleanHTML(value, context);
 					else value = purify_default.sanitize(value);
-					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+					return /* @__PURE__ */ import_jsx_runtime.jsx("td", {
 						className: "property-value-cell",
 						"data-property-value-for": prop.Name,
 						dangerouslySetInnerHTML: { __html: value }
 					});
-				} else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("td", {
+				} else return /* @__PURE__ */ import_jsx_runtime.jsx("td", {
 					className: "property-value-cell",
 					"data-property-value-for": prop.Name,
 					children: value
@@ -20150,7 +20146,7 @@ var LAYER_COMBO_STYLE = {
 	float: "left",
 	height: 29
 };
-var FloatClear = () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style: { clear: "both" } });
+var FloatClear = () => /* @__PURE__ */ import_jsx_runtime.jsx("div", { style: { clear: "both" } });
 /**
 * Displays attributes of selected features with the ability to zoom in on selected features
 * @param props 
@@ -20257,7 +20253,7 @@ var SelectionPanel = import_react.memo((props) => {
 			left: 0
 		};
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: selectionPanelRootStyle,
 		children: [(() => {
 			if ((selection === null || selection === void 0 ? void 0 : selection.getLayerCount()) > 0) {
@@ -20270,11 +20266,11 @@ var SelectionPanel = import_react.memo((props) => {
 					canZoomSelectedFeature,
 					zoomSelectedFeature
 				});
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 					className: "selection-panel-toolbar",
 					style: SELECTION_PANEL_TOOLBAR_STYLE,
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 							extraClassNames: "selection-panel-layer-selector",
 							value: selectedLayerIndex,
 							style: LAYER_COMBO_STYLE,
@@ -20290,15 +20286,15 @@ var SelectionPanel = import_react.memo((props) => {
 								};
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toolbar, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(Toolbar, {
 							childItems: selectionToolbarItems,
 							containerStyle: SELECTION_TOOLBAR_STYLE
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FloatClear, {})
+						/* @__PURE__ */ import_jsx_runtime.jsx(FloatClear, {})
 					]
 				});
 			}
-		})(), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+		})(), /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 			className: "selection-panel-body",
 			style: selBodyStyle,
 			children: (() => {
@@ -20312,7 +20308,7 @@ var SelectionPanel = import_react.memo((props) => {
 						layerName,
 						locale
 					});
-					else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(DefaultSelectedFeature, {
+					else return /* @__PURE__ */ import_jsx_runtime.jsx(DefaultSelectedFeature, {
 						selectedFeature: feat,
 						cleanHTML,
 						formatPropertyValue,
@@ -20321,10 +20317,10 @@ var SelectionPanel = import_react.memo((props) => {
 						layerName,
 						locale
 					});
-				} else if (!((selection === null || selection === void 0 ? void 0 : selection.getLayerCount()) > 0)) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+				} else if (!((selection === null || selection === void 0 ? void 0 : selection.getLayerCount()) > 0)) return /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 					variant: "primary",
 					icon: "info-sign",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 						className: "selection-panel-no-selection",
 						children: tr("NO_SELECTED_FEATURES", locale)
 					})
@@ -20409,13 +20405,13 @@ var SelectionPanelContainer = (props) => {
 	const onShowSelectedFeature = (layerId, selectionKey) => {
 		if (targetMapName) showSelectedFeatureAction(targetMapName, layerId, selectionKey);
 	};
-	const comparisonMapSelector = isComparisonActive && comparisonInfo ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	const comparisonMapSelector = isComparisonActive && comparisonInfo ? /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: selectorContainerStyle,
-		children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("label", {
+		children: [/* @__PURE__ */ import_jsx_runtime.jsx("label", {
 			htmlFor: "selection-panel-map-select",
 			style: selectorLabelStyle,
 			children: tr("MAP_SWIPE_SELECTION_FOR", locale)
-		}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+		}), /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 			id: "selection-panel-map-select",
 			value: (_ref = selectedMapForSelection !== null && selectedMapForSelection !== void 0 ? selectedMapForSelection : activeMapName) !== null && _ref !== void 0 ? _ref : "",
 			onChange: setSelectedMapForSelection,
@@ -20431,9 +20427,9 @@ var SelectionPanelContainer = (props) => {
 		})]
 	}) : null;
 	const withSwipeSelectorLayout = (content) => {
-		if (comparisonMapSelector) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+		if (comparisonMapSelector) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 			style: swipeSelectionRootStyle,
-			children: [comparisonMapSelector, /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+			children: [comparisonMapSelector, /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 				style: swipeSelectionPanelSlotStyle,
 				children: content
 			})]
@@ -20445,7 +20441,7 @@ var SelectionPanelContainer = (props) => {
 		const allowHtmlValues = appContext.allowHtmlValuesInSelection();
 		const cleaner = appContext.getHTMLCleaner();
 		const formatter = appContext.getPropertyValueFormatter();
-		return withSwipeSelectorLayout(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectionPanel, {
+		return withSwipeSelectorLayout(/* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ import_jsx_runtime.jsx(SelectionPanel, {
 			locale,
 			onResolveLayerLabel: resolveLayerLabel,
 			allowHtmlValues,
@@ -20457,10 +20453,10 @@ var SelectionPanelContainer = (props) => {
 			selectedFeatureRenderer,
 			maxHeight
 		}) }));
-	} else return withSwipeSelectorLayout(/* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+	} else return withSwipeSelectorLayout(/* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 		variant: "primary",
 		icon: "info-sign",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsx("span", {
 			className: "selection-panel-no-selection",
 			children: tr("NO_SELECTED_FEATURES", locale)
 		})
@@ -20472,7 +20468,7 @@ var SelectionPanelContainer = (props) => {
 * @param props
 */
 var PoweredByMapGuide = (props) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", _objectSpread2(_objectSpread2({ className: "status-bar-component component-pbmg" }, props), {}, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ImageIcon, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", _objectSpread2(_objectSpread2({ className: "status-bar-component component-pbmg" }, props), {}, { children: /* @__PURE__ */ import_jsx_runtime.jsx(ImageIcon, {
 		style: { display: "block" },
 		spriteClass: "PoweredBy_en"
 	}) }));
@@ -20488,12 +20484,12 @@ function reload(e) {
 * @param props
 */
 var SessionExpired = (props) => {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "component-session-expired",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: tr("SESSION_EXPIRED_DETAILED", props.locale) }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("strong", { children: tr("SESSION_EXPIRED_AVAILABLE_ACTIONS", props.locale) }) }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+			/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: tr("SESSION_EXPIRED_DETAILED", props.locale) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: /* @__PURE__ */ import_jsx_runtime.jsx("strong", { children: tr("SESSION_EXPIRED_AVAILABLE_ACTIONS", props.locale) }) }),
+			/* @__PURE__ */ import_jsx_runtime.jsx("ul", { children: /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 				href: "#",
 				onClick: reload,
 				children: tr("SESSION_EXPIRED_RELOAD_VIEWER", props.locale)
@@ -20566,42 +20562,42 @@ var ViewerOptions = () => {
 		var _map$FiniteDisplaySca, _map$FiniteDisplaySca2;
 		hasMgBaseLayers = ((_map$FiniteDisplaySca = (_map$FiniteDisplaySca2 = map.FiniteDisplayScale) === null || _map$FiniteDisplaySca2 === void 0 ? void 0 : _map$FiniteDisplaySca2.length) !== null && _map$FiniteDisplaySca !== void 0 ? _map$FiniteDisplaySca : 0) > 0;
 	}
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "component-viewer-options",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 				level: 5,
 				children: tr("VIEWER_OPTIONS", locale)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("hr", {}),
-			!isStateless && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+			/* @__PURE__ */ import_jsx_runtime.jsx("hr", {}),
+			!isStateless && /* @__PURE__ */ import_jsx_runtime.jsx(Switch, {
 				checked: featureTooltipsEnabled,
 				onChange: onFeatureTooltipsChanged,
 				label: tr("FEATURE_TOOLTIPS", locale)
 			}),
 			(() => {
-				if (!isStateless && featureTooltipsEnabled) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+				if (!isStateless && featureTooltipsEnabled) return /* @__PURE__ */ import_jsx_runtime.jsx(Switch, {
 					checked: manualFeatureTooltips,
 					onChange: onManualFeatureTooltipsChanged,
 					label: tr("MANUAL_FEATURE_TOOLTIPS", locale)
 				});
 			})(),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Switch, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Switch, {
 				checked: selectDragPanEnabled,
 				onChange: onSelectDragPanEnabled,
 				label: tr("ENABLE_SELECT_DRAGPAN", locale)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", { children: [
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", { children: tr("LAYER_TRANSPARENCY", locale) }),
+			/* @__PURE__ */ import_jsx_runtime.jsxs("fieldset", { children: [
+				/* @__PURE__ */ import_jsx_runtime.jsx("legend", { children: tr("LAYER_TRANSPARENCY", locale) }),
 				(() => {
-					if (externalBaseLayers) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+					if (externalBaseLayers) return /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 						label: tr("LAYER_ID_BASE", locale),
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 							style: {
 								paddingLeft: 8,
 								paddingRight: 8
 							},
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 								min: 0,
 								max: 1,
 								stepSize: .01,
@@ -20611,14 +20607,14 @@ var ViewerOptions = () => {
 						})
 					});
 				})(),
-				hasMgBaseLayers && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				hasMgBaseLayers && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("LAYER_ID_MG_BASE_LAYERS", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						style: {
 							paddingLeft: 8,
 							paddingRight: 8
 						},
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 							min: 0,
 							max: 1,
 							stepSize: .01,
@@ -20627,14 +20623,14 @@ var ViewerOptions = () => {
 						})
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: map ? tr("LAYER_ID_MG_BASE", locale) : tr("LAYER_ID_SUBJECT", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						style: {
 							paddingLeft: 8,
 							paddingRight: 8
 						},
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 							min: 0,
 							max: 1,
 							stepSize: .01,
@@ -20643,14 +20639,14 @@ var ViewerOptions = () => {
 						})
 					})
 				}),
-				!isStateless && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				!isStateless && /* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("LAYER_ID_MG_SEL_OVERLAY", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 						style: {
 							paddingLeft: 8,
 							paddingRight: 8
 						},
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+						children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 							min: 0,
 							max: 1,
 							stepSize: .01,
@@ -20660,10 +20656,10 @@ var ViewerOptions = () => {
 					})
 				})
 			] }),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 				label: tr("MAP_SIZE_DISPLAY_UNITS", locale),
 				labelFor: "viewSizeUnitsSelect",
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Select, {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx(Select, {
 					id: "viewSizeUnitsSelect",
 					value: `${viewSizeUnits}`,
 					onChange: onViewSizeUnitsChanged,
@@ -20910,7 +20906,7 @@ function toggleMapCapturerLayer(locale, viewer, mapNames, activeMapName, showAdv
 function parseBoxToExtent(box) {
 	const parts = box.split(",").map(Number);
 	if (parts.length < 8 || parts.some(isNaN)) return;
-	let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+	let minX = 1e400, minY = 1e400, maxX = -1e400, maxY = -1e400;
 	for (let i = 0; i < parts.length; i += 2) {
 		if (i + 1 >= parts.length) break;
 		const x = parts[i];
@@ -21266,7 +21262,7 @@ var QuickPlotContainer = (props) => {
 		rotation,
 		locale
 	]);
-	if (!viewer.isReady() || !map || !view) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", {});
+	if (!viewer.isReady() || !map || !view) return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", {});
 	let hasExternalBaseLayers = false;
 	if (externalBaseLayers) hasExternalBaseLayers = externalBaseLayers.length > 0;
 	let normBox = normalizedBox;
@@ -21294,9 +21290,9 @@ var QuickPlotContainer = (props) => {
 		value: "L",
 		label: tr("QUICKPLOT_ORIENTATION_L", locale)
 	}];
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 		className: "component-quick-plot",
-		children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+		children: /* @__PURE__ */ import_jsx_runtime.jsxs("form", {
 			id: "Form1",
 			name: "Form1",
 			target: clientSide ? void 0 : "_blank",
@@ -21307,37 +21303,37 @@ var QuickPlotContainer = (props) => {
 				onGeneratePlot();
 			} : void 0,
 			children: [
-				!clientSide && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				!clientSide && /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 					type: "hidden",
 					id: "printId",
 					name: "printId",
 					value: `${Math.random() * 1e3}`
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "Title FixWidth",
 					children: tr("QUICKPLOT_HEADER", locale)
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("QUICKPLOT_TITLE", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 						name: "{field:title}",
 						id: "title",
 						value: title,
 						onChange: onTitleChanged
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("QUICKPLOT_SUBTITLE", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(InputGroup, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(InputGroup, {
 						name: "{field:sub_title}",
 						id: "subtitle",
 						value: subTitle,
 						onChange: onSubTitleChanged
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("QUICKPLOT_PAPER_SIZE", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 						fill: true,
 						id: "paperSizeSelect",
 						name: "paperSizeSelect",
@@ -21346,9 +21342,9 @@ var QuickPlotContainer = (props) => {
 						items: PAPER_SIZES
 					})
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+				/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 					label: tr("QUICKPLOT_ORIENTATION", locale),
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 						fill: true,
 						id: "orientation",
 						name: "orientation",
@@ -21357,48 +21353,48 @@ var QuickPlotContainer = (props) => {
 						items: ORIENTATIONS
 					})
 				}),
-				!clientSide && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				!clientSide && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 					type: "hidden",
 					id: "paperSize",
 					name: "paperSize",
 					value: ppSize
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 					type: "hidden",
 					id: "printSize",
 					name: "printSize",
 					value: prSize
 				})] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("fieldset", { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("legend", { children: tr("QUICKPLOT_SHOWELEMENTS", locale) }),
-					(!clientSide || !!map) && /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
+				/* @__PURE__ */ import_jsx_runtime.jsxs("fieldset", { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("legend", { children: tr("QUICKPLOT_SHOWELEMENTS", locale) }),
+					(!clientSide || !!map) && /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Checkbox, {
 						id: "ShowLegendCheckBox",
 						name: "ShowLegend",
 						checked: showLegend,
 						onChange: onShowLegendChanged,
 						label: tr("QUICKPLOT_SHOWLEGEND", locale)
 					}) }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Checkbox, {
 						id: "ShowNorthArrowCheckBox",
 						name: "ShowNorthArrow",
 						checked: showNorthBar,
 						onChange: onShowNorthArrowChanged,
 						label: tr("QUICKPLOT_SHOWNORTHARROW", locale)
 					}) }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Checkbox, {
 						id: "ShowCoordinatesCheckBox",
 						name: "ShowCoordinates",
 						checked: showCoordinates,
 						onChange: onShowCoordinatesChanged,
 						label: tr("QUICKPLOT_SHOWCOORDINTES", locale)
 					}) }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Checkbox, {
 						id: "ShowScaleBarCheckBox",
 						name: "ShowScaleBar",
 						checked: showScaleBar,
 						onChange: onShowScaleBarChanged,
 						label: tr("QUICKPLOT_SHOWSCALEBAR", locale)
 					}) }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
+					/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Checkbox, {
 						id: "ShowDisclaimerCheckBox",
 						name: "ShowDisclaimer",
 						checked: showDisclaimer,
@@ -21406,17 +21402,17 @@ var QuickPlotContainer = (props) => {
 						label: tr("QUICKPLOT_SHOWDISCLAIMER", locale)
 					}) })
 				] }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "HPlaceholder5px" }),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Checkbox, {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "HPlaceholder5px" }),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", { children: /* @__PURE__ */ import_jsx_runtime.jsx(Checkbox, {
 					id: "AdvancedOptionsCheckBox",
 					onChange: onAdvancedOptionsChanged,
 					label: tr("QUICKPLOT_ADVANCED_OPTIONS", locale)
 				}) }),
 				(() => {
-					if (showAdvanced) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+					if (showAdvanced) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [
+						/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 							label: tr("QUICKPLOT_SCALING", locale),
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 								fill: true,
 								id: "scaleDenominator",
 								name: "scaleDenominator",
@@ -21425,9 +21421,9 @@ var QuickPlotContainer = (props) => {
 								items: SCALES
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 							label: tr("QUICKPLOT_DPI", locale),
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TypedSelect, {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx(TypedSelect, {
 								fill: true,
 								id: "dpi",
 								name: "dpi",
@@ -21436,14 +21432,14 @@ var QuickPlotContainer = (props) => {
 								items: DPIS
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FormGroup, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(FormGroup, {
 							label: tr("QUICKPLOT_BOX_ROTATION", locale),
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 								style: {
 									paddingLeft: 16,
 									paddingRight: 16
 								},
-								children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Slider, {
+								children: /* @__PURE__ */ import_jsx_runtime.jsx(Slider, {
 									min: 0,
 									max: 360,
 									labelStepSize: 90,
@@ -21454,29 +21450,29 @@ var QuickPlotContainer = (props) => {
 							})
 						})
 					] });
-					else return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					else return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "scaleDenominator",
 						name: "scaleDenominator",
 						value: `${view.scale}`
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "dpi",
 						name: "dpi",
 						value: dpi
 					})] });
 				})(),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "HPlaceholder5px" }),
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", { className: "HPlaceholder5px" }),
 				(() => {
-					if (hasExternalBaseLayers) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+					if (hasExternalBaseLayers) return /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 						variant: "primary",
 						icon: "info-sign",
 						children: tr("QUICKPLOT_COMMERCIAL_LAYER_WARNING", locale)
 					});
 				})(),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				/* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					className: "ButtonContainer FixWidth",
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 						type: clientSide ? "button" : "submit",
 						variant: "primary",
 						icon: "print",
@@ -21484,43 +21480,43 @@ var QuickPlotContainer = (props) => {
 						children: tr("QUICKPLOT_GENERATE", locale)
 					})
 				}),
-				!clientSide && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				!clientSide && /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "margin",
 						name: "margin"
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "normalizedBox",
 						name: "normalizedBox",
 						value: normBox
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "rotation",
 						name: "rotation",
 						value: -(rotation || 0)
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "sessionId",
 						name: "sessionId",
 						value: map.SessionId
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "mapName",
 						name: "mapName",
 						value: map.Name
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "box",
 						name: "box",
 						value: theBox
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+					/* @__PURE__ */ import_jsx_runtime.jsx("input", {
 						type: "hidden",
 						id: "legalNotice",
 						name: "legalNotice"
@@ -21532,13 +21528,13 @@ var QuickPlotContainer = (props) => {
 };
 // src/api/mapguide-components.tsx
 function registerMapGuideComponents() {
-	registerComponentFactory(DefaultComponentNames.Legend, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LegendContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.SelectionPanel, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectionPanelContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.SelectedFeatureCount, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SelectedFeatureCountContainer, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.PoweredByMapGuide, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PoweredByMapGuide, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.SessionExpired, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SessionExpired, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.ViewerOptions, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerOptions, _objectSpread2({}, props)));
-	registerComponentFactory(DefaultComponentNames.QuickPlot, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(QuickPlotContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.Legend, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(LegendContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.SelectionPanel, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(SelectionPanelContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.SelectedFeatureCount, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(SelectedFeatureCountContainer, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.PoweredByMapGuide, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(PoweredByMapGuide, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.SessionExpired, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(SessionExpired, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.ViewerOptions, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(ViewerOptions, _objectSpread2({}, props)));
+	registerComponentFactory(DefaultComponentNames.QuickPlot, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(QuickPlotContainer, _objectSpread2({}, props)));
 }
 // src/components/tooltips/mouse.ts
 var HIDDEN_CLASS_NAME = "tooltip-hidden";
@@ -23410,7 +23406,7 @@ var MapLoadIndicator = (props) => {
 	};
 	if (position == "top") style.top = 0;
 	else style.bottom = 0;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { style });
+	return /* @__PURE__ */ import_jsx_runtime.jsx("div", { style });
 };
 // src/components/session-keep-alive.tsx
 /**
@@ -24717,7 +24713,7 @@ var Subscriber = (props) => {
 	import_react.useEffect(() => {
 		props.onNewState(state);
 	}, [state]);
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("noscript", { "data-subscriber-name": props.name });
+	return /* @__PURE__ */ import_jsx_runtime.jsx("noscript", { "data-subscriber-name": props.name });
 };
 // src/containers/neo-map-viewer.tsx
 function useLoadingCounters() {
@@ -24893,11 +24889,11 @@ var MapViewer = ({ children }) => {
 		}
 	}
 	if (bgColor) style.backgroundColor = bgColor;
-	if (nextState.isReady) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Toaster, {
+	if (nextState.isReady) return /* @__PURE__ */ import_jsx_runtime.jsxs(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ import_jsx_runtime.jsx(Toaster, {
 		usePortal: false,
 		position: "top",
 		ref: toasterRef
-	}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		className: "map-viewer-component",
 		ref: mapViewerRef,
 		style,
@@ -24906,18 +24902,18 @@ var MapViewer = ({ children }) => {
 		onMouseDown,
 		onMouseUp,
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapLoadIndicator, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(MapLoadIndicator, {
 				loaded: loaded || 0,
 				loading: loading || 0,
 				position: loadIndicatorPositioning,
 				color: loadIndicatorColor
 			}),
-			subscribers.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Subscriber, _objectSpread2({}, s), `subscriber-${i}-${s.name}`)),
+			subscribers.map((s, i) => /* @__PURE__ */ import_jsx_runtime.jsx(Subscriber, _objectSpread2({}, s), `subscriber-${i}-${s.name}`)),
 			children,
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapComparisonControl, {})
+			/* @__PURE__ */ import_jsx_runtime.jsx(MapComparisonControl, {})
 		]
 	})] });
-	else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { children: tr("LOADING_MSG", locale) });
+	else return /* @__PURE__ */ import_jsx_runtime.jsx("div", { children: tr("LOADING_MSG", locale) });
 };
 // src/layouts/generic.tsx
 var MapToolbar = (props) => {
@@ -24927,7 +24923,7 @@ var MapToolbar = (props) => {
 	const dispatch = useReduxDispatch();
 	const { Button, Card, Popover, Heading } = useElementContext();
 	const { locale, featureTooltipsEnabled, hasSelection, map, onInvokeCommand, onSetActiveTool, activeTool, isLayerManagerOpen, setIsLayerManagerOpen, setIsLegendOpen, setIsSelectionPanelOpen, onSetFeatureTooltips } = props;
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(ElementGroup, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(import_jsx_runtime.Fragment, { children: /* @__PURE__ */ import_jsx_runtime.jsxs(ElementGroup, {
 		vertical: true,
 		style: {
 			zIndex: 10,
@@ -24936,126 +24932,126 @@ var MapToolbar = (props) => {
 			top: 30
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "plus",
 				title: tr("NAVIGATOR_ZOOM_IN"),
 				onClick: () => onInvokeCommand(DefaultCommands.ZoomIn)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "minus",
 				title: tr("NAVIGATOR_ZOOM_OUT"),
 				onClick: () => onInvokeCommand(DefaultCommands.ZoomOut)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "hand",
 				variant: activeTool == ActiveMapTool.Pan ? "primary" : void 0,
 				onClick: () => onInvokeCommand(DefaultCommands.Pan)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "zoom-to-fit",
 				title: tr("LAYER_MANAGER_TT_ZOOM_EXTENTS"),
 				onClick: () => onInvokeCommand(DefaultCommands.ZoomExtents)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "select",
 				variant: activeTool == ActiveMapTool.Select ? "primary" : void 0,
 				onClick: () => onSetActiveTool(ActiveMapTool.Select)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "layers",
 				title: tr("MANAGE_LAYERS", locale),
 				variant: isLayerManagerOpen ? "primary" : void 0,
 				onClick: () => setIsLayerManagerOpen(!isLayerManagerOpen)
 			}),
-			map && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			map && /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "comment",
 				title: tr("FEATURE_TOOLTIPS", locale),
 				variant: featureTooltipsEnabled ? "primary" : void 0,
 				onClick: () => onSetFeatureTooltips(!featureTooltipsEnabled)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "th",
 				variant: hasSelection ? "success" : void 0,
 				title: tr("TPL_TITLE_SELECTION_PANEL", locale),
 				onClick: () => setIsSelectionPanelOpen(true)
 			}),
-			map && /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			map && /* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "properties",
 				title: tr("TPL_TITLE_LEGEND", locale),
 				onClick: () => setIsLegendOpen(true)
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, {
+			/* @__PURE__ */ import_jsx_runtime.jsxs(Popover, {
 				usePortal: false,
 				position: "right",
 				minimal: false,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, { icon: "map" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Button, { icon: "map" }), /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 					style: { minWidth: 200 },
 					children: [
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 							level: 5,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 								href: "#",
 								children: "Active Base Layer"
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.BaseMapSwitcher,
 							locale
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 							level: 5,
-							children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("a", {
+							children: /* @__PURE__ */ import_jsx_runtime.jsx("a", {
 								href: "#",
 								children: "Current Map"
 							})
 						}),
-						/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+						/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 							id: DefaultComponentNames.MapMenu,
 							locale
 						})
 					]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, {
+			/* @__PURE__ */ import_jsx_runtime.jsxs(Popover, {
 				usePortal: false,
 				position: "right",
 				minimal: false,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 					icon: "cog",
 					title: tr("VIEWER_OPTIONS", locale)
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Card, { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, { id: DefaultComponentNames.ViewerOptions }) })]
+				}), /* @__PURE__ */ import_jsx_runtime.jsx(Card, { children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, { id: DefaultComponentNames.ViewerOptions }) })]
 			}),
-			(comparisonInfo === null || comparisonInfo === void 0 ? void 0 : comparisonInfo.isComparisonPrimary) && /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Popover, {
+			(comparisonInfo === null || comparisonInfo === void 0 ? void 0 : comparisonInfo.isComparisonPrimary) && /* @__PURE__ */ import_jsx_runtime.jsxs(Popover, {
 				usePortal: false,
 				position: "right",
 				minimal: false,
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+				children: [/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 					icon: "comparison",
 					variant: comparisonActive ? "primary" : void 0,
 					onClick: () => void 0
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(Card, {
+				}), /* @__PURE__ */ import_jsx_runtime.jsxs(Card, {
 					style: { minWidth: 180 },
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Heading, {
+					children: [/* @__PURE__ */ import_jsx_runtime.jsx(Heading, {
 						level: 5,
 						children: tr("MAP_COMPARISON", locale)
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+					}), /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 						style: {
 							display: "flex",
 							flexDirection: "column",
 							gap: 8
 						},
 						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 								variant: comparisonMode === "swipe" ? "primary" : void 0,
 								onClick: () => dispatch(setComparisonMode("swipe")),
 								children: tr("MAP_COMPARISON_MODE_SWIPE", locale)
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 								variant: comparisonMode === "spy" ? "primary" : void 0,
 								onClick: () => dispatch(setComparisonMode("spy")),
 								children: tr("MAP_COMPARISON_MODE_SPY", locale)
 							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+							/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 								variant: !comparisonActive ? "primary" : void 0,
 								onClick: () => dispatch(setComparisonMode("none")),
 								children: tr("MAP_COMPARISON_MODE_OFF", locale)
@@ -25064,7 +25060,7 @@ var MapToolbar = (props) => {
 					})]
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Button, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Button, {
 				icon: "print",
 				onClick: () => onInvokeCommand(DefaultCommands.Print)
 			})
@@ -25096,17 +25092,17 @@ var GenericLayout = () => {
 	const onSetFeatureTooltips = (flag) => {
 		dispatch(setFeatureTooltipsEnabled(flag));
 	};
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+	return /* @__PURE__ */ import_jsx_runtime.jsxs("div", {
 		style: {
 			width: "100%",
 			height: "100%"
 		},
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ModalLauncher, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ModalLauncher, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 				id: DefaultComponentNames.Map,
 				locale,
-				componentProps: { children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapToolbar, {
+				componentProps: { children: /* @__PURE__ */ import_jsx_runtime.jsx(MapToolbar, {
 					locale,
 					featureTooltipsEnabled: tbState.featureTooltipsEnabled,
 					hasSelection: tbState.hasClientSelection || tbState.hasSelection,
@@ -25121,60 +25117,60 @@ var GenericLayout = () => {
 					onSetFeatureTooltips
 				}) }
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Drawer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Drawer, {
 				icon: "layers",
 				onClose: () => setIsLayerManagerOpen(false),
 				title: tr("MANAGE_LAYERS", locale),
 				position: "left",
 				isOpen: isLayerManagerOpen,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: { overflowY: "auto" },
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.AddManageLayers,
 						locale
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Drawer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Drawer, {
 				icon: "properties",
 				onClose: () => setIsLegendOpen(false),
 				title: tr("TPL_TITLE_LEGEND", locale),
 				position: "left",
 				isOpen: isLegendOpen,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: { overflowY: "auto" },
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.Legend,
 						locale
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Drawer, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(Drawer, {
 				icon: "th",
 				onClose: () => setIsSelectionPanelOpen(false),
 				title: tr("TPL_TITLE_SELECTION_PANEL", locale),
 				position: "left",
 				isOpen: isSelectionPanelOpen,
-				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				children: /* @__PURE__ */ import_jsx_runtime.jsx("div", {
 					style: {
 						width: "100%",
 						height: "100%",
 						position: "relative"
 					},
-					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+					children: /* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 						id: DefaultComponentNames.SelectionPanel,
 						locale
 					})
 				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 				id: DefaultComponentNames.Navigator,
 				locale
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(ViewerApiShim, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(FlyoutRegionContainer, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(InitWarningDisplay, {}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(PlaceholderComponent, {
+			/* @__PURE__ */ import_jsx_runtime.jsx(ViewerApiShim, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(FlyoutRegionContainer, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(InitWarningDisplay, {}),
+			/* @__PURE__ */ import_jsx_runtime.jsx(PlaceholderComponent, {
 				id: DefaultComponentNames.MouseCoordinates,
 				locale
 			})
@@ -25368,15 +25364,15 @@ function omitIgnoredStateKeys(state, ignoreProps) {
 }
 var AppLoadingPlaceholder = ({ locale }) => {
 	const { NonIdealState, Spinner } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(NonIdealState, {
-		icon: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Spinner, { sizePreset: "large" }),
+	return /* @__PURE__ */ import_jsx_runtime.jsx(NonIdealState, {
+		icon: /* @__PURE__ */ import_jsx_runtime.jsx(Spinner, { sizePreset: "large" }),
 		title: tr("INIT", locale),
 		description: tr("INIT_DESC", locale)
 	});
 };
 var AppInitError = (props) => {
 	const { Callout } = useElementContext();
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Callout, {
+	return /* @__PURE__ */ import_jsx_runtime.jsx(Callout, {
 		variant: "danger",
 		title: tr("INIT_ERROR_TITLE", props.locale),
 		icon: "error",
@@ -25521,21 +25517,21 @@ var App = (props) => {
 		switch (msg) {
 			case "MgConnectionFailedException": {
 				const arg = { __html: purify_default.sanitize(tr("INIT_ERROR_NO_CONNECTION", locale)) };
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: arg });
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: arg });
 			}
 			case "MgResourceNotFoundException": {
 				const arg = { __html: purify_default.sanitize(tr("INIT_ERROR_RESOURCE_NOT_FOUND", locale, { resourceId: args.resourceId })) };
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: arg });
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: arg });
 			}
 			case "MgSessionExpiredException": {
 				const arg = { __html: purify_default.sanitize(tr("INIT_ERROR_EXPIRED_SESSION", locale, { sessionId: args.session })) };
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: arg });
+				return /* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: arg });
 			}
 			default: {
 				const arg = { __html: purify_default.sanitize(msg) };
 				const stack = normalizeStack(err);
-				return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { dangerouslySetInnerHTML: arg }), (() => {
-					if (includeStack === true && stack.length > 0) return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", { children: "Stack Trace" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", { children: stack.map((ln, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("li", { children: ln }, `stack-line-${i}`)) })] });
+				return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("div", { dangerouslySetInnerHTML: arg }), (() => {
+					if (includeStack === true && stack.length > 0) return /* @__PURE__ */ import_jsx_runtime.jsxs("div", { children: [/* @__PURE__ */ import_jsx_runtime.jsx("p", { children: "Stack Trace" }), /* @__PURE__ */ import_jsx_runtime.jsx("ul", { children: stack.map((ln, i) => /* @__PURE__ */ import_jsx_runtime.jsx("li", { children: ln }, `stack-line-${i}`)) })] });
 				})()] });
 			}
 		}
@@ -25543,7 +25539,7 @@ var App = (props) => {
 	const initErrorRenderer = import_react.useCallback((err) => {
 		let locale = configuredLocale;
 		if (initOptions && initOptions.locale) locale = initOptions.locale;
-		return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppInitError, {
+		return /* @__PURE__ */ import_jsx_runtime.jsx(AppInitError, {
 			locale,
 			children: renderErrorMessage(err, locale, initOptions || {})
 		});
@@ -25553,20 +25549,20 @@ var App = (props) => {
 		renderErrorMessage
 	]);
 	const { layout } = props;
-	if (error) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Error$1, {
+	if (error) return /* @__PURE__ */ import_jsx_runtime.jsx(Error$1, {
 		error,
 		errorRenderer: initErrorRenderer
 	});
 	else {
 		const locale = configuredLocale;
-		if (isLoading) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppLoadingPlaceholder, { locale });
+		if (isLoading) return /* @__PURE__ */ import_jsx_runtime.jsx(AppLoadingPlaceholder, { locale });
 		else {
 			const layoutEl = typeof layout == "string" ? getLayout(layout) : layout.factory;
-			if (layoutEl) return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AppContextProvider, {
+			if (layoutEl) return /* @__PURE__ */ import_jsx_runtime.jsx(AppContextProvider, {
 				mapguide: props.mapguide,
 				children: layoutEl()
 			});
-			else return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Error$1, { error: tr("ERR_UNREGISTERED_LAYOUT", locale, { layout }) });
+			else return /* @__PURE__ */ import_jsx_runtime.jsx(Error$1, { error: tr("ERR_UNREGISTERED_LAYOUT", locale, { layout }) });
 		}
 	}
 };
@@ -26693,10 +26689,10 @@ var ApplicationViewModel = class {
 		const extraReducers = this.getExtraReducers();
 		this._store = configureStore(initState, extraReducers);
 		const provider = new MapGuideMapProviderContext();
-		(0, import_client.createRoot)(node).render(/* @__PURE__ */ (0, import_jsx_runtime.jsxs)(MapContextProvider, {
+		import_client.createRoot(node).render(/* @__PURE__ */ import_jsx_runtime.jsxs(MapContextProvider, {
 			value: provider,
 			store: this._store,
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(App, _objectSpread2({}, props)), subs.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Subscriber, _objectSpread2({}, s), `subscriber-${i}-${s.name}`))]
+			children: [/* @__PURE__ */ import_jsx_runtime.jsx(App, _objectSpread2({}, props)), subs.map((s, i) => /* @__PURE__ */ import_jsx_runtime.jsx(Subscriber, _objectSpread2({}, s), `subscriber-${i}-${s.name}`))]
 		}));
 	}
 	/**
@@ -26758,19 +26754,19 @@ addFormatDriver(new FormatDriver("KML", new KML(), "EPSG:4326"));
 addFormatDriver(new FormatDriver("GPX", new GPX(), "EPSG:4326"));
 addFormatDriver(new FormatDriver("IGC", new IGC()));
 var DEFAULT_CAPS = { hasTaskPane: true };
-registerLayout("ajax-viewer", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AjaxViewerLayout, {}), DEFAULT_CAPS);
-registerLayout("sidebar", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SidebarLayout, {}), DEFAULT_CAPS);
-registerLayout("aqua", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(AquaTemplateLayout, {}), DEFAULT_CAPS);
-registerLayout("turquoise-yellow", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(TurquoiseYellowTemplateLayout, {}), DEFAULT_CAPS);
-registerLayout("limegold", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(LimeGoldTemplateLayout, {}), DEFAULT_CAPS);
-registerLayout("slate", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(SlateTemplateLayout, {}), DEFAULT_CAPS);
-registerLayout("maroon", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MaroonTemplateLayout, {}), DEFAULT_CAPS);
-registerLayout("generic", () => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(GenericLayout, {}), { hasTaskPane: false });
+registerLayout("ajax-viewer", () => /* @__PURE__ */ import_jsx_runtime.jsx(AjaxViewerLayout, {}), DEFAULT_CAPS);
+registerLayout("sidebar", () => /* @__PURE__ */ import_jsx_runtime.jsx(SidebarLayout, {}), DEFAULT_CAPS);
+registerLayout("aqua", () => /* @__PURE__ */ import_jsx_runtime.jsx(AquaTemplateLayout, {}), DEFAULT_CAPS);
+registerLayout("turquoise-yellow", () => /* @__PURE__ */ import_jsx_runtime.jsx(TurquoiseYellowTemplateLayout, {}), DEFAULT_CAPS);
+registerLayout("limegold", () => /* @__PURE__ */ import_jsx_runtime.jsx(LimeGoldTemplateLayout, {}), DEFAULT_CAPS);
+registerLayout("slate", () => /* @__PURE__ */ import_jsx_runtime.jsx(SlateTemplateLayout, {}), DEFAULT_CAPS);
+registerLayout("maroon", () => /* @__PURE__ */ import_jsx_runtime.jsx(MaroonTemplateLayout, {}), DEFAULT_CAPS);
+registerLayout("generic", () => /* @__PURE__ */ import_jsx_runtime.jsx(GenericLayout, {}), { hasTaskPane: false });
 initDefaultCommands();
 initMapGuideCommands();
 registerDefaultComponents();
 registerMapGuideComponents();
-registerComponentFactory(DefaultComponentNames.Map, (props) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(MapViewer, _objectSpread2({}, props)));
+registerComponentFactory(DefaultComponentNames.Map, (props) => /* @__PURE__ */ import_jsx_runtime.jsx(MapViewer, _objectSpread2({}, props)));
 registerRequestBuilder("mapagent", (agentUri, locale) => new MapAgentRequestBuilder(agentUri, locale));
 /**
 * Indicates if this library is in development mode. If false, this is in production mode

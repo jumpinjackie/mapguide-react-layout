@@ -528,7 +528,7 @@ var send_all_trees = (s, lcodes, dcodes, blcodes) => {
 	send_tree(s, s.dyn_dtree, dcodes - 1);
 };
 var detect_data_type = (s) => {
-	let block_mask = 4093624447;
+	let block_mask = 0xf3ffc07f;
 	let n = 0;
 	for (; n <= 31; n++, block_mask >>>= 1) if (block_mask & 1 && s.dyn_ltree[n * 2] !== 0) return Z_BINARY;
 	if (s.dyn_ltree[18] !== 0 || s.dyn_ltree[20] !== 0 || s.dyn_ltree[26] !== 0) return Z_TEXT;
@@ -549,7 +549,7 @@ var _tr_init$1 = (s) => {
 	init_block(s);
 };
 var _tr_stored_block$1 = (s, buf, stored_len, last) => {
-	send_bits(s, 0 + (last ? 1 : 0), 3);
+	send_bits(s, last ? 1 : 0, 3);
 	bi_windup(s);
 	put_short(s, stored_len);
 	put_short(s, ~stored_len);
@@ -624,7 +624,7 @@ var makeTable = () => {
 	let c, table = [];
 	for (var n = 0; n < 256; n++) {
 		c = n;
-		for (var k = 0; k < 8; k++) c = c & 1 ? 3988292384 ^ c >>> 1 : c >>> 1;
+		for (var k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ c >>> 1 : c >>> 1;
 		table[n] = c;
 	}
 	return table;
@@ -3435,7 +3435,7 @@ var inflate$2 = (strm, flush) => {
 					hold += input[next++] << bits;
 					bits += 8;
 				}
-				if (state.wrap & 4 && hold !== (state.total & 4294967295)) {
+				if (state.wrap & 4 && hold !== (state.total & 0xffffffff)) {
 					strm.msg = "incorrect length check";
 					state.mode = BAD;
 					break;
@@ -3460,9 +3460,7 @@ var inflate$2 = (strm, flush) => {
 	strm.avail_in = have;
 	state.hold = hold;
 	state.bits = bits;
-	if (state.wsize || _out !== strm.avail_out && state.mode < BAD && (state.mode < CHECK || flush !== Z_FINISH$1)) {
-		if (updatewindow(strm, strm.output, strm.next_out, _out - strm.avail_out));
-	}
+	if (state.wsize || _out !== strm.avail_out && state.mode < BAD && (state.mode < CHECK || flush !== Z_FINISH$1)) updatewindow(strm, strm.output, strm.next_out, _out - strm.avail_out);
 	_in -= strm.avail_in;
 	_out -= strm.avail_out;
 	strm.total_in += _in;
@@ -3836,6 +3834,7 @@ var Inflate_1 = Inflate;
 var inflate_1 = inflate;
 // node_modules/lerc/LercDecode.js
 var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+	var define;
 	/* Copyright 2015-2021 Esri. Licensed under the Apache License, Version 2.0 (the "License"); you may not use this file except in compliance with the License. You may obtain a copy of the License at http://www.apache.org/licenses/LICENSE-2.0 @preserve */
 	/**
 	* a module for decoding LERC blobs
@@ -4116,7 +4115,7 @@ var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					if (block.encoding === 0) {
 						var numPixels = (data.pixels.numBytes - 1) / 4;
 						if (numPixels !== Math.floor(numPixels)) throw "uncompressed block has invalid length";
-						arrayBuf = /* @__PURE__ */ new ArrayBuffer(numPixels * 4);
+						arrayBuf = new ArrayBuffer(numPixels * 4);
 						store8 = new Uint8Array(arrayBuf);
 						store8.set(new Uint8Array(input, fp, numPixels * 4));
 						block.rawData = new Float32Array(arrayBuf);
@@ -4124,7 +4123,7 @@ var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					} else if (block.encoding === 1) {
 						var dataBytes = Math.ceil(block.numValidPixels * block.bitsPerPixel / 8);
 						var dataWords = Math.ceil(dataBytes / 4);
-						arrayBuf = /* @__PURE__ */ new ArrayBuffer(dataWords * 4);
+						arrayBuf = new ArrayBuffer(dataWords * 4);
 						store8 = new Uint8Array(arrayBuf);
 						store8.set(new Uint8Array(input, fp, dataBytes));
 						block.stuffedData = new Uint32Array(arrayBuf);
@@ -4577,7 +4576,7 @@ var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 					}
 					var dataBytes = input.byteLength - data.ptr;
 					var dataWords = Math.ceil(dataBytes / 4);
-					var arrayBuf = /* @__PURE__ */ new ArrayBuffer(dataWords * 4);
+					var arrayBuf = new ArrayBuffer(dataWords * 4);
 					new Uint8Array(arrayBuf).set(new Uint8Array(input, data.ptr, dataBytes));
 					var stuffedData = new Uint32Array(arrayBuf);
 					var bitPos = 0, word, srcPtr = 0;
@@ -4843,7 +4842,7 @@ var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 						blockPtr++;
 						dataBytes = Math.ceil((lutBytes - 1) * numBits / 8);
 						dataWords = Math.ceil(dataBytes / 4);
-						arrayBuf = /* @__PURE__ */ new ArrayBuffer(dataWords * 4);
+						arrayBuf = new ArrayBuffer(dataWords * 4);
 						store8 = new Uint8Array(arrayBuf);
 						data.ptr += blockPtr;
 						store8.set(new Uint8Array(input, data.ptr, dataBytes));
@@ -4853,7 +4852,7 @@ var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 						while (lutBytes - 1 >>> bitsPerPixel) bitsPerPixel++;
 						dataBytes = Math.ceil(numElements * bitsPerPixel / 8);
 						dataWords = Math.ceil(dataBytes / 4);
-						arrayBuf = /* @__PURE__ */ new ArrayBuffer(dataWords * 4);
+						arrayBuf = new ArrayBuffer(dataWords * 4);
 						store8 = new Uint8Array(arrayBuf);
 						store8.set(new Uint8Array(input, data.ptr, dataBytes));
 						stuffedData = new Uint32Array(arrayBuf);
@@ -4869,7 +4868,7 @@ var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 						if (bitsPerPixel > 0) {
 							dataBytes = Math.ceil(numElements * bitsPerPixel / 8);
 							dataWords = Math.ceil(dataBytes / 4);
-							arrayBuf = /* @__PURE__ */ new ArrayBuffer(dataWords * 4);
+							arrayBuf = new ArrayBuffer(dataWords * 4);
 							store8 = new Uint8Array(arrayBuf);
 							store8.set(new Uint8Array(input, data.ptr, dataBytes));
 							stuffedData = new Uint32Array(arrayBuf);
@@ -5171,7 +5170,7 @@ var require_LercDecode = /* @__PURE__ */ __commonJSMin(((exports, module) => {
 							isValid = val >= 0 && val <= 65536;
 							break;
 						case 4:
-							isValid = val >= -2147483648 && val <= 2147483647;
+							isValid = val >= -0x80000000 && val <= 0x7fffffff;
 							break;
 						case 5:
 							isValid = val >= 0 && val <= 4294967296;

@@ -232,8 +232,8 @@ var RBush = class {
 		while (true) {
 			path.push(node);
 			if (node.leaf || path.length - 1 === level) break;
-			let minArea = Infinity;
-			let minEnlargement = Infinity;
+			let minArea = 1e400;
+			let minEnlargement = 1e400;
 			let targetNode;
 			for (let i = 0; i < node.children.length; i++) {
 				const child = node.children[i];
@@ -288,8 +288,8 @@ var RBush = class {
 	}
 	_chooseSplitIndex(node, m, M) {
 		let index;
-		let minOverlap = Infinity;
-		let minArea = Infinity;
+		let minOverlap = 1e400;
+		let minArea = 1e400;
 		for (let i = m; i <= M - m; i++) {
 			const bbox1 = distBBox(node, 0, i, this.toBBox);
 			const bbox2 = distBBox(node, i, M, this.toBBox);
@@ -353,10 +353,10 @@ function calcBBox(node, toBBox) {
 }
 function distBBox(node, k, p, toBBox, destNode) {
 	if (!destNode) destNode = createNode(null);
-	destNode.minX = Infinity;
-	destNode.minY = Infinity;
-	destNode.maxX = -Infinity;
-	destNode.maxY = -Infinity;
+	destNode.minX = 1e400;
+	destNode.minY = 1e400;
+	destNode.maxX = -1e400;
+	destNode.maxY = -1e400;
 	for (let i = k; i < p; i++) {
 		const child = node.children[i];
 		extend(destNode, node.leaf ? toBBox(child) : child);
@@ -403,10 +403,10 @@ function createNode(children) {
 		children,
 		height: 1,
 		leaf: true,
-		minX: Infinity,
-		minY: Infinity,
-		maxX: -Infinity,
-		maxY: -Infinity
+		minX: 1e400,
+		minY: 1e400,
+		maxX: -1e400,
+		maxY: -1e400
 	};
 }
 function multiSelect(arr, left, right, n, compare) {

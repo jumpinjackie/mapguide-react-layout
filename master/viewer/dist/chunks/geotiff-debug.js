@@ -1,7 +1,7 @@
 import { n as __exportAll, r as __toESM, t as __commonJSMin } from "./rolldown-runtime-debug.js";
 import { a as inflate_1, n as ZSTDDecoder, r as require_LercDecode, t as ZSTDDecoder$1 } from "./geotiff-codecs-debug.js";
 import { a as getFloat16, i as getAttribute, n as browser_default, r as findTagsByName, t as QuickLRU } from "./geotiff-deps-debug.js";
-// \0@oxc-project+runtime@0.156.0/helpers/esm/typeof.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/typeof.js
 function _typeof(o) {
 	"@babel/helpers - typeof";
 	return _typeof = "function" == typeof Symbol && "symbol" == typeof Symbol.iterator ? function(o) {
@@ -10,23 +10,23 @@ function _typeof(o) {
 		return o && "function" == typeof Symbol && o.constructor === Symbol && o !== Symbol.prototype ? "symbol" : typeof o;
 	}, _typeof(o);
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/toPrimitive.js
-function toPrimitive(t, r) {
+// \0@oxc-project+runtime@0.163.0/helpers/esm/toPrimitive.js
+function toPrimitive(t, e) {
 	if ("object" != _typeof(t) || !t) return t;
-	var e = t[Symbol.toPrimitive];
-	if (void 0 !== e) {
-		var i = e.call(t, r || "default");
+	var r;
+	if ("undefined" != typeof Symbol && void 0 !== (r = t[Symbol.toPrimitive])) {
+		var i = r.call(t, e || "default");
 		if ("object" != _typeof(i)) return i;
 		throw new TypeError("@@toPrimitive must return a primitive value.");
 	}
-	return ("string" === r ? String : Number)(t);
+	return ("string" === e ? String : Number)(t);
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/toPropertyKey.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/toPropertyKey.js
 function toPropertyKey(t) {
 	var i = toPrimitive(t, "string");
 	return "symbol" == _typeof(i) ? i : i + "";
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/defineProperty.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/defineProperty.js
 function _defineProperty(e, r, t) {
 	return (r = toPropertyKey(r)) in e ? Object.defineProperty(e, r, {
 		value: t,
@@ -35,7 +35,7 @@ function _defineProperty(e, r, t) {
 		writable: !0
 	}) : e[r] = t, e;
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/objectSpread2.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/objectSpread2.js
 function ownKeys(e, r) {
 	var t = Object.keys(e);
 	if (Object.getOwnPropertySymbols) {
@@ -57,7 +57,7 @@ function _objectSpread2(e) {
 	}
 	return e;
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/asyncToGenerator.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/asyncToGenerator.js
 function asyncGeneratorStep(n, t, e, r, o, a, c) {
 	try {
 		var i = n[a](c), u = i.value;
@@ -88,6 +88,7 @@ var assetsURL = function(dep, importerUrl) {
 	return new URL(dep, importerUrl).href;
 };
 var seen = {};
+var failedCssLinks = {};
 var isCssPreloadUrl = function isCssPreloadUrl(url) {
 	return url.pathname.endsWith(".css");
 };
@@ -101,7 +102,7 @@ var preloadOnce = function preloadOnce(seen, href, preload) {
 	const preloadPromise = promise.then(() => {
 		seen[href] = void 0;
 	}, (err) => {
-		seen[href] = void 0;
+		delete seen[href];
 		throw err;
 	});
 	seen[href] = preloadPromise;
@@ -147,17 +148,29 @@ var __vitePreload = function preload(baseModule, deps, importerUrl) {
 						if (link.rel === "stylesheet") preloadedHrefs.styles.add(link.href);
 					}
 				}
-				if ((isCss ? preloadedHrefs.styles : preloadedHrefs.all).has(dep.href)) return;
+				const preloadedHrefSet = isCss ? preloadedHrefs.styles : preloadedHrefs.all;
+				const failedCssLink = isCss ? failedCssLinks[dep.href] : void 0;
+				if (!failedCssLink && preloadedHrefSet.has(dep.href)) return;
 				const link = document.createElement("link");
 				link.rel = isCss ? "stylesheet" : scriptRel;
 				if (!isCss) link.as = "script";
 				link.crossOrigin = "";
 				link.href = dep.href;
 				if (cspNonce) link.setAttribute("nonce", cspNonce);
-				document.head.appendChild(link);
+				if (failedCssLink) delete failedCssLinks[dep.href];
+				if (failedCssLink === null || failedCssLink === void 0 ? void 0 : failedCssLink.isConnected) failedCssLink.replaceWith(link);
+				else document.head.appendChild(link);
 				if (isCss) return new Promise((res, rej) => {
-					link.addEventListener("load", res);
-					link.addEventListener("error", () => rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`)));
+					const handleSettle = (e) => {
+						link.removeEventListener("load", handleSettle);
+						link.removeEventListener("error", handleSettle);
+						if (e.type === "error") {
+							failedCssLinks[dep.href] = link;
+							rej(/* @__PURE__ */ new Error(`Unable to preload CSS for ${dep}`));
+						} else res(e);
+					};
+					link.addEventListener("load", handleSettle);
+					link.addEventListener("error", handleSettle);
 				});
 			});
 		}).filter((p) => p !== void 0));
@@ -384,10 +397,10 @@ function coordinateRelationship(extent, coordinate) {
 */
 function createEmpty() {
 	return [
-		Infinity,
-		Infinity,
-		-Infinity,
-		-Infinity
+		1e400,
+		1e400,
+		-1e400,
+		-1e400
 	];
 }
 /**
@@ -420,7 +433,7 @@ function createOrUpdate$2(minX, minY, maxX, maxY, dest) {
 * @return {Extent} Extent.
 */
 function createOrUpdateEmpty(dest) {
-	return createOrUpdate$2(Infinity, Infinity, -Infinity, -Infinity, dest);
+	return createOrUpdate$2(1e400, 1e400, -1e400, -1e400, dest);
 }
 /**
 * @param {import("./coordinate.js").Coordinate} coordinate Coordinate.
@@ -2030,7 +2043,7 @@ var M1 = 1 - E / 4 - 3 * E2 / 64 - 5 * E3 / 256;
 var M2 = .002514607064228144;
 var M3 = 26390466021299826e-22;
 var M4 = 35 * E3 / 3072;
-var P2 = 3 / 2 * _E - 27 / 32 * _E3 + 269 / 512 * _E5;
+var P2 = 1.5 * _E - 27 / 32 * _E3 + 269 / 512 * _E5;
 var P3 = 21 / 16 * _E2 - 55 / 32 * _E4;
 var P4 = 151 / 96 * _E3 - 417 / 128 * _E5;
 var P5 = 1097 / 512 * _E4;
@@ -2161,9 +2174,7 @@ function makeTransformFunction(transformer, zone) {
 			else output = new Array(length);
 		}
 		for (let i = 0; i < length; i += stride) {
-			const x = input[i];
-			const y = input[i + 1];
-			const coord = transformer(x, y, zone);
+			const coord = transformer(input[i], input[i + 1], zone);
 			output[i] = coord[0];
 			output[i + 1] = coord[1];
 		}
@@ -2939,23 +2950,23 @@ function _fromProjectionCode() {
 	});
 	return _fromProjectionCode.apply(this, arguments);
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/objectWithoutPropertiesLoose.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/objectWithoutPropertiesLoose.js
 function _objectWithoutPropertiesLoose(r, e) {
 	if (null == r) return {};
 	var t = {};
 	for (var n in r) if ({}.hasOwnProperty.call(r, n)) {
-		if (e.includes(n)) continue;
+		if (-1 !== e.indexOf(n)) continue;
 		t[n] = r[n];
 	}
 	return t;
 }
-// \0@oxc-project+runtime@0.156.0/helpers/esm/objectWithoutProperties.js
+// \0@oxc-project+runtime@0.163.0/helpers/esm/objectWithoutProperties.js
 function _objectWithoutProperties(e, t) {
 	if (null == e) return {};
 	var o, r, i = _objectWithoutPropertiesLoose(e, t);
 	if (Object.getOwnPropertySymbols) {
-		var s = Object.getOwnPropertySymbols(e);
-		for (r = 0; r < s.length; r++) o = s[r], t.includes(o) || {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
+		var n = Object.getOwnPropertySymbols(e);
+		for (r = 0; r < n.length; r++) o = n[r], -1 === t.indexOf(o) && {}.propertyIsEnumerable.call(e, o) && (i[o] = e[o]);
 	}
 	return i;
 }
@@ -5035,9 +5046,7 @@ var TileGrid = class {
 		const minX = tmpTileCoord[1];
 		const minY = tmpTileCoord[2];
 		this.getTileCoordForXYAndZ_(extent[2], extent[1], z, true, tmpTileCoord);
-		const maxX = tmpTileCoord[1];
-		const maxY = tmpTileCoord[2];
-		return createOrUpdate$1(minX, maxX, minY, maxY, tempTileRange);
+		return createOrUpdate$1(minX, tmpTileCoord[1], minY, tmpTileCoord[2], tempTileRange);
 	}
 	/**
 	* @param {import("../tilecoord.js").TileCoord} tileCoord Tile coordinate.
@@ -6274,7 +6283,7 @@ var Triangulation = class {
 		if (this.wrapsXInSource_) {
 			const sourceWorldWidth = this.sourceWorldWidth_;
 			if (!sourceWorldWidth) return;
-			let leftBound = Infinity;
+			let leftBound = 1e400;
 			this.triangles_.forEach(function(triangle, i, arr) {
 				leftBound = Math.min(leftBound, triangle.source[0][0], triangle.source[1][0], triangle.source[2][0]);
 			});
@@ -11131,7 +11140,7 @@ function normalizeArray(inBuffer, format, planarConfiguration, samplesPerPixel, 
 				}
 			}
 		}
-	} else if (format === 3) {}
+	}
 	return outArray.buffer;
 }
 /**
@@ -12875,8 +12884,7 @@ var HttpClient = class extends BaseClient {
 						chunks.push(chunk);
 					});
 					response.on("end", () => {
-						const data = Buffer.concat(chunks).buffer;
-						resolveData(data);
+						resolveData(Buffer.concat(chunks).buffer);
 					});
 					response.on("error", reject);
 				})));
@@ -12952,7 +12960,7 @@ var RemoteSource = class extends BaseSource {
 		var _this = this;
 		return _asyncToGenerator(function* () {
 			if (_this.maxRanges >= slices.length) return _this.fetchSlices(slices, signal).then((results) => results.map((r) => r.data));
-			else if (_this.maxRanges > 0 && slices.length > 1) {}
+			else _this.maxRanges > 0 && slices.length;
 			return Promise.all(slices.map(function() {
 				var _ref = _asyncToGenerator(function* (slice) {
 					return (yield _this.fetchSlice(slice, signal)).data;
@@ -14035,11 +14043,10 @@ var GeoTIFF = class GeoTIFF extends GeoTIFFBase {
 	*/
 	static fromSource(source, options, signal) {
 		return _asyncToGenerator(function* () {
-			const headerData = (yield source.fetch([{
+			const dataView = new DataView64((yield source.fetch([{
 				offset: 0,
 				length: 1024
-			}], signal))[0];
-			const dataView = new DataView64(headerData);
+			}], signal))[0]);
 			const BOM = dataView.getUint16(0, false);
 			let littleEndian;
 			if (BOM === 18761) littleEndian = true;
@@ -14473,7 +14480,7 @@ function assertEqual(expected, got, tolerance, message, rejector) {
 function getMinForDataType(array) {
 	if (array instanceof Int8Array) return -128;
 	if (array instanceof Int16Array) return -32768;
-	if (array instanceof Int32Array) return -2147483648;
+	if (array instanceof Int32Array) return -0x80000000;
 	if (array instanceof Float32Array) return 12e-39;
 	return 0;
 }
@@ -14487,8 +14494,8 @@ function getMaxForDataType(array) {
 	if (array instanceof Uint8ClampedArray) return 255;
 	if (array instanceof Int16Array) return 32767;
 	if (array instanceof Uint16Array) return 65535;
-	if (array instanceof Int32Array) return 2147483647;
-	if (array instanceof Uint32Array) return 4294967295;
+	if (array instanceof Int32Array) return 0x7fffffff;
+	if (array instanceof Uint32Array) return 0xffffffff;
 	if (array instanceof Float32Array) return 34e37;
 	return 255;
 }
@@ -14660,8 +14667,7 @@ var GeoTIFFSource = class extends DataTileSource {
 		return _asyncToGenerator(function* () {
 			const firstSource = sources[0];
 			for (let i = firstSource.length - 1; i >= 0; --i) {
-				const image = firstSource[i];
-				const projection = yield getProjection(image, _this.loadMissingProjection_);
+				const projection = yield getProjection(firstSource[i], _this.loadMissingProjection_);
 				if (projection) {
 					_this.projection = projection;
 					break;

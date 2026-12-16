@@ -221,7 +221,7 @@ var Geometry = class extends BaseObject {
 	*/
 	getClosestPoint(point, closestPoint) {
 		closestPoint = closestPoint ? closestPoint : [NaN, NaN];
-		this.closestPointXY(point[0], point[1], closestPoint, Infinity);
+		this.closestPointXY(point[0], point[1], closestPoint, 1e400);
 		return closestPoint;
 	}
 	/**
@@ -1798,7 +1798,7 @@ function getInteriorPointOfArray(flatCoordinates, offset, ends, stride, flatCent
 		}
 	}
 	let pointX = NaN;
-	let maxSegmentLength = -Infinity;
+	let maxSegmentLength = -1e400;
 	intersections.sort(ascending);
 	x1 = intersections[0];
 	for (i = 1, ii = intersections.length; i < ii; ++i) {
@@ -4914,7 +4914,7 @@ var RegularShape = class RegularShape extends ImageStyle {
 	* @private
 	*/
 	calculateLineJoinSize_(lineJoin, strokeWidth, miterLimit) {
-		if (strokeWidth === 0 || this.points_ === Infinity || lineJoin !== "bevel" && lineJoin !== "miter") return strokeWidth;
+		if (strokeWidth === 0 || this.points_ === 1e400 || lineJoin !== "bevel" && lineJoin !== "miter") return strokeWidth;
 		let r1 = this.radius;
 		let r2 = this.radius2_ === void 0 ? r1 : this.radius2_;
 		if (r1 < r2) {
@@ -5045,7 +5045,7 @@ var RegularShape = class RegularShape extends ImageStyle {
 	createPath_(context) {
 		let points = this.points_;
 		const radius = this.radius;
-		if (points === Infinity) context.arc(0, 0, radius, 0, 2 * Math.PI);
+		if (points === 1e400) context.arc(0, 0, radius, 0, 2 * Math.PI);
 		else {
 			const radius2 = this.radius2_ === void 0 ? radius : this.radius2_;
 			if (this.radius2_ !== void 0) points *= 2;
@@ -5118,7 +5118,7 @@ var CircleStyle = class CircleStyle extends RegularShape {
 	constructor(options) {
 		options = options ? options : { radius: 5 };
 		super({
-			points: Infinity,
+			points: 1e400,
 			fill: options.fill,
 			radius: options.radius,
 			stroke: options.stroke,
@@ -5949,7 +5949,7 @@ function createEditingStyle() {
 				width: width / 2
 			})
 		}),
-		zIndex: Infinity
+		zIndex: 1e400
 	})];
 	styles["MultiPoint"] = styles["Point"];
 	styles["GeometryCollection"] = styles["Polygon"].concat(styles["LineString"], styles["Point"]);
@@ -8737,8 +8737,7 @@ var GeoJSON = class extends JSONFeature {
 				properties: (_geoJSONFeature$prope = geoJSONFeature["properties"]) !== null && _geoJSONFeature$prope !== void 0 ? _geoJSONFeature$prope : void 0
 			}, options);
 		}
-		const FeatureClass = this.featureClass;
-		const feature = new FeatureClass();
+		const feature = new this.featureClass();
 		if (this.geometryName_) feature.setGeometryName(this.geometryName_);
 		else if (this.extractGeometryName_ && "geometry_name" in geoJSONFeature && geoJSONFeature["geometry_name"]) feature.setGeometryName(geoJSONFeature["geometry_name"]);
 		feature.setGeometry(createGeometry(geometryObject, options));
@@ -10327,9 +10326,7 @@ var KML = class extends XMLFeature {
 		feature.setGeometry(geometry !== null && geometry !== void 0 ? geometry : null);
 		delete object["geometry"];
 		if (this.extractStyles_) {
-			const style = object["Style"];
-			const styleUrl = object["styleUrl"];
-			const styleFunction = createFeatureStyleFunction(style, styleUrl, this.defaultStyle_, this.sharedStyles_, this.showPointNames_);
+			const styleFunction = createFeatureStyleFunction(object["Style"], object["styleUrl"], this.defaultStyle_, this.sharedStyles_, this.showPointNames_);
 			feature.setStyle(styleFunction);
 		}
 		delete object["Style"];
@@ -11642,8 +11639,7 @@ var DOCUMENT_SERIALIZERS = makeSerializersNS(NAMESPACE_URIS$2, { "Placemark": ma
 * @return {Node|undefined} Node.
 */
 var DOCUMENT_NODE_FACTORY = function(value, objectStack, nodeName) {
-	const parentNode = objectStack[objectStack.length - 1].node;
-	return createElementNS(parentNode.namespaceURI, "Placemark");
+	return createElementNS(objectStack[objectStack.length - 1].node.namespaceURI, "Placemark");
 };
 /**
 * @param {Element} node Node.
@@ -11858,10 +11854,7 @@ var GEOMETRY_TYPE_TO_NODENAME$1 = {
 * @return {Node|undefined} Node.
 */
 var GEOMETRY_NODE_FACTORY = function(value, objectStack, nodeName) {
-	if (value) {
-		const parentNode = objectStack[objectStack.length - 1].node;
-		return createElementNS(parentNode.namespaceURI, GEOMETRY_TYPE_TO_NODENAME$1[value.getType()]);
-	}
+	if (value) return createElementNS(objectStack[objectStack.length - 1].node.namespaceURI, GEOMETRY_TYPE_TO_NODENAME$1[value.getType()]);
 };
 /**
 * A factory for creating Point nodes.
@@ -12395,8 +12388,7 @@ var MVT = class extends FeatureFormat {
 				geom = endss.length > 1 ? new MultiPolygon(flatCoordinates, "XY", endss) : new Polygon(flatCoordinates, "XY", ends);
 			} else geom = geometryType === "Point" ? new Point(flatCoordinates, "XY") : geometryType === "LineString" ? new LineString(flatCoordinates, "XY") : geometryType === "MultiPoint" ? new MultiPoint(flatCoordinates, "XY") : geometryType === "MultiLineString" ? new MultiLineString(flatCoordinates, "XY", ends) : null;
 			if (!geom) return null;
-			const ctor = this.featureClass;
-			feature = new ctor();
+			feature = new this.featureClass();
 			if (this.geometryName_) feature.setGeometryName(this.geometryName_);
 			const geometry = transformGeometryWithOptions(geom, false, options);
 			feature.setGeometry(geometry);
@@ -13996,10 +13988,7 @@ function GPX_NODE_FACTORY(value, objectStack, nodeName) {
 	const geometry = value.getGeometry();
 	if (geometry) {
 		const nodeName = GEOMETRY_TYPE_TO_NODENAME[geometry.getType()];
-		if (nodeName) {
-			const parentNode = objectStack[objectStack.length - 1].node;
-			return createElementNS(parentNode.namespaceURI, nodeName);
-		}
+		if (nodeName) return createElementNS(objectStack[objectStack.length - 1].node.namespaceURI, nodeName);
 	}
 }
 /**
@@ -14129,9 +14118,7 @@ function parseRtePt(node, objectStack) {
 	const values = pushParseAndPop({}, RTEPT_PARSERS, node, objectStack);
 	if (values) {
 		const rteValues = objectStack[objectStack.length - 1];
-		const flatCoordinates = rteValues["flatCoordinates"];
-		const layoutOptions = rteValues["layoutOptions"];
-		appendCoordinate(flatCoordinates, layoutOptions, node, values);
+		appendCoordinate(rteValues["flatCoordinates"], rteValues["layoutOptions"], node, values);
 	}
 }
 /**
@@ -14142,9 +14129,7 @@ function parseTrkPt(node, objectStack) {
 	const values = pushParseAndPop({}, TRKPT_PARSERS, node, objectStack);
 	if (values) {
 		const trkValues = objectStack[objectStack.length - 1];
-		const flatCoordinates = trkValues["flatCoordinates"];
-		const layoutOptions = trkValues["layoutOptions"];
-		appendCoordinate(flatCoordinates, layoutOptions, node, values);
+		appendCoordinate(trkValues["flatCoordinates"], trkValues["layoutOptions"], node, values);
 	}
 }
 /**
@@ -15380,8 +15365,7 @@ var GeometryEncoder = {
 */
 function encode(geom) {
 	const type = geom.getType();
-	const geometryEncoder = GeometryEncoder[type];
-	const enc = geometryEncoder(geom);
+	const enc = (0, GeometryEncoder[type])(geom);
 	let wktType = wktTypeLookup[type];
 	if (typeof geom.getFlatCoordinates === "function") {
 		const dimInfo = encodeGeometryLayout(geom);

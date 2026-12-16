@@ -380,10 +380,10 @@ var BaseLayer = class extends BaseObject {
 		assert(typeof properties[Property_default$1.OPACITY] === "number", "Layer opacity must be a number");
 		properties[Property_default$1.VISIBLE] = options.visible !== void 0 ? options.visible : true;
 		properties[Property_default$1.Z_INDEX] = options.zIndex;
-		properties[Property_default$1.MAX_RESOLUTION] = options.maxResolution !== void 0 ? options.maxResolution : Infinity;
+		properties[Property_default$1.MAX_RESOLUTION] = options.maxResolution !== void 0 ? options.maxResolution : 1e400;
 		properties[Property_default$1.MIN_RESOLUTION] = options.minResolution !== void 0 ? options.minResolution : 0;
-		properties[Property_default$1.MIN_ZOOM] = options.minZoom !== void 0 ? options.minZoom : -Infinity;
-		properties[Property_default$1.MAX_ZOOM] = options.maxZoom !== void 0 ? options.maxZoom : Infinity;
+		properties[Property_default$1.MIN_ZOOM] = options.minZoom !== void 0 ? options.minZoom : -1e400;
+		properties[Property_default$1.MAX_ZOOM] = options.maxZoom !== void 0 ? options.maxZoom : 1e400;
 		/**
 		* @type {string}
 		* @private
@@ -427,7 +427,7 @@ var BaseLayer = class extends BaseObject {
 		state.opacity = clamp(Math.round(this.getOpacity() * 100) / 100, 0, 1);
 		state.visible = this.getVisible();
 		state.extent = this.getExtent();
-		state.zIndex = zIndex === void 0 && !state.managed ? Infinity : zIndex;
+		state.zIndex = zIndex === void 0 && !state.managed ? 1e400 : zIndex;
 		state.maxResolution = this.getMaxResolution();
 		state.minResolution = Math.max(this.getMinResolution(), 0);
 		state.minZoom = this.getMinZoom();
@@ -2138,14 +2138,14 @@ var ReprojImage = class extends ImageWrapper {
 		let maxSourceExtent = sourceProj.getExtent();
 		if (maxSourceExtent && sourceProj.canWrapX()) {
 			maxSourceExtent = maxSourceExtent.slice();
-			maxSourceExtent[0] = -Infinity;
-			maxSourceExtent[2] = Infinity;
+			maxSourceExtent[0] = -1e400;
+			maxSourceExtent[2] = 1e400;
 		}
 		let maxTargetExtent = targetProj.getExtent();
 		if (maxTargetExtent && targetProj.canWrapX()) {
 			maxTargetExtent = maxTargetExtent.slice();
-			maxTargetExtent[0] = -Infinity;
-			maxTargetExtent[2] = Infinity;
+			maxTargetExtent[0] = -1e400;
+			maxTargetExtent[2] = 1e400;
 		}
 		const limitedTargetExtent = maxTargetExtent ? getIntersection(targetExtent, maxTargetExtent) : targetExtent;
 		const targetCenter = getCenter(limitedTargetExtent);
@@ -4348,10 +4348,10 @@ var View = class extends BaseObject {
 		const sinAngle = Math.sin(-rotation);
 		const coords = geometry.getFlatCoordinates();
 		const stride = geometry.getStride();
-		let minRotX = Infinity;
-		let minRotY = Infinity;
-		let maxRotX = -Infinity;
-		let maxRotY = -Infinity;
+		let minRotX = 1e400;
+		let minRotY = 1e400;
+		let maxRotX = -1e400;
+		let maxRotY = -1e400;
 		for (let i = 0, ii = coords.length; i < ii; i += stride) {
 			const rotX = coords[i] * cosAngle - coords[i + 1] * sinAngle;
 			const rotY = coords[i] * sinAngle + coords[i + 1] * cosAngle;
@@ -4748,8 +4748,8 @@ function createCenterConstraint(options) {
 	const projection = createProjection(options.projection, "EPSG:3857");
 	if (options.multiWorld !== true && projection.isGlobal()) {
 		const extent = projection.getExtent().slice();
-		extent[0] = -Infinity;
-		extent[2] = Infinity;
+		extent[0] = -1e400;
+		extent[2] = 1e400;
 		return createExtent(extent, false, false);
 	}
 	return none$1;
@@ -6103,8 +6103,7 @@ var CanvasTileLayerRenderer = class extends CanvasLayerRenderer {
 		if (!sampleData || sampleData instanceof DataView) throw new Error("ol/renderer/canvas/TileLayer#readData only supports typed array tile data");
 		const sampleSize = sampleTile.getSize();
 		const bandCount = Math.round(sampleData.length / (sampleSize[0] * sampleSize[1]));
-		const ArrayConstructor = sampleData.constructor;
-		const output = new ArrayConstructor(width * height * bandCount);
+		const output = new sampleData.constructor(width * height * bandCount);
 		for (const tile of tiles) {
 			const tileExtent = tileGrid.getTileCoordExtent(tile.tileCoord, this.tempExtent);
 			const tileSize = tile.getSize();
@@ -8880,18 +8879,18 @@ var Ops = {
 * @type {Object<string, Parser>}
 */
 var parsers = {
-	[Ops.Get]: createCallExpressionParser(hasArgsCount(1, Infinity), withGetArgs),
+	[Ops.Get]: createCallExpressionParser(hasArgsCount(1, 1e400), withGetArgs),
 	[Ops.Var]: createVarExpressionParser(),
-	[Ops.Has]: createCallExpressionParser(hasArgsCount(1, Infinity), withGetArgs),
+	[Ops.Has]: createCallExpressionParser(hasArgsCount(1, 1e400), withGetArgs),
 	[Ops.Id]: createCallExpressionParser(usesFeatureId, withNoArgs),
-	[Ops.Concat]: createCallExpressionParser(hasArgsCount(2, Infinity), withArgsOfType(StringType)),
+	[Ops.Concat]: createCallExpressionParser(hasArgsCount(2, 1e400), withArgsOfType(StringType)),
 	[Ops.GeometryType]: createCallExpressionParser(usesGeometryType, withNoArgs),
 	[Ops.LineMetric]: createCallExpressionParser(usesMCoordinate, withNoArgs),
 	[Ops.Resolution]: createCallExpressionParser(usesMapState, withNoArgs),
 	[Ops.Zoom]: createCallExpressionParser(usesMapState, withNoArgs),
 	[Ops.Time]: createCallExpressionParser(usesMapState, withNoArgs),
-	[Ops.Any]: createCallExpressionParser(hasArgsCount(2, Infinity), withArgsOfType(BooleanType)),
-	[Ops.All]: createCallExpressionParser(hasArgsCount(2, Infinity), withArgsOfType(BooleanType)),
+	[Ops.Any]: createCallExpressionParser(hasArgsCount(2, 1e400), withArgsOfType(BooleanType)),
+	[Ops.All]: createCallExpressionParser(hasArgsCount(2, 1e400), withArgsOfType(BooleanType)),
 	[Ops.Not]: createCallExpressionParser(hasArgsCount(1, 1), withArgsOfType(BooleanType)),
 	[Ops.Equal]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfIdenticalType()),
 	[Ops.NotEqual]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfIdenticalType()),
@@ -8899,10 +8898,10 @@ var parsers = {
 	[Ops.GreaterThanOrEqualTo]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfType(NumberType)),
 	[Ops.LessThan]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfType(NumberType)),
 	[Ops.LessThanOrEqualTo]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfType(NumberType)),
-	[Ops.Multiply]: createCallExpressionParser(hasArgsCount(2, Infinity), withArgsOfReturnType),
-	[Ops.Coalesce]: createCallExpressionParser(hasArgsCount(2, Infinity), withArgsOfReturnType),
+	[Ops.Multiply]: createCallExpressionParser(hasArgsCount(2, 1e400), withArgsOfReturnType),
+	[Ops.Coalesce]: createCallExpressionParser(hasArgsCount(2, 1e400), withArgsOfReturnType),
 	[Ops.Divide]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfType(NumberType)),
-	[Ops.Add]: createCallExpressionParser(hasArgsCount(2, Infinity), withArgsOfType(NumberType)),
+	[Ops.Add]: createCallExpressionParser(hasArgsCount(2, 1e400), withArgsOfType(NumberType)),
 	[Ops.Subtract]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfType(NumberType)),
 	[Ops.Clamp]: createCallExpressionParser(hasArgsCount(3, 3), withArgsOfType(NumberType)),
 	[Ops.Mod]: createCallExpressionParser(hasArgsCount(2, 2), withArgsOfType(NumberType)),
@@ -8915,15 +8914,15 @@ var parsers = {
 	[Ops.Cos]: createCallExpressionParser(hasArgsCount(1, 1), withArgsOfType(NumberType)),
 	[Ops.Atan]: createCallExpressionParser(hasArgsCount(1, 2), withArgsOfType(NumberType)),
 	[Ops.Sqrt]: createCallExpressionParser(hasArgsCount(1, 1), withArgsOfType(NumberType)),
-	[Ops.Match]: createCallExpressionParser(hasArgsCount(4, Infinity), hasEvenArgs, withMatchArgs),
+	[Ops.Match]: createCallExpressionParser(hasArgsCount(4, 1e400), hasEvenArgs, withMatchArgs),
 	[Ops.Between]: createCallExpressionParser(hasArgsCount(3, 3), withArgsOfType(NumberType)),
-	[Ops.Interpolate]: createCallExpressionParser(hasArgsCount(6, Infinity), hasEvenArgs, withInterpolateArgs),
-	[Ops.InterpolateHcl]: createCallExpressionParser(hasArgsCount(6, Infinity), hasEvenArgs, returnsColor, withInterpolateArgs),
-	[Ops.Case]: createCallExpressionParser(hasArgsCount(3, Infinity), hasOddArgs, withCaseArgs),
+	[Ops.Interpolate]: createCallExpressionParser(hasArgsCount(6, 1e400), hasEvenArgs, withInterpolateArgs),
+	[Ops.InterpolateHcl]: createCallExpressionParser(hasArgsCount(6, 1e400), hasEvenArgs, returnsColor, withInterpolateArgs),
+	[Ops.Case]: createCallExpressionParser(hasArgsCount(3, 1e400), hasOddArgs, withCaseArgs),
 	[Ops.In]: createCallExpressionParser(hasArgsCount(2, 2), withInArgs),
-	[Ops.Number]: createCallExpressionParser(hasArgsCount(1, Infinity), withArgsOfType(AnyType)),
-	[Ops.String]: createCallExpressionParser(hasArgsCount(1, Infinity), withArgsOfType(AnyType)),
-	[Ops.Array]: createCallExpressionParser(hasArgsCount(1, Infinity), withArgsOfType(NumberType)),
+	[Ops.Number]: createCallExpressionParser(hasArgsCount(1, 1e400), withArgsOfType(AnyType)),
+	[Ops.String]: createCallExpressionParser(hasArgsCount(1, 1e400), withArgsOfType(AnyType)),
+	[Ops.Array]: createCallExpressionParser(hasArgsCount(1, 1e400), withArgsOfType(NumberType)),
 	[Ops.Color]: createCallExpressionParser(hasArgsCount(1, 4), withArgsOfType(NumberType)),
 	[Ops.Band]: createCallExpressionParser(hasArgsCount(1, 3), withArgsOfType(NumberType)),
 	[Ops.Palette]: createCallExpressionParser(hasArgsCount(2, 2), withPaletteArgs),
@@ -9030,7 +9029,7 @@ function hasArgsCount(minArgs, maxArgs) {
 		if (minArgs === maxArgs) {
 			if (argCount !== minArgs) throw new Error(`expected ${minArgs} argument${minArgs === 1 ? "" : "s"} for ${operation}, got ${argCount}`);
 		} else if (argCount < minArgs || argCount > maxArgs) {
-			const range = maxArgs === Infinity ? `${minArgs} or more` : `${minArgs} to ${maxArgs}`;
+			const range = maxArgs === 1e400 ? `${minArgs} or more` : `${minArgs} to ${maxArgs}`;
 			throw new Error(`expected ${range} arguments for ${operation}, got ${argCount}`);
 		}
 	};
@@ -12546,8 +12545,7 @@ var compilers = {
 	},
 	[Ops.LineMetric]: () => "currentLineMetric",
 	[Ops.Var]: (context, expression) => {
-		const varName = expression.args[0].value;
-		let result = uniformNameForVariable(varName);
+		let result = uniformNameForVariable(expression.args[0].value);
 		if (isType(expression.type, BooleanType)) result = `(${result} > 0.0)`;
 		return result;
 	},
@@ -15976,8 +15974,7 @@ var BuilderGroup = class {
 		}
 		let replay = replays[builderType];
 		if (replay === void 0) {
-			const Constructor = BATCH_CONSTRUCTORS[builderType];
-			replay = new Constructor(this.tolerance_, this.maxExtent_, this.resolution_, this.pixelRatio_);
+			replay = new BATCH_CONSTRUCTORS[builderType](this.tolerance_, this.maxExtent_, this.resolution_, this.pixelRatio_);
 			replays[builderType] = replay;
 		}
 		return replay;
@@ -16749,7 +16746,7 @@ var Executor = class {
 		let pendingStroke = 0;
 		const coordinateCache = this.coordinateCache_;
 		const viewRotation = this.viewRotation_;
-		const viewRotationFromTransform = Math.round(Math.atan2(-transform[1], transform[0]) * 0xe8d4a51000) / 0xe8d4a51000;
+		const viewRotationFromTransform = Math.round(Math.atan2(-transform[1], transform[0]) * 1e12) / 1e12;
 		const state = {
 			context,
 			pixelRatio: this.pixelRatio,
@@ -18311,7 +18308,7 @@ function createHitDetectionImageData(size, transforms, features, styleFunction, 
 		0
 	], rotation, squaredTolerance !== null && squaredTolerance !== void 0 ? squaredTolerance : 0, projection ? (_getTransformFromProj = getTransformFromProjections(getUserProjection(), projection)) !== null && _getTransformFromProj !== void 0 ? _getTransformFromProj : void 0 : void 0);
 	const featureCount = features.length;
-	const indexFactor = Math.floor(16777215 / featureCount);
+	const indexFactor = Math.floor(0xffffff / featureCount);
 	/** @type {Object<number, Object<string, Array<*>>>} */
 	const featuresByZIndex = {};
 	for (let i = 1; i <= featureCount; ++i) {
@@ -18413,7 +18410,7 @@ function hitDetect(pixel, features, imageData) {
 		const r = imageData.data[index];
 		const g = imageData.data[index + 1];
 		const i = imageData.data[index + 2] + 256 * (g + 256 * r);
-		const indexFactor = Math.floor(16777215 / features.length);
+		const indexFactor = Math.floor(0xffffff / features.length);
 		if (i && i % indexFactor === 0) resultFeatures.push(features[i / indexFactor - 1]);
 	}
 	return resultFeatures;
@@ -18541,10 +18538,7 @@ function renderFeatureInternal(replayGroup, feature, style, squaredTolerance, tr
 	if (!geometry) return;
 	const simplifiedGeometry = geometry.simplifyTransformed(squaredTolerance, transform);
 	if (style.getRenderer()) renderGeometry(replayGroup, simplifiedGeometry, style, feature, index);
-	else {
-		const geometryRenderer = GEOMETRY_RENDERERS[simplifiedGeometry.getType()];
-		geometryRenderer(replayGroup, simplifiedGeometry, style, feature, index, declutter);
-	}
+	else (0, GEOMETRY_RENDERERS[simplifiedGeometry.getType()])(replayGroup, simplifiedGeometry, style, feature, index, declutter);
 }
 /**
 * @param {import("../render/canvas/BuilderGroup.js").default} replayGroup Replay group.
@@ -18572,10 +18566,7 @@ function renderGeometry(replayGroup, geometry, style, feature, index) {
 function renderGeometryCollectionGeometry(replayGroup, geometry, style, feature, declutterBuilderGroup, index) {
 	const geometries = geometry.getGeometriesArray();
 	let i, ii;
-	for (i = 0, ii = geometries.length; i < ii; ++i) {
-		const geometryRenderer = GEOMETRY_RENDERERS[geometries[i].getType()];
-		geometryRenderer(replayGroup, geometries[i], style, feature, declutterBuilderGroup, index);
-	}
+	for (i = 0, ii = geometries.length; i < ii; ++i) (0, GEOMETRY_RENDERERS[geometries[i].getType()])(replayGroup, geometries[i], style, feature, declutterBuilderGroup, index);
 }
 /**
 * @param {import("../render/canvas/BuilderGroup.js").default} builderGroup Replay group.
@@ -19924,8 +19915,7 @@ function buildRuleSet(rules, context) {
 		const styles = [];
 		let someMatched = false;
 		for (let i = 0; i < length; ++i) {
-			const filterEvaluator = compiledRules[i].filter;
-			if (!filterEvaluator(context)) continue;
+			if (!(0, compiledRules[i].filter)(context)) continue;
 			if (rules[i].else && someMatched) continue;
 			someMatched = true;
 			for (const styleEvaluator of compiledRules[i].styles) {
@@ -21075,10 +21065,10 @@ function xhr(url, format) {
 */
 function all$1(extent, resolution) {
 	return [[
-		-Infinity,
-		-Infinity,
-		Infinity,
-		Infinity
+		-1e400,
+		-1e400,
+		1e400,
+		1e400
 	]];
 }
 // node_modules/ol/structs/RBush.js
@@ -21935,12 +21925,12 @@ var VectorSource = class extends Source {
 		const y = coordinate[1];
 		let closestFeature = null;
 		const closestPoint = [NaN, NaN];
-		let minSquaredDistance = Infinity;
+		let minSquaredDistance = 1e400;
 		const extent = [
-			-Infinity,
-			-Infinity,
-			Infinity,
-			Infinity
+			-1e400,
+			-1e400,
+			1e400,
+			1e400
 		];
 		filter = filter ? filter : TRUE;
 		const rtree = this.featuresRtree_;
@@ -30571,7 +30561,7 @@ var MapProperty_default = {
 /**
 * @type {number}
 */
-var DROP = Infinity;
+var DROP = 1e400;
 /**
 * @classdesc
 * Priority queue.
@@ -30652,7 +30642,7 @@ var PriorityQueue = class {
 	enqueue(element) {
 		assert(!(this.keyFunction_(element) in this.queuedElements_), "Tried to enqueue an `element` that was already added to the queue");
 		const priority = this.priorityFunction_(element);
-		if (priority != Infinity) {
+		if (priority != 1e400) {
 			this.elements_.push(element);
 			this.priorities_.push(priority);
 			this.queuedElements_[this.keyFunction_(element)] = true;
@@ -30779,7 +30769,7 @@ var PriorityQueue = class {
 		for (i = 0; i < n; ++i) {
 			element = elements[i];
 			priority = priorityFunction(element);
-			if (priority == Infinity) delete this.queuedElements_[this.keyFunction_(element)];
+			if (priority == 1e400) delete this.queuedElements_[this.keyFunction_(element)];
 			else {
 				priorities[index] = priority;
 				elements[index++] = element;
@@ -36081,7 +36071,7 @@ function interpolateCoordinate(coordinates, index) {
 var sharedUpdateInfo = {
 	index: -1,
 	endIndex: NaN,
-	closestTargetDistance: Infinity
+	closestTargetDistance: 1e400
 };
 /**
 * @param {import("../coordinate.js").Coordinate} coordinate The coordinate.
@@ -36094,7 +36084,7 @@ var sharedUpdateInfo = {
 function getTraceTargetUpdate(coordinate, traceState, map, snapTolerance) {
 	const x = coordinate[0];
 	const y = coordinate[1];
-	let closestTargetDistance = Infinity;
+	let closestTargetDistance = 1e400;
 	let newTargetIndex = -1;
 	let newEndIndex = NaN;
 	const targets = traceState.targets;
@@ -36107,12 +36097,10 @@ function getTraceTargetUpdate(coordinate, traceState, map, snapTolerance) {
 	for (let targetIndex = 0; targetIndex < targets.length; ++targetIndex) {
 		const target = targets[targetIndex];
 		const coordinates = target.coordinates;
-		let minSegmentDistance = Infinity;
+		let minSegmentDistance = 1e400;
 		let endIndex;
 		for (let coordinateIndex = 0; coordinateIndex < coordinates.length - 1; ++coordinateIndex) {
-			const start = coordinates[coordinateIndex];
-			const end = coordinates[coordinateIndex + 1];
-			const rel = getPointSegmentRelationship(x, y, start, end);
+			const rel = getPointSegmentRelationship(x, y, coordinates[coordinateIndex], coordinates[coordinateIndex + 1]);
 			if (rel.squaredDistance < minSegmentDistance) {
 				minSegmentDistance = rel.squaredDistance;
 				endIndex = coordinateIndex + rel.along;
@@ -36225,9 +36213,7 @@ function appendTraceTarget(coordinate, coordinates, ring, targets) {
 	const x = coordinate[0];
 	const y = coordinate[1];
 	for (let i = 0, ii = coordinates.length - 1; i < ii; ++i) {
-		const start = coordinates[i];
-		const end = coordinates[i + 1];
-		const rel = getPointSegmentRelationship(x, y, start, end);
+		const rel = getPointSegmentRelationship(x, y, coordinates[i], coordinates[i + 1]);
 		if (rel.squaredDistance === 0) {
 			const index = i + rel.along;
 			targets.push({
@@ -36602,7 +36588,7 @@ var Draw = class extends PointerInteraction {
 		* @type {number}
 		* @private
 		*/
-		this.maxPoints_ = this.mode_ === "Circle" ? 2 : options.maxPoints ? options.maxPoints : Infinity;
+		this.maxPoints_ = this.mode_ === "Circle" ? 2 : options.maxPoints ? options.maxPoints : 1e400;
 		/**
 		* A function to decide if a potential finish coordinate is permissible
 		* @private
@@ -38583,7 +38569,7 @@ var Snap = class extends PointerInteraction {
 		if (segmentsLength === 0) return null;
 		/** @type {import("../coordinate.js").Coordinate|undefined} */
 		let closestVertex;
-		let minSquaredDistance = Infinity;
+		let minSquaredDistance = 1e400;
 		/** @type {import("../Feature.js").default|undefined} */
 		let closestFeature;
 		/** @type {Segment|null} */
@@ -39451,8 +39437,7 @@ var Modify = class extends PointerInteraction {
 		const geometries = geometry.getGeometriesArray();
 		for (let i = 0; i < geometries.length; ++i) {
 			const geometry = geometries[i];
-			const writer = this.SEGMENT_WRITERS_[geometry.getType()];
-			/** @type {function(Feature, import("../geom/Geometry.js").default): void} */ writer(feature, geometry);
+			/** @type {function(Feature, import("../geom/Geometry.js").default): void} */ (0, this.SEGMENT_WRITERS_[geometry.getType()])(feature, geometry);
 		}
 	}
 	/**
@@ -39615,8 +39600,7 @@ var Modify = class extends PointerInteraction {
 			traceState.targetIndex = updatedTraceTarget.index;
 			/** @type {Array<import('./tracing.js').TraceTarget>} */ traceState.targets[traceState.targetIndex].endIndex = updatedTraceTarget.endIndex;
 		}
-		const snapTarget = traceState.targets[updatedTraceTarget.index];
-		const snappedVertex = interpolateCoordinate(snapTarget.coordinates, updatedTraceTarget.endIndex);
+		const snappedVertex = interpolateCoordinate(traceState.targets[updatedTraceTarget.index].coordinates, updatedTraceTarget.endIndex);
 		for (const dragSegment of this.dragSegments_) this.updateGeometry_(snappedVertex.slice(), dragSegment);
 		return snappedVertex;
 	}

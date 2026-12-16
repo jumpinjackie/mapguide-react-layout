@@ -1,0 +1,29 @@
+import"./iframe-wMBe-WWW.js";import{t as e}from"./react-Ys2y4e-0.js";import{A as t,M as n,i as r,k as i,t as a,v as o}from"./dist-DXBzktd1.js";import{$ as s,K as c,Q as l,at as u,et as d,g as f,it as p,t as m,tt as h}from"./fake-app-DklTV7dC.js";import{t as g}from"./modal-dialog-yRNxgxzw.js";import{a as _,i as v,o as y}from"./cjs-NAdu1Q90.js";import{S as b,x}from"./color-brewer-CNHdZzij.js";import{c as S,o as C}from"./base-BzFMwNUV.js";import{t as w}from"./jsx-runtime-BCPalJB9.js";/* empty css               */var T=a();e();var E=w();function D(e){if(i(e))return{name:e.component,props:{}};if(t(e))return u(e.url);n(e)}var O=e=>{let n=S(),r=e=>n(l(e)),a=e=>r(e),s=C(e=>e.modal),u=c(),d=(e,t)=>{n(h(e,t))};return s?E.jsxs(`div`,{children:[Object.keys(s).map(e=>{let n=s[e],r=n.modal.position??x,c=n.modal.size??b;if(i(n)||t(n)&&p(n.url)){let t=D(n);if(t){let s=v(t.name);return E.jsx(g,{title:n.modal.title,x:r[0],y:r[1],locale:u,enableInteractionMask:!0,width:c[0],height:c[1],disableYOverflow:!n.modal.overflowYScroll,isOpen:!0,onChange:t=>d(e,t),onClose:()=>a(e),children:([])=>s?i(n)?s(n.componentProps):s(t.props):E.jsx(y,{error:o(`ERR_UNREGISTERED_COMPONENT`,u,{componentId:t})})},e)}return E.jsx(y,{error:o(`ERR_NO_COMPONENT_ID`,u)})}if(t(n))return E.jsx(g,{title:n.modal.title,isOpen:!0,x:r[0],y:r[1],locale:u,enableInteractionMask:!1,width:c[0],height:c[1],onChange:t=>d(e,t),onClose:()=>a(e),children:([e,t])=>E.jsx(`iframe`,{frameBorder:0,src:n.url,width:e,height:t})},e)}),e.children]}):E.jsx(`noscript`,{})};_(`story:hello-world`,()=>E.jsxs(`div`,{style:{padding:16},children:[E.jsx(`h3`,{children:`Hello from a registered component!`}),E.jsxs(`p`,{children:[`This component was placed inside a modal dialog via `,E.jsx(`code`,{children:`showModalComponent`}),`.`]})]}));var k=({buttonText:e,buttonVariant:t=`primary`,description:n,onOpen:i})=>{let{Button:a}=r();return E.jsxs(`div`,{style:{padding:16},children:[n,i&&e&&E.jsx(a,{variant:t,onClick:i,children:e}),E.jsx(O,{})]})},A=()=>{let e=S();return E.jsx(k,{description:E.jsx(`p`,{children:`Click the button to open a URL modal dialog (an iframe-based dialog).`}),buttonText:`Open URL Modal`,onOpen:()=>{e(d({name:`story-url-modal`,modal:{title:`External URL`,backdrop:!1,size:[500,400]},url:`https://www.example.com`}))}})},j=()=>{let e=S();return E.jsx(k,{description:E.jsx(`p`,{children:`Click the button to open a component modal dialog.`}),buttonText:`Open Component Modal`,onOpen:()=>{e(s({name:`story-component-modal`,modal:{title:`Component Dialog`,backdrop:!1,size:[400,300]},component:`story:hello-world`}))}})},M=()=>{let e=S();return E.jsx(k,{description:E.jsxs(E.Fragment,{children:[E.jsx(`p`,{children:`Click the button to open a modal that references a component not in the registry.`}),E.jsx(`p`,{children:`The ModalLauncher will display an error message inside the dialog.`})]}),buttonText:`Open Unregistered Component Modal`,buttonVariant:`warning`,onOpen:()=>{e(s({name:`story-unknown-modal`,modal:{title:`Unknown Component`,backdrop:!1,size:[400,260]},component:`story:not-registered`}))}})},N={title:`Viewer Containers / Modal Launcher`,parameters:{docs:{description:{component:`This group demonstrates the modal launcher container and modal orchestration flows.
+
+## Scenarios covered
+- Idle launcher state with no active modal
+- URL-based modal rendering inside an iframe
+- Component-based modal rendering via registry lookup
+- Failure behavior when an unregistered component is requested
+
+## Testing focus
+Use these stories to verify modal wiring, dialog shell behavior, and error handling around modal dispatch actions.
+`}}},decorators:[T.withKnobs,e=>E.jsx(m,{mgMockMode:f.DoNotRender,children:e()})]},P={render:()=>E.jsx(k,{description:E.jsx(`p`,{children:`No modals are currently open. The ModalLauncher renders nothing in this state.`})}),name:`No Open Modals`},F={render:()=>E.jsx(A,{}),name:`URL Modal`},I={render:()=>E.jsx(j,{}),name:`Component Modal`},L={render:()=>E.jsx(M,{}),name:`Unregistered Component Modal (Error State)`};P.parameters={...P.parameters,docs:{...P.parameters?.docs,source:{originalSource:`{
+  render: () => {
+    return <ModalLauncherStoryContent description={<p>No modals are currently open. The ModalLauncher renders nothing in this state.</p>} />;
+  },
+  name: "No Open Modals"
+}`,...P.parameters?.docs?.source},description:{story:`Shows the ModalLauncher when no modals are open.
+The component renders nothing visible in this state.`,...P.parameters?.docs?.description}}},F.parameters={...F.parameters,docs:{...F.parameters?.docs,source:{originalSource:`{
+  render: () => <UrlModalStoryContent />,
+  name: "URL Modal"
+}`,...F.parameters?.docs?.source},description:{story:`Opens a URL modal dialog that displays a URL inside an iframe.
+Click "Open URL Modal" to dispatch the action and show the dialog.`,...F.parameters?.docs?.description}}},I.parameters={...I.parameters,docs:{...I.parameters?.docs,source:{originalSource:`{
+  render: () => <ComponentModalStoryContent />,
+  name: "Component Modal"
+}`,...I.parameters?.docs?.source},description:{story:`Opens a component modal dialog that displays a registered React component.
+Click "Open Component Modal" to dispatch the action and show the dialog.`,...I.parameters?.docs?.description}}},L.parameters={...L.parameters,docs:{...L.parameters?.docs,source:{originalSource:`{
+  render: () => <UnregisteredComponentModalStoryContent />,
+  name: "Unregistered Component Modal (Error State)"
+}`,...L.parameters?.docs?.source},description:{story:`Opens a modal dialog for an unregistered component, which triggers the error state.
+Click "Open Unregistered Component Modal" to dispatch the action and see the error.`,...L.parameters?.docs?.description}}};var R=[`NoOpenModals`,`UrlModal`,`ComponentModal`,`UnregisteredComponentModal`];export{I as ComponentModal,P as NoOpenModals,L as UnregisteredComponentModal,F as UrlModal,R as __namedExportsOrder,N as default};
